@@ -673,8 +673,14 @@ h1 {
   .note { margin-top: 2pt !important; font-size: 8pt; }
 
   .projects { grid-template-columns: 1fr 1fr; gap: 0 10pt; }
-  .project { padding: 3pt 0; }
+  .project { padding: 2pt 0; break-inside: auto; }
+  .project.optional { display: none !important; }
   .project.is-filtered-out { display: block !important; }
+  .project.optional.is-filtered-out { display: none !important; }
+  .impact { grid-template-columns: repeat(4, 1fr) !important; }
+  .summary { font-size: 8pt; line-height: 1.25; }
+  .points { gap: 2pt; }
+  .headline { font-size: 8.5pt; }
   .project .triads { margin-top: 1pt; }
   .links { margin-top: 1pt; gap: 1pt 6pt; }
   .links a { display: none; }

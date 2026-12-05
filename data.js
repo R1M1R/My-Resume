@@ -1,5 +1,4 @@
 /* Resume content. Four versions: education|builder × ru|en.
-   Contacts, universities and the photo are placeholders — see README.md.
    Public projects were checked against github.com/R1M1R on 5 Dec 2026.
    Skulpt lives in Urok-script (ПайтонЛаб 7), not in 7-kl-Model (Цифролаб 7). */
 window.RESUME = {
@@ -7,8 +6,8 @@ window.RESUME = {
     name: { ru: "Эмир Усеинов", en: "Emir Useinov" },
     monogram: "EU",
     avatar: "avatar.jpg",
-    email: "[ВСТАВИТЬ EMAIL]",
-    telegram: "[ВСТАВИТЬ @USERNAME]",
+    email: "useinov.e98@gmail.com",
+    telegram: "@EmBet315",
     linkedin: "",
     github: "https://github.com/R1M1R",
     githubUser: "R1M1R",
@@ -36,7 +35,7 @@ window.RESUME = {
         pwa: "PWA",
         automation: "Автоматизация",
         product: "Продукт",
-        game: "Игра",
+        game: "Игры",
         lxd: "LXD"
       },
       education: "Образование",
@@ -70,7 +69,7 @@ window.RESUME = {
         pwa: "PWA",
         automation: "Automation",
         product: "Product",
-        game: "Game",
+        game: "Gamification",
         lxd: "LXD"
       },
       education: "Education",
@@ -88,7 +87,7 @@ window.RESUME = {
     ru: {
       eyebrow: "Школы · очно и онлайн",
       title: "Учитель информатики • EdTech-интегратор • Преподаватель программирования и Digital Design",
-      summary: "Преподаватель информатики с международным опытом работы и высшим образованием в сферах IT-педагогики и дизайна. Проектирую практико-ориентированные учебные модули, внедряю прикладной ИИ в уроки и разрабатываю собственные интерактивные веб-инструменты (PWA, системы автооценивания, офлайн-уроки для 4K-досок), превращая даже минимально оснащённый класс в цифровую лабораторию.",
+      summary: "Преподаватель информатики с международным опытом работы. Бакалавр КФУ по дизайну интерьера, профессиональная переподготовка МАПК по информатике и компьютерным технологиям. Проектирую практические модули, внедряю прикладной ИИ в уроки и собираю свои веб-инструменты: журнал в Firebase, Python в браузере, автооценивание и офлайн-уроки для 4K-доски.",
       impact: [
         { value: "5+ лет", label: "Преподавание информатики и программирования: очно за рубежом и онлайн" },
         { value: "87,5%", label: "Независимая предметная STEM-аттестация учителей информатики, 2025" },
@@ -111,12 +110,12 @@ window.RESUME = {
             {
               task: "В 2026–2027 учебном году — 10 параллельных 7-х классов; раньше также 6-е и 9-е. В кабинете 6 рабочих ПК и офлайн-доска.",
               solution: "Авторские практические материалы плюс свои инструменты: Цифролаб 7, ПайтонЛаб 7, НЕОН-7 и автономные HTML-уроки для доски и телефонов.",
-              result: "Практика идёт с устройств учеников и с доски, без очереди к шести компьютерам."
+              result: "Практика идёт с устройств учеников и с доски, без очереди к шести компьютерам. В 9 классе четвертные IT-проекты идут на офлайн-доске: роли, тема и выгрузка прогресса в CSV."
             },
             {
               task: "Контрольные и экзамены 6, 7 и 9 классов забирали время на перенос отметок.",
-              solution: "Внедрил IKR9: веб-тест, отдельная запись в Google Apps Script на каждый класс, резервный код, если отправка не прошла, и фиксация ухода со вкладки.",
-              result: "Оценка и разбор по темам попадают в таблицу без ручного ввода бланков."
+              solution: "Внедрил IKR9: веб-тест, отдельная запись в Google Apps Script на каждый класс, резервный код и фиксация ухода со вкладки. Скрипты на Python сверяют ответы Excel с эталоном и собирают PDF-сводку оценок.",
+              result: "Оценка, разбор по темам и отчёт по классу появляются без ручного переноса каждой строки."
             },
             {
               task: "Общешкольные события нужно провести, а не только объявить.",
@@ -161,26 +160,11 @@ window.RESUME = {
           tags: ["lesson", "assessment"],
           stack: ["HTML", "CSS", "JavaScript", "Firebase"],
           points: [
-            { task: "Четыре темы моделирования и формализации по ФГОС, 7 класс, в кабинете, где компьютеров меньше, чем учеников.", solution: "Четыре миссии по 40–45 минут в браузере: теория, тренажёр, блиц. Числа в задачах считаются из фамилии и класса, поэтому у соседа другой вариант. Журнал и рейтинг группы — Firebase. Учитель сверяет код результата, а не скриншот.", result: "Урок открывается с телефона. Баллы, дневник и домашняя работа уходят в журнал группы без ручного сбора. Логика урока живёт и без CDN; запись в журнал нужна сеть." }
+            { task: "Четыре темы моделирования и формализации в 7 классе, а рабочих ПК меньше, чем учеников.", solution: "Миссии по 40–45 минут открываются с телефона: теория, тренажёр, блиц. Числа считаются из фамилии, журнал группы ведёт Firebase.", result: "Практика идёт по BYOD. Баллы и дневник попадают в журнал без ручного сбора." }
           ],
           links: [
             { kind: "demo", label: "Живой урок", href: "https://r1m1r.github.io/7-kl-Model/", short: "r1m1r.github.io/7-kl-Model" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/7-kl-Model", short: "github.com/R1M1R/7-kl-Model" }
-          ]
-        },
-        {
-          repo: "IKR9",
-          title: "IKR9 — экзамен и контрольные",
-          language: "HTML",
-          year: "2026",
-          tags: ["assessment", "automation"],
-          stack: ["HTML", "JavaScript", "Google Apps Script"],
-          points: [
-            { task: "Итоговые работы по информатике в 6, 7 и 9 классах разбирались руками.", solution: "Один веб-экзамен. У каждого класса свой приёмник Google Apps Script. Если отправка не прошла, на экране остаётся резервный код. Уход со вкладки записывается.", result: "Оценка, разбор по темам и число уходов собираются в таблицу. Платная витрина и отдельный сервер не нужны." }
-          ],
-          links: [
-            { kind: "demo", label: "Живой экзамен", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/IKR9", short: "github.com/R1M1R/IKR9" }
           ]
         },
         {
@@ -191,7 +175,7 @@ window.RESUME = {
           tags: ["lesson", "python"],
           stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
           points: [
-            { task: "Курс Python на 27 часов (уроки 21–47, семь глав) там, где нельзя поставить интерпретатор на каждый телефон.", solution: "Мобильный курс в браузере. Код ученика исполняет Skulpt, прогресс хранится на устройстве, вставка чужого кода в задачах отключена. На экране «Итог» одна строка уходит в Google Таблицу через Apps Script вместе с проверочным кодом.", result: "Главы 1–2 открыты сразу, следующая — после оценки не ниже 3. Python запускается без установки. Сайт: 27 уроков от print до циклов и зачёта." }
+            { task: "27 часов Python там, где нельзя поставить интерпретатор на каждый компьютер.", solution: "Код ученика исполняет Skulpt прямо в браузере телефона. Прогресс хранится на устройстве, итог уходит строкой в Google Таблицу.", result: "Установка не нужна, число ПК в кабинете больше не ограничивает практику. Следующая глава открывается после оценки не ниже 3." }
           ],
           links: [
             { kind: "demo", label: "Живой курс", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
@@ -199,79 +183,50 @@ window.RESUME = {
           ]
         },
         {
-          repo: "Practicum-7kl",
-          title: "НЕОН-7 — логические операции",
-          language: "JavaScript",
+          repo: "IKR9",
+          title: "IKR9",
+          language: "HTML",
           year: "2026",
-          tags: ["lesson", "offline", "pwa"],
-          stack: ["HTML", "CSS", "JavaScript", "PWA"],
+          tags: ["assessment", "automation"],
+          stack: ["HTML", "JavaScript", "Google Apps Script"],
           points: [
-            { task: "Два урока логики (НЕ, И, ИЛИ, XOR, следование) в кабинете, где сеть после первого открытия может сесть.", solution: "PWA: манифест и service worker. Прогресс хранится в телефоне по псевдониму. Для разбора на проекторе к ссылке добавляется ?demo=1.", result: "После первого открытия по HTTPS повторный запуск берётся из кэша браузера. Оценка в журнал появляется, когда закрыты обязательные части: 5 — от 85 баллов, 4 — от 70, 3 — от 50." }
+            { task: "Контрольные и экзамены 6, 7 и 9 классов переносились вручную.", solution: "Веб-платформа с отдельным приёмником Google Apps Script на каждый класс. Уход со вкладки записывается, при сбое сети остаётся код сверки.", result: "Оценка и разбор по темам сами попадают в таблицу." }
           ],
           links: [
-            { kind: "demo", label: "Живой урок", href: "https://r1m1r.github.io/Practicum-7kl/", short: "r1m1r.github.io/Practicum-7kl" },
+            { kind: "demo", label: "Живой экзамен", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/IKR9", short: "github.com/R1M1R/IKR9" }
+          ]
+        },
+        {
+          repo: "Practicum-7kl",
+          title: "Уроки для 4K-доски и BYOD",
+          language: "JavaScript",
+          year: "2026",
+          tags: ["lesson", "offline", "pwa", "ai"],
+          stack: ["HTML", "CSS", "JavaScript", "PWA"],
+          points: [
+            { task: "Объяснение на большой доске и практика с телефонов, когда сеть в кабинете проседает.", solution: "НЕОН-7 — PWA по логике: после первого открытия живёт в кэше. Рядом автономные HTML для доски и смартфона: ОС и сенсоры, ИИ и этика, условия и циклы.", result: "Урок идёт с 4K-доски и с устройства ученика, без отдельного сервера." }
+          ],
+          links: [
+            { kind: "demo", label: "НЕОН-7", href: "https://r1m1r.github.io/Practicum-7kl/", short: "r1m1r.github.io/Practicum-7kl" },
+            { kind: "demo", label: "ИИ и этика", href: "https://r1m1r.github.io/Lesson3_ai_mobile/", short: "r1m1r.github.io/Lesson3_ai_mobile" },
+            { kind: "demo", label: "ОС и сенсоры", href: "https://r1m1r.github.io/lesson2_os_sensors_mobile/", short: "r1m1r.github.io/lesson2_os_sensors_mobile" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Practicum-7kl", short: "github.com/R1M1R/Practicum-7kl" }
           ]
         },
         {
-          repo: "Lesson3_ai_mobile",
-          title: "Уроки «доска + смартфон»",
-          language: "HTML",
+          repo: "auca-summer-app",
+          title: "AUCA Summer",
+          language: "TypeScript",
           year: "2026",
-          tags: ["lesson", "offline", "ai"],
-          stack: ["HTML5", "CSS", "JavaScript"],
+          tags: ["pwa"],
+          stack: ["React", "TypeScript", "Firebase", "RU/EN", "PWA"],
           points: [
-            { task: "Объяснение на большой доске и практика на телефонах без отдельного сервера и без зависимости от Wi-Fi.", solution: "Три автономных HTML-файла: роль ОС и сенсоры телефона, основы ИИ, нейросети и этика, практикум «условия и циклы». Урок про сенсоры читает датчики устройства. Сборки не требуют.", result: "Урок запускается с GitHub Pages или как локальный файл на доске. Сеть нужна только чтобы один раз открыть страницу." }
+            { task: "Англоязычному студенту по обмену нужен понятный гид: расписание, дневник и спокойный обзор для принимающей семьи.", solution: "Двуязычный портал на React и Firebase, роли студента и семьи, демо-режим и сборка для старых Android.", result: "Живой адрес на Vercel. Это сопровождение международного студента, не только школьный класс." }
           ],
           links: [
-            { kind: "demo", label: "ИИ и этика", href: "https://r1m1r.github.io/Lesson3_ai_mobile/", short: "r1m1r.github.io/Lesson3_ai_mobile" },
-            { kind: "demo", label: "ОС и сенсоры", href: "https://r1m1r.github.io/lesson2_os_sensors_mobile/", short: "r1m1r.github.io/lesson2_os_sensors_mobile" },
-            { kind: "demo", label: "Условия и циклы", href: "https://r1m1r.github.io/7OpenPracti/", short: "r1m1r.github.io/7OpenPracti" },
-            { kind: "github", label: "Исходники", href: "https://github.com/R1M1R/Lesson3_ai_mobile", short: "github.com/R1M1R/Lesson3_ai_mobile" }
-          ]
-        },
-        {
-          repo: "9-",
-          title: "IT-проекты, 9 класс",
-          language: "HTML",
-          year: "2026",
-          tags: ["lesson", "offline"],
-          stack: ["HTML", "CSS", "JavaScript"],
-          points: [
-            { task: "Четвертной командный проект разъезжается: роли, тема и прогресс живут в чате.", solution: "Один офлайн-HTML: вход команды, доска в логике Agile, роли, выбор темы на четверть и выгрузка прогресса в CSV.", result: "Занятие идёт без бэкенда. Учитель забирает сводку файлом, а не перепиской." }
-          ],
-          links: [
-            { kind: "demo", label: "Живая платформа", href: "https://r1m1r.github.io/9-/", short: "r1m1r.github.io/9-" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/9-", short: "github.com/R1M1R/9-" }
-          ]
-        },
-        {
-          repo: "teacher-tools",
-          title: "Проверка тестов и сводка оценок",
-          language: "Python",
-          year: "2025",
-          tags: ["automation", "python"],
-          stack: ["Python", "pandas", "openpyxl", "matplotlib"],
-          points: [
-            { task: "Сверка ответов с эталоном и разбор оценок из Excel делались вручную.", solution: "test_checker.py ставит верно/неверно по столбцам файла. grades_analyzer.py собирает PDF: среднее, мода, медиана и диаграммы.", result: "Отчёт получается из таблицы. Это настольные скрипты, не сайт: живого демо нет, есть репозиторий." }
-          ],
-          links: [
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/teacher-tools", short: "github.com/R1M1R/teacher-tools" }
-          ]
-        },
-        {
-          repo: "ai_game_promt",
-          title: "AI Indie Promo Kit",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["ai"],
-          stack: ["HTML", "CSS", "JavaScript", "OpenAI API"],
-          points: [
-            { task: "На уроке про ИИ нужен понятный пример: из короткого описания получается набор рабочих текстов, а не «магия чата».", solution: "Страница принимает название, жанр, стиль и механику игры. По ключу OpenAI, который остаётся в браузере пользователя, собирает промпты для баннера и меню, стиль и текст для Suno, описание для Steam и пост. Есть история наборов и экспорт в Markdown.", result: "Один сценарий показывает весь пайплайн. Картинки и музыку страница сама не рисует — она готовит задания для этих инструментов." }
-          ],
-          links: [
-            { kind: "demo", label: "Открыть инструмент", href: "https://r1m1r.github.io/ai_game_promt/", short: "r1m1r.github.io/ai_game_promt" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/ai_game_promt", short: "github.com/R1M1R/ai_game_promt" }
+            { kind: "demo", label: "Живой портал", href: "https://auca-summer-app.vercel.app/", short: "auca-summer-app.vercel.app" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/auca-summer-app", short: "github.com/R1M1R/auca-summer-app" }
           ]
         }
       ],
@@ -282,11 +237,10 @@ window.RESUME = {
         { title: "IT-инфраструктура класса", items: ["Windows и Linux Mint", "Ventoy / WinPE", "Скрипты PowerShell", "Настройка ПК и принтеров"] }
       ],
       education: [
-        { title: "Высшее образование", detail: "Профессиональное обучение (информационные технологии), квалификация — учитель информатики. [ВУЗ, год]" },
-        { title: "Высшее образование", detail: "Профессиональное обучение (дизайн интерьера). [ВУЗ, год]" },
-        { title: "Профессиональная переподготовка", detail: "Информатика и технологии в образовании — МАПК / «Педкампус»." },
-        { title: "Курс", detail: "«Python-разработчик» — Яндекс Практикум." },
-        { title: "Аттестация", detail: "Независимая предметная STEM-аттестация по информатике — 87,5% (ноябрь 2025)." }
+        { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
+        { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
+        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -297,7 +251,7 @@ window.RESUME = {
     en: {
       eyebrow: "Schools · classroom and online",
       title: "Computer Science & ICT Educator • EdTech Integrator • Coding & Digital Design Specialist",
-      summary: "Computer science teacher with international classroom experience and higher education in IT pedagogy and design. I design practice-first modules, bring applied AI into lessons, and build the tools a class can actually open: PWAs, assessments that file themselves, and offline lessons for a 4K board. A room with a handful of PCs still runs as a digital lab.",
+      summary: "Computer science teacher with international classroom experience. Bachelor's degree in interior design from Kazan Federal University, and a professional retraining diploma in computer science and IT from MAPK. I design practice-first modules, bring applied AI into lessons, and build the tools a class can open: a Firebase journal, in-browser Python, self-filing assessments, and offline lessons for a 4K board.",
       impact: [
         { value: "5+ years", label: "Teaching CS and programming, in person abroad and online" },
         { value: "87.5%", label: "Independent STEM subject attestation for CS teachers, 2025" },
@@ -320,12 +274,12 @@ window.RESUME = {
             {
               task: "In 2026–27 I teach 10 parallel grade-7 classes; before that, grades 6 and 9 as well. The room has 6 working PCs and an offline board.",
               solution: "Original practical materials, plus tools I built: Digital Lab 7, Python Lab 7, NEON-7, and self-contained HTML lessons for the board and phones.",
-              result: "Practice runs on student devices and on the board, without a queue for six computers."
+              result: "Practice runs on student devices and on the board, without a queue for six computers. In grade 9, term-long IT projects run on an offline board: roles, a topic, and a CSV of progress."
             },
             {
               task: "Tests and exams in grades 6, 7 and 9 were eating time on transferring marks.",
-              solution: "I put IKR9 in the room: a web exam, a separate Google Apps Script endpoint per grade, a fallback code if the post fails, and a log of tab switches.",
-              result: "The score and the topic breakdown land in a spreadsheet with no manual retyping."
+              solution: "I put IKR9 in the room: a web exam, a Google Apps Script endpoint per grade, a fallback code, and a log of tab switches. Python scripts check Excel answers against a key and build a PDF grade report.",
+              result: "The score, the topic breakdown and the class report appear without retyping each row."
             },
             {
               task: "Whole-school events have to actually happen.",
@@ -370,26 +324,11 @@ window.RESUME = {
           tags: ["lesson", "assessment"],
           stack: ["HTML", "CSS", "JavaScript", "Firebase"],
           points: [
-            { task: "Four grade-7 modelling and formalisation topics, in a room with fewer computers than students.", solution: "Four 40–45 minute browser missions: theory, a trainer, a timed quiz. Task numbers are derived from the student’s name and class, so a neighbour gets a different variant. The class journal and group rating sit in Firebase. The teacher checks a result code, not a screenshot.", result: "The lesson opens on a phone. Scores, the learning diary and homework reach the group journal without manual collection. Lesson logic still runs if the CDN is down; writing to the journal needs a network." }
+            { task: "Four grade-7 modelling topics, in a room with fewer working PCs than students.", solution: "40–45 minute missions open on a phone: theory, a trainer, a timed quiz. Numbers come from the student’s name. Firebase keeps the group journal.", result: "Practice runs BYOD. Scores and the diary reach the journal without manual collection." }
           ],
           links: [
             { kind: "demo", label: "Live lesson", href: "https://r1m1r.github.io/7-kl-Model/", short: "r1m1r.github.io/7-kl-Model" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/7-kl-Model", short: "github.com/R1M1R/7-kl-Model" }
-          ]
-        },
-        {
-          repo: "IKR9",
-          title: "IKR9 — exams and tests",
-          language: "HTML",
-          year: "2026",
-          tags: ["assessment", "automation"],
-          stack: ["HTML", "JavaScript", "Google Apps Script"],
-          points: [
-            { task: "End-of-term computer science papers in grades 6, 7 and 9 were marked and transferred by hand.", solution: "One web exam. Each grade posts to its own Google Apps Script web app. If the post fails, a fallback code stays on screen. Leaving the tab is recorded.", result: "Score, topic breakdown and tab-switch count land in a spreadsheet. No paid host and no separate server." }
-          ],
-          links: [
-            { kind: "demo", label: "Live exam", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/IKR9", short: "github.com/R1M1R/IKR9" }
           ]
         },
         {
@@ -400,7 +339,7 @@ window.RESUME = {
           tags: ["lesson", "python"],
           stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
           points: [
-            { task: "A 27-hour Python course (lessons 21–47, seven chapters) in a room where you cannot install an interpreter on every phone.", solution: "A mobile course in the browser. Student code runs on Skulpt, progress stays on the device, and pasting someone else’s code into tasks is blocked. The summary screen posts one row to Google Sheets through Apps Script, with a verification code.", result: "Chapters 1–2 are open; the next one unlocks at grade 3 or better. Python runs with nothing to install." }
+            { task: "27 hours of Python in a room where an interpreter cannot be installed on every computer.", solution: "Student code runs on Skulpt in the phone browser. Progress stays on the device, and the summary posts one row to Google Sheets.", result: "Nothing to install, so the number of PCs no longer caps the practice. The next chapter unlocks at grade 3 or better." }
           ],
           links: [
             { kind: "demo", label: "Live course", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
@@ -408,79 +347,50 @@ window.RESUME = {
           ]
         },
         {
-          repo: "Practicum-7kl",
-          title: "NEON-7 — logic operations",
-          language: "JavaScript",
+          repo: "IKR9",
+          title: "IKR9",
+          language: "HTML",
           year: "2026",
-          tags: ["lesson", "offline", "pwa"],
-          stack: ["HTML", "CSS", "JavaScript", "PWA"],
+          tags: ["assessment", "automation"],
+          stack: ["HTML", "JavaScript", "Google Apps Script"],
           points: [
-            { task: "Two lessons on logic (NOT, AND, OR, XOR, implication) in a room where the network may die after the first load.", solution: "A PWA with a manifest and a service worker. Progress stays on the phone under a nickname. Adding ?demo=1 widens the layout for the projector.", result: "After the first HTTPS open, the next launch comes from the browser cache. The journal mark appears once the required parts are done: 5 from 85 points, 4 from 70, 3 from 50." }
+            { task: "Tests and exams in grades 6, 7 and 9 were transferred by hand.", solution: "A web exam with its own Google Apps Script endpoint per grade. Leaving the tab is logged, and a verification code remains if the network fails.", result: "The score and the topic breakdown land in a spreadsheet on their own." }
           ],
           links: [
-            { kind: "demo", label: "Live lesson", href: "https://r1m1r.github.io/Practicum-7kl/", short: "r1m1r.github.io/Practicum-7kl" },
+            { kind: "demo", label: "Live exam", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/IKR9", short: "github.com/R1M1R/IKR9" }
+          ]
+        },
+        {
+          repo: "Practicum-7kl",
+          title: "Lessons for a 4K board and BYOD",
+          language: "JavaScript",
+          year: "2026",
+          tags: ["lesson", "offline", "pwa", "ai"],
+          stack: ["HTML", "CSS", "JavaScript", "PWA"],
+          points: [
+            { task: "Teach on a large display and practise on phones when the classroom network drops.", solution: "NEON-7 is a logic PWA that stays in the cache after the first open. Beside it, self-contained HTML for the board and the phone: OS and sensors, AI and ethics, conditions and loops.", result: "The lesson runs from the 4K board and from the student’s device, with no separate server." }
+          ],
+          links: [
+            { kind: "demo", label: "NEON-7", href: "https://r1m1r.github.io/Practicum-7kl/", short: "r1m1r.github.io/Practicum-7kl" },
+            { kind: "demo", label: "AI and ethics", href: "https://r1m1r.github.io/Lesson3_ai_mobile/", short: "r1m1r.github.io/Lesson3_ai_mobile" },
+            { kind: "demo", label: "OS and sensors", href: "https://r1m1r.github.io/lesson2_os_sensors_mobile/", short: "r1m1r.github.io/lesson2_os_sensors_mobile" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Practicum-7kl", short: "github.com/R1M1R/Practicum-7kl" }
           ]
         },
         {
-          repo: "Lesson3_ai_mobile",
-          title: "Board + phone lessons",
-          language: "HTML",
+          repo: "auca-summer-app",
+          title: "AUCA Summer",
+          language: "TypeScript",
           year: "2026",
-          tags: ["lesson", "offline", "ai"],
-          stack: ["HTML5", "CSS", "JavaScript"],
+          tags: ["pwa"],
+          stack: ["React", "TypeScript", "Firebase", "RU/EN", "PWA"],
           points: [
-            { task: "Teach on a large display and let students practise on phones, with no app server and no dependence on Wi-Fi.", solution: "Three self-contained HTML files: the OS and phone sensors, neural nets and ethics, and a conditions-and-loops practicum. The sensors lesson reads the device’s own sensors. There is no build step.", result: "A lesson opens from GitHub Pages or as a local file on the board. The network is only needed for the first open." }
+            { task: "An English-speaking exchange student needed a guide: schedule, diary, and a calm view for the host family.", solution: "A bilingual portal on React and Firebase, student and family roles, a demo mode, and a build for older Android phones.", result: "Live on Vercel. This is support for an international student, not only a school classroom." }
           ],
           links: [
-            { kind: "demo", label: "AI and ethics", href: "https://r1m1r.github.io/Lesson3_ai_mobile/", short: "r1m1r.github.io/Lesson3_ai_mobile" },
-            { kind: "demo", label: "OS and sensors", href: "https://r1m1r.github.io/lesson2_os_sensors_mobile/", short: "r1m1r.github.io/lesson2_os_sensors_mobile" },
-            { kind: "demo", label: "Conditions and loops", href: "https://r1m1r.github.io/7OpenPracti/", short: "r1m1r.github.io/7OpenPracti" },
-            { kind: "github", label: "Source", href: "https://github.com/R1M1R/Lesson3_ai_mobile", short: "github.com/R1M1R/Lesson3_ai_mobile" }
-          ]
-        },
-        {
-          repo: "9-",
-          title: "IT projects, grade 9",
-          language: "HTML",
-          year: "2026",
-          tags: ["lesson", "offline"],
-          stack: ["HTML", "CSS", "JavaScript"],
-          points: [
-            { task: "A term-long team project falls apart when roles, the topic and progress live in a chat.", solution: "One offline HTML file: team sign-in, an Agile-style board, roles, a topic for the term, and a CSV export of progress.", result: "The class runs without a backend. The teacher takes a file, not a thread." }
-          ],
-          links: [
-            { kind: "demo", label: "Live board", href: "https://r1m1r.github.io/9-/", short: "r1m1r.github.io/9-" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/9-", short: "github.com/R1M1R/9-" }
-          ]
-        },
-        {
-          repo: "teacher-tools",
-          title: "Test checking and grade reports",
-          language: "Python",
-          year: "2025",
-          tags: ["automation", "python"],
-          stack: ["Python", "pandas", "openpyxl", "matplotlib"],
-          points: [
-            { task: "Checking answers against a key, and summarising grades from Excel, was manual.", solution: "test_checker.py marks a spreadsheet row by row. grades_analyzer.py builds a PDF with mean, mode, median and charts.", result: "The report comes from the spreadsheet. These are desktop scripts, not a site: there is a repository and no live demo." }
-          ],
-          links: [
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/teacher-tools", short: "github.com/R1M1R/teacher-tools" }
-          ]
-        },
-        {
-          repo: "ai_game_promt",
-          title: "AI Indie Promo Kit",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["ai"],
-          stack: ["HTML", "CSS", "JavaScript", "OpenAI API"],
-          points: [
-            { task: "An AI lesson needs a concrete pipeline: a short brief becomes a set of working texts, not a vague chat demo.", solution: "The page takes a game’s title, genre, look and mechanic. With the visitor’s own OpenAI key, kept in the browser, it returns image prompts, a Suno style and lyric, Steam copy and a social post. Kits can be restored from a local history and exported as Markdown.", result: "One flow shows the whole pipeline. The page does not render the art or the music; it prepares the briefs for those tools." }
-          ],
-          links: [
-            { kind: "demo", label: "Open the tool", href: "https://r1m1r.github.io/ai_game_promt/", short: "r1m1r.github.io/ai_game_promt" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/ai_game_promt", short: "github.com/R1M1R/ai_game_promt" }
+            { kind: "demo", label: "Live portal", href: "https://auca-summer-app.vercel.app/", short: "auca-summer-app.vercel.app" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/auca-summer-app", short: "github.com/R1M1R/auca-summer-app" }
           ]
         }
       ],
@@ -491,11 +401,10 @@ window.RESUME = {
         { title: "Classroom IT", items: ["Windows and Linux Mint", "Ventoy / WinPE", "PowerShell scripts", "PCs and printers"] }
       ],
       education: [
-        { title: "Higher education", detail: "Vocational Education (Information Technology), qualification: computer science teacher. [University, year]" },
-        { title: "Higher education", detail: "Vocational Education (Interior Design). [University, year]" },
-        { title: "Professional retraining", detail: "Computer Science and Technology in Education — MAPK / Pedcampus." },
-        { title: "Course", detail: "Python Developer — Yandex Practicum." },
-        { title: "Attestation", detail: "Independent STEM subject attestation in computer science — 87.5% (November 2025)." }
+        { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
+        { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
+        { title: "2023", detail: "Yandex Practicum. Python Developer program." },
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
       ],
       languages: [
         { name: "Russian", level: "Native" },
@@ -518,7 +427,7 @@ window.RESUME = {
       valueTitle: "Какие задачи закрываю удалённо",
       value: [
         { title: "EdTech и Learning Experience Design", text: "Сухую методичку превращаю в веб-тренажёр, симуляцию, мобильный сценарий или тест, который проверяется сам. Сценарий и интерфейс делаю вместе с кодом." },
-        { title: "AI-assisted MVP и веб-приложения", text: "Быстро собираю и выкладываю рабочие прототипы: промо-инструменты, кабинеты и PWA на HTML5/JS, Next.js, Firebase, GitHub Pages и Vercel. Это прототипы с адресом, не слайды." },
+        { title: "Веб-приложения, PWA и Telegram-боты", text: "Собираю и выкладываю веб-приложения, PWA и Telegram-боты (Python / Aiogram): промо-инструменты и кабинеты на HTML5/JS, Next.js, Firebase, GitHub Pages и Vercel." },
         { title: "Автоматизация и EdTech Ops", text: "Убираю ручной перенос: приём ответов и журналы на Google Apps Script, данные в Firebase, отчёты скриптами на Python." },
         { title: "Интерактив и браузерные игры", text: "Игровые механики и браузерные игры для вовлечения. Интерфейс опирается на дизайн-образование: сетка, тип, состояние, а не случайный неон." }
       ],
@@ -547,7 +456,7 @@ window.RESUME = {
           points: [
             {
               task: "Ежедневная информатика в 10 классах без готовой цифровой среды.",
-              solution: "Модули с нуля и внедрение своих инструментов в обычный урок, плюс соорганизация общешкольных событий.",
+              solution: "Модули с нуля и свои инструменты в обычном уроке. Для 9 класса — офлайн-доска проектов с CSV, сверка тестов и PDF-сводка — скриптами на Python. Плюс соорганизация общешкольных событий.",
               result: "Инструменты стоят в расписании. «День науки» — 164 ученика 9–10 классов; встречи для 80+ педагогов."
             }
           ],
@@ -569,14 +478,29 @@ window.RESUME = {
       projectsTitle: "Кейсы: задача, стек, что получилось",
       projects: [
         {
+          repo: "duty-free-erp-system",
+          title: "Duty Free ERP — прототип",
+          language: "TypeScript",
+          year: "2026",
+          tags: ["product"],
+          stack: ["Next.js", "React", "TypeScript", "RU/EN"],
+          points: [
+            { task: "Нужен рабочий интерфейс кассы duty-free: чек, склад, смены, лимиты и роли, на двух языках.", solution: "Собрал Next.js-прототип. Состояние живёт в браузере, четыре роли, демо-вход PIN 0000. Серверной базы в этой версии нет.", result: "Сценарий можно пройти на Vercel от прихода товара до закрытия смены." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://duty-free-erp-system.vercel.app/", short: "duty-free-erp-system.vercel.app" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/duty-free-erp-system", short: "github.com/R1M1R/duty-free-erp-system" }
+          ]
+        },
+        {
           repo: "IKR9",
-          title: "IKR9 — приём ответов без хостинга",
+          title: "IKR9 — serverless assessment",
           language: "HTML",
           year: "2026",
-          tags: ["automation", "product", "lxd"],
+          tags: ["automation", "product"],
           stack: ["HTML", "JavaScript", "Google Apps Script"],
           points: [
-            { task: "Принять экзамен 6, 7 и 9 классов и сложить итог в таблицу, не оплачивая сервер.", solution: "Одностраничный интерфейс отправляет ответ в веб-приложение Apps Script: у каждой параллели свой URL. В строке — балл, темы и число уходов со вкладки. Если сеть отвалилась, на экране остаётся код для ручной сдачи.", result: "Автоматический приём, подсчёт и строка в таблице. Отдельной базы и платного хостинга нет." }
+            { task: "Принять экзамен 6, 7 и 9 классов и сложить аналитику в таблицу без платного сервера.", solution: "Одностраничный интерфейс шлёт ответ в Google Apps Script: у каждой параллели свой URL. В строке балл, темы и число уходов со вкладки. Если сеть упала, остаётся код сверки.", result: "Приём, подсчёт и строка в таблице работают без отдельной базы и без хостинга." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
@@ -584,33 +508,33 @@ window.RESUME = {
           ]
         },
         {
-          repo: "Urok-script",
-          title: "ПайтонЛаб 7 — Python в браузере",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["product", "lxd", "python"],
-          stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
-          points: [
-            { task: "Перенести курс Python на телефон ученика без установки среды.", solution: "Лёгкое веб-приложение: Skulpt исполняет код в браузере, прогресс лежит на устройстве, итог одной строкой уходит в таблицу. Главы открываются по порогу оценки.", result: "Нулевой порог установки. 27 уроков, семь глав, живой адрес на GitHub Pages." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Urok-script", short: "github.com/R1M1R/Urok-script" }
-          ]
-        },
-        {
           repo: "7-kl-Model",
-          title: "Цифролаб 7 — миссии и журнал",
+          title: "Цифролаб 7 — mobile-first, Firebase",
           language: "JavaScript",
           year: "2026",
           tags: ["product", "lxd"],
           stack: ["HTML", "CSS", "JavaScript", "Firebase"],
           points: [
-            { task: "Оцениваемая практика по моделированию, где у каждого ученика свои числа, а учителю нужен журнал, а не папка скриншотов.", solution: "Статический фронтенд на GitHub Pages и Firebase для журнала и рейтинга группы. Код результата связывает балл с учеником. Запасные стили работают без CDN.", result: "Четыре миссии открываются с телефона. Журнал ведёт Firebase. Исполнение Python — отдельный продукт, ПайтонЛаб 7." }
+            { task: "Оцениваемая практика с телефона, где у каждого ученика свои числа, а учителю нужен журнал.", solution: "Mobile-first веб-приложение на GitHub Pages. Журнал и рейтинг группы — Firebase, код результата связывает балл с учеником.", result: "Четыре миссии открываются с телефона, баллы собираются в базу без папки скриншотов." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/7-kl-Model/", short: "r1m1r.github.io/7-kl-Model" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/7-kl-Model", short: "github.com/R1M1R/7-kl-Model" }
+          ]
+        },
+        {
+          repo: "Urok-script",
+          title: "ПайтонЛаб 7 — sandbox на Skulpt",
+          language: "JavaScript",
+          year: "2026",
+          tags: ["product", "lxd", "python"],
+          stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
+          points: [
+            { task: "Интерактивный курс Python, который запускается в браузере ученика.", solution: "Песочница на Skulpt: код исполняется на странице, прогресс лежит на устройстве, итог одной строкой уходит в таблицу. Главы открываются по порогу оценки.", result: "LXD от сценария до рабочего тренажёра: 27 уроков, нулевая установка." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Urok-script", short: "github.com/R1M1R/Urok-script" }
           ]
         },
         {
@@ -621,7 +545,7 @@ window.RESUME = {
           tags: ["ai", "product"],
           stack: ["HTML", "CSS", "JavaScript", "OpenAI API"],
           points: [
-            { task: "Из одного брифа игры получить пакет промо-текстов: картинка, музыка, страница магазина, пост.", solution: "Форма на GitHub Pages. Ключ OpenAI вводит владелец и он остаётся в localStorage, на мой сервер не уходит — сервера нет. На выходе промпты Midjourney, стиль и текст Suno, текст Steam и пост, плюс экспорт в Markdown и локальная история.", result: "Рабочий инструмент, а не обёртка над чатом. Генерацию медиа он не подменяет: готовит точные задания для неё." }
+            { task: "Из одного брифа игры собрать пакет промо: картинка, музыка, страница магазина, пост.", solution: "Веб-инструмент на GitHub Pages. Ключ OpenAI остаётся в браузере владельца. На выходе промпты, текст Steam и пост, плюс экспорт в Markdown.", result: "Один пайплайн вместо ручной сборки каждого текста. Медиа страница не рисует: она готовит задания для инструментов." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/ai_game_promt/", short: "r1m1r.github.io/ai_game_promt" },
@@ -629,63 +553,34 @@ window.RESUME = {
           ]
         },
         {
-          repo: "NEW-GAME-SDC",
-          title: "Аурелия",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["game", "product"],
-          stack: ["JavaScript", "Canvas", "i18n", "Yandex Games SDK"],
-          points: [
-            { task: "Собрать казуальную RPG в браузере, в том числе с заделом под Яндекс Игры, а не одним файлом-демкой.", solution: "Модули game, graphics, rpg, audio, i18n и promo-studio, сцена на canvas, SDK Яндекс Игр подключён в странице.", result: "Играбельная сборка на GitHub Pages. В клиенте подключён SDK Яндекс Игр." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/NEW-GAME-SDC/", short: "r1m1r.github.io/NEW-GAME-SDC" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/NEW-GAME-SDC", short: "github.com/R1M1R/NEW-GAME-SDC" }
-          ]
-        },
-        {
-          repo: "duty-free-erp-system",
-          title: "Duty Free ERP — прототип кассы",
-          language: "TypeScript",
-          year: "2026",
-          tags: ["product"],
-          stack: ["Next.js", "React", "TypeScript", "Tailwind"],
-          points: [
-            { task: "Показать двуязычную кассу duty-free: чек, склад, смены, лимиты, роли.", solution: "Next.js-приложение. Состояние в браузере (localStorage), интерфейс RU/EN, четыре роли. Серверной базы в этой версии нет — так и написано в репозитории. Демо-вход: PIN 0000.", result: "Живое демо на Vercel для прохода по сценарию. Это прототип интерфейса и правил, не касса аэропорта в проде." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://duty-free-erp-system.vercel.app/", short: "duty-free-erp-system.vercel.app" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/duty-free-erp-system", short: "github.com/R1M1R/duty-free-erp-system" }
-          ]
-        },
-        {
-          repo: "auca-summer-app",
-          title: "AUCA Summer — расписание и дневник",
-          language: "TypeScript",
-          year: "2026",
-          tags: ["product", "pwa"],
-          stack: ["React", "TypeScript", "Vite", "Firebase", "i18next", "PWA"],
-          points: [
-            { task: "Одно приложение для студента и принимающей семьи, включая старые Android WebView, не ломая уже живущую схему Firestore.", solution: "React, TypeScript, Vite, Firebase, интерфейс RU/EN, разные роли и демо-режим, если Firebase недоступен. Отдельная legacy-сборка для Android 5+.", result: "PWA на Vercel: расписание, дневник и обзор для семьи." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://auca-summer-app.vercel.app/", short: "auca-summer-app.vercel.app" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/auca-summer-app", short: "github.com/R1M1R/auca-summer-app" }
-          ]
-        },
-        {
           repo: "Caring-Diary",
-          title: "Caring Diary — офлайн-PWA",
+          title: "Caring Diary — PWA в логике iOS",
           language: "HTML",
           year: "2026",
           tags: ["pwa", "product"],
-          stack: ["HTML", "CSS", "JavaScript", "IndexedDB", "PWA"],
+          stack: ["HTML", "CSS", "JavaScript", "localStorage", "PWA"],
           points: [
-            { task: "Личный дневник, который должен открываться с экрана «Домой» и не ронять вкладку большими фото с камеры.", solution: "Клиентское PWA без аккаунта и без сервера. Записи в localStorage, фото в IndexedDB после сжатия в JPEG на устройстве. Есть экспорт JSON.", result: "Портфельная сборка на GitHub Pages и отдельная на Vercel. Записи и фото остаются на устройстве." }
+            { task: "Личный дневник с экрана «Домой»: трекеры, записи и фото, которые не роняют вкладку.", solution: "PWA с интерфейсом в логике iOS. Трекеры и записи в localStorage, фото сжимаются на устройстве. Аккаунта и сервера нет.", result: "Сборка на GitHub Pages ставится на телефон и держит данные у пользователя." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Caring-Diary/", short: "r1m1r.github.io/Caring-Diary" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Caring-Diary", short: "github.com/R1M1R/Caring-Diary" }
+          ]
+        },
+        {
+          repo: "NEW-GAME-SDC",
+          title: "Аурелия",
+          language: "JavaScript",
+          year: "2026",
+          optional: true,
+          tags: ["game"],
+          stack: ["JavaScript", "Canvas", "i18n", "Yandex Games SDK"],
+          points: [
+            { task: "Казуальная RPG в браузере, с модулями и заделом под Яндекс Игры.", solution: "Отдельные файлы game, graphics, rpg, audio и i18n, сцена на canvas, SDK подключён в странице.", result: "Играбельная сборка на GitHub Pages, в клиенте подключён SDK Яндекс Игр." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/NEW-GAME-SDC/", short: "r1m1r.github.io/NEW-GAME-SDC" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/NEW-GAME-SDC", short: "github.com/R1M1R/NEW-GAME-SDC" }
           ]
         }
       ],
@@ -696,11 +591,10 @@ window.RESUME = {
         { title: "Системная автоматизация", items: ["PowerShell для развёртывания", "Windows", "Linux Mint", "Диагностика рабочих станций"] }
       ],
       education: [
-        { title: "Высшее образование", detail: "Профессиональное обучение (информационные технологии), квалификация — учитель информатики. [ВУЗ, год]" },
-        { title: "Высшее образование", detail: "Профессиональное обучение (дизайн интерьера). [ВУЗ, год]" },
-        { title: "Профессиональная переподготовка", detail: "Информатика и технологии в образовании — МАПК / «Педкампус»." },
-        { title: "Курс", detail: "«Python-разработчик» — Яндекс Практикум." },
-        { title: "Аттестация", detail: "Независимая предметная STEM-аттестация по информатике — 87,5% (ноябрь 2025)." }
+        { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
+        { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
+        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -721,7 +615,7 @@ window.RESUME = {
       valueTitle: "What I take on remotely",
       value: [
         { title: "EdTech and learning experience design", text: "I turn a dry outline into a web trainer, a simulation, a phone flow or a test that marks itself. The scenario, the interface and the code are one job." },
-        { title: "AI-assisted MVPs and web apps", text: "I ship working prototypes quickly: promo tools, cabinets and PWAs on HTML5/JS, Next.js, Firebase, GitHub Pages and Vercel. They have a URL. They are not slides." },
+        { title: "Web apps, PWAs and Telegram bots", text: "I ship web apps, PWAs and Telegram bots (Python / Aiogram): promo tools and cabinets on HTML5/JS, Next.js, Firebase, GitHub Pages and Vercel." },
         { title: "Automation and EdTech ops", text: "I remove manual transfer: answer intake and journals on Google Apps Script, class data in Firebase, and Python scripts for reports." },
         { title: "Interaction and browser games", text: "Game mechanics and browser games where engagement is the point. The interface comes from design training: grid, type, state — not a random neon skin." }
       ],
@@ -750,7 +644,7 @@ window.RESUME = {
           points: [
             {
               task: "Daily computer science for 10 classes, with no ready-made digital environment.",
-              solution: "Modules written from scratch, my own tools in the ordinary lesson, and co-organisation of whole-school events.",
+              solution: "Modules written from scratch and my own tools in the ordinary lesson. Grade 9 uses an offline project board with a CSV export; test checking and the PDF summary are Python scripts. I also co-organise whole-school events.",
               result: "The tools sit in the timetable. Science Day reached 164 students in grades 9–10; sessions reached 80+ teachers."
             }
           ],
@@ -772,14 +666,29 @@ window.RESUME = {
       projectsTitle: "Cases: task, stack, outcome",
       projects: [
         {
+          repo: "duty-free-erp-system",
+          title: "Duty Free ERP — prototype",
+          language: "TypeScript",
+          year: "2026",
+          tags: ["product"],
+          stack: ["Next.js", "React", "TypeScript", "RU/EN"],
+          points: [
+            { task: "A working duty-free checkout interface: receipt, stock, shifts, limits and roles, in two languages.", solution: "A Next.js prototype. State stays in the browser, there are four roles, and the demo PIN is 0000. This version has no server database.", result: "The flow can be walked on Vercel, from goods receipt to closing a shift." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://duty-free-erp-system.vercel.app/", short: "duty-free-erp-system.vercel.app" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/duty-free-erp-system", short: "github.com/R1M1R/duty-free-erp-system" }
+          ]
+        },
+        {
           repo: "IKR9",
-          title: "IKR9 — answer intake without a host",
+          title: "IKR9 — Serverless Assessment Pipeline",
           language: "HTML",
           year: "2026",
-          tags: ["automation", "product", "lxd"],
+          tags: ["automation", "product"],
           stack: ["HTML", "JavaScript", "Google Apps Script"],
           points: [
-            { task: "Run exams for grades 6, 7 and 9 and land the result in a spreadsheet, without paying for a server.", solution: "A single-page UI posts to a Google Apps Script web app, one URL per grade. The row carries the score, topics and tab-switch count. If the network fails, a fallback code stays on screen.", result: "Automatic intake, scoring and a row in a sheet. No separate database and no paid host." }
+            { task: "Collect exams for grades 6, 7 and 9 into a spreadsheet without paying for a server.", solution: "A single-page UI posts to Google Apps Script, one URL per grade. The row carries the score, topics and tab-switch count. A verification code remains if the network fails.", result: "Intake, scoring and the spreadsheet row run with no separate database and no paid host." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/IKR9/", short: "r1m1r.github.io/IKR9" },
@@ -787,33 +696,33 @@ window.RESUME = {
           ]
         },
         {
-          repo: "Urok-script",
-          title: "Python Lab 7 — Python in the browser",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["product", "lxd", "python"],
-          stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
-          points: [
-            { task: "Put a Python course on a student phone without installing a runtime.", solution: "A light web app: Skulpt runs the code in the browser, progress stays on the device, and the summary posts one row to a sheet. Chapters unlock on a grade threshold.", result: "Nothing to install. 27 lessons, seven chapters, a live URL on GitHub Pages." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Urok-script", short: "github.com/R1M1R/Urok-script" }
-          ]
-        },
-        {
           repo: "7-kl-Model",
-          title: "Digital Lab 7 — missions and a journal",
+          title: "Digital Lab 7 — mobile-first, Firebase",
           language: "JavaScript",
           year: "2026",
           tags: ["product", "lxd"],
           stack: ["HTML", "CSS", "JavaScript", "Firebase"],
           points: [
-            { task: "Graded modelling practice where each student gets different numbers, and the teacher needs a journal rather than a folder of screenshots.", solution: "A static front end on GitHub Pages and Firebase for the journal and the group rating. A result code binds the score to the student. Fallback CSS still works if the CDN is down.", result: "Four missions open on a phone. Firebase keeps the journal. In-browser Python is the separate product, Python Lab 7." }
+            { task: "Graded practice on a phone, with different numbers per student and a journal for the teacher.", solution: "A mobile-first web app on GitHub Pages. Firebase holds the group journal and rating. A result code binds the score to the student.", result: "Four missions open on a phone, and the scores land in a database instead of a folder of screenshots." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/7-kl-Model/", short: "r1m1r.github.io/7-kl-Model" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/7-kl-Model", short: "github.com/R1M1R/7-kl-Model" }
+          ]
+        },
+        {
+          repo: "Urok-script",
+          title: "Python Lab 7 — in-browser sandbox",
+          language: "JavaScript",
+          year: "2026",
+          tags: ["product", "lxd", "python"],
+          stack: ["HTML", "JavaScript", "Skulpt", "Google Apps Script"],
+          points: [
+            { task: "An interactive Python course that runs in the student’s browser.", solution: "A Skulpt sandbox: code executes on the page, progress stays on the device, and the summary posts one row to a sheet. Chapters unlock on a grade threshold.", result: "LXD from the scenario to a working trainer: 27 lessons, nothing to install." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Urok-script/", short: "r1m1r.github.io/Urok-script" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Urok-script", short: "github.com/R1M1R/Urok-script" }
           ]
         },
         {
@@ -824,7 +733,7 @@ window.RESUME = {
           tags: ["ai", "product"],
           stack: ["HTML", "CSS", "JavaScript", "OpenAI API"],
           points: [
-            { task: "Turn one game brief into a promo pack: image, music, store page, social post.", solution: "A form on GitHub Pages. The OpenAI key belongs to the visitor and stays in localStorage — there is no server of mine to send it to. Output is Midjourney prompts, a Suno style and lyric, Steam copy and a post, plus Markdown export and a local history.", result: "A working tool, not a chat wrapper. It does not generate the media; it writes the briefs for the tools that do." }
+            { task: "Turn one game brief into a promo pack: image, music, store page, social post.", solution: "A web tool on GitHub Pages. The OpenAI key stays in the owner’s browser. Output is prompts, Steam copy and a post, plus a Markdown export.", result: "One pipeline instead of writing each text by hand. The page prepares the briefs; it does not render the media." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/ai_game_promt/", short: "r1m1r.github.io/ai_game_promt" },
@@ -832,63 +741,34 @@ window.RESUME = {
           ]
         },
         {
-          repo: "NEW-GAME-SDC",
-          title: "Aurelia",
-          language: "JavaScript",
-          year: "2026",
-          tags: ["game", "product"],
-          stack: ["JavaScript", "Canvas", "i18n", "Yandex Games SDK"],
-          points: [
-            { task: "Build a casual renovation RPG in the browser, including a path toward Yandex Games, not a single-file sketch.", solution: "Separate modules for game, graphics, rpg, audio, i18n and a promo studio, a canvas scene, and the Yandex Games SDK loaded by the page.", result: "A playable build on GitHub Pages, with the Yandex Games SDK loaded in the client." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/NEW-GAME-SDC/", short: "r1m1r.github.io/NEW-GAME-SDC" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/NEW-GAME-SDC", short: "github.com/R1M1R/NEW-GAME-SDC" }
-          ]
-        },
-        {
-          repo: "duty-free-erp-system",
-          title: "Duty Free ERP — checkout prototype",
-          language: "TypeScript",
-          year: "2026",
-          tags: ["product"],
-          stack: ["Next.js", "React", "TypeScript", "Tailwind"],
-          points: [
-            { task: "Show a bilingual duty-free checkout: receipt, stock, shifts, limits, roles.", solution: "A Next.js app. State lives in the browser (localStorage), the UI is RU/EN, and there are four roles. This version has no server database — the repository says so. Demo sign-in: PIN 0000.", result: "A live Vercel demo you can click through. It is an interface and rules prototype, not an airport till in production." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://duty-free-erp-system.vercel.app/", short: "duty-free-erp-system.vercel.app" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/duty-free-erp-system", short: "github.com/R1M1R/duty-free-erp-system" }
-          ]
-        },
-        {
-          repo: "auca-summer-app",
-          title: "AUCA Summer — schedule and diary",
-          language: "TypeScript",
-          year: "2026",
-          tags: ["product", "pwa"],
-          stack: ["React", "TypeScript", "Vite", "Firebase", "i18next", "PWA"],
-          points: [
-            { task: "One app for a student and a host family, including old Android WebViews, without renaming a Firestore schema that was already live.", solution: "React, TypeScript, Vite, Firebase, RU/EN copy, separate roles, and a demo mode if Firebase is absent. A legacy bundle covers Android 5+.", result: "A PWA on Vercel: schedule, diary, and a family view." }
-          ],
-          links: [
-            { kind: "demo", label: "Live demo", href: "https://auca-summer-app.vercel.app/", short: "auca-summer-app.vercel.app" },
-            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/auca-summer-app", short: "github.com/R1M1R/auca-summer-app" }
-          ]
-        },
-        {
           repo: "Caring-Diary",
-          title: "Caring Diary — offline PWA",
+          title: "Caring Diary — iOS-styled PWA",
           language: "HTML",
           year: "2026",
           tags: ["pwa", "product"],
-          stack: ["HTML", "CSS", "JavaScript", "IndexedDB", "PWA"],
+          stack: ["HTML", "CSS", "JavaScript", "localStorage", "PWA"],
           points: [
-            { task: "A private diary that installs to the home screen and does not crash the tab on large camera photos.", solution: "A client-side PWA with no account and no server. Notes stay in localStorage; photos go to IndexedDB after on-device JPEG compression. JSON export is included.", result: "A portfolio build on GitHub Pages and another on Vercel. Notes and photos stay on the device." }
+            { task: "A private diary on the home screen: trackers, notes and photos that do not crash the tab.", solution: "An iOS-styled PWA. Trackers and notes stay in localStorage, and photos are compressed on the device. There is no account and no server.", result: "The GitHub Pages build installs on a phone and keeps the data with the user." }
           ],
           links: [
             { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/Caring-Diary/", short: "r1m1r.github.io/Caring-Diary" },
             { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/Caring-Diary", short: "github.com/R1M1R/Caring-Diary" }
+          ]
+        },
+        {
+          repo: "NEW-GAME-SDC",
+          title: "Aurelia",
+          language: "JavaScript",
+          year: "2026",
+          optional: true,
+          tags: ["game"],
+          stack: ["JavaScript", "Canvas", "i18n", "Yandex Games SDK"],
+          points: [
+            { task: "A casual RPG in the browser, with modules and a path toward Yandex Games.", solution: "Separate files for game, graphics, rpg, audio and i18n, a canvas scene, and the Yandex Games SDK on the page.", result: "A playable build on GitHub Pages, with the Yandex Games SDK in the client." }
+          ],
+          links: [
+            { kind: "demo", label: "Live demo", href: "https://r1m1r.github.io/NEW-GAME-SDC/", short: "r1m1r.github.io/NEW-GAME-SDC" },
+            { kind: "github", label: "GitHub", href: "https://github.com/R1M1R/NEW-GAME-SDC", short: "github.com/R1M1R/NEW-GAME-SDC" }
           ]
         }
       ],
@@ -899,11 +779,10 @@ window.RESUME = {
         { title: "Systems automation", items: ["PowerShell for setup", "Windows", "Linux Mint", "Workstation diagnosis"] }
       ],
       education: [
-        { title: "Higher education", detail: "Vocational Education (Information Technology), qualification: computer science teacher. [University, year]" },
-        { title: "Higher education", detail: "Vocational Education (Interior Design). [University, year]" },
-        { title: "Professional retraining", detail: "Computer Science and Technology in Education — MAPK / Pedcampus." },
-        { title: "Course", detail: "Python Developer — Yandex Practicum." },
-        { title: "Attestation", detail: "Independent STEM subject attestation in computer science — 87.5% (November 2025)." }
+        { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
+        { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
+        { title: "2023", detail: "Yandex Practicum. Python Developer program." },
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
       ],
       languages: [
         { name: "Russian", level: "Native" },

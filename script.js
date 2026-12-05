@@ -28,7 +28,7 @@
     });
     window.addEventListener("beforeprint", function () {
       document.title = titleFor(state.track, state.lang);
-      document.querySelectorAll(".project.is-filtered-out").forEach(function (node) {
+      document.querySelectorAll(".project.is-filtered-out:not(.optional)").forEach(function (node) {
         node.classList.remove("is-filtered-out");
         node.dataset.printRestore = "1";
       });
@@ -377,8 +377,8 @@
   }
 
   function projectCard(project, ui) {
-    var visible = state.filter === "all" || project.tags.indexOf(state.filter) !== -1;
-    var card = el("article", "project" + (visible ? "" : " is-filtered-out"));
+    var matches = state.filter === "all" ? !project.optional : project.tags.indexOf(state.filter) !== -1;
+    var card = el("article", "project" + (matches ? "" : " is-filtered-out") + (project.optional ? " optional" : ""));
     card.dataset.repo = project.repo || "";
     var top = el("div", "project-top");
     var meta = el("p", "repo-meta");

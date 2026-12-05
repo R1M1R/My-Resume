@@ -60,7 +60,24 @@ window.RESUME = {
       contactEmail: "Почта",
       contactTelegram: "Telegram",
       contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn"
+      contactLinkedin: "LinkedIn",
+      trackLabel: "Профиль",
+      tracksShort: { education: "Школы", builder: "EdTech" },
+      impactLabel: "Ключевые цифры",
+      openCase: "Подробнее",
+      stackLabel: "Стек",
+      live: "Live",
+      langSwitch: "English version",
+      langShort: "EN",
+      copiedLink: "Ссылка для HR скопирована",
+      cmdActions: "Действия",
+      cmdCopyEmail: "Скопировать почту",
+      cmdCopyTelegram: "Скопировать Telegram",
+      cmdGithub: "Открыть GitHub",
+      cmdTrack: "Открыть профиль",
+      cmdCase: "кейс",
+      cmdEmpty: "Ничего не найдено",
+      cmdNav: "↑↓ выбор · Enter выполнить · Esc закрыть"
     },
     en: {
       skip: "Skip to content",
@@ -108,7 +125,24 @@ window.RESUME = {
       contactEmail: "Email",
       contactTelegram: "Telegram",
       contactGithub: "GitHub",
-      contactLinkedin: "LinkedIn"
+      contactLinkedin: "LinkedIn",
+      trackLabel: "Profile",
+      tracksShort: { education: "Schools", builder: "EdTech" },
+      impactLabel: "Key numbers",
+      openCase: "Case study",
+      stackLabel: "Stack",
+      live: "Live",
+      langSwitch: "Русская версия",
+      langShort: "RU",
+      copiedLink: "HR link copied",
+      cmdActions: "Actions",
+      cmdCopyEmail: "Copy email",
+      cmdCopyTelegram: "Copy Telegram",
+      cmdGithub: "Open GitHub",
+      cmdTrack: "Open profile",
+      cmdCase: "case",
+      cmdEmpty: "Nothing found",
+      cmdNav: "↑↓ select · Enter run · Esc close"
     }
   },
   education: {
@@ -268,7 +302,7 @@ window.RESUME = {
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
         { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", extra: "Цифровая 100, международная 100, методическая 99,60, коммуникативная 99,20, организационная 99,20, педагогическая 82." }
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", scores: [{ name: "Цифровая", val: "100" }, { name: "Международная", val: "100" }, { name: "Методическая", val: "99,60" }, { name: "Коммуникативная", val: "99,20" }, { name: "Организационная", val: "99,20" }, { name: "Педагогическая", val: "82" }] }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -432,7 +466,7 @@ window.RESUME = {
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
         { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", extra: "Digital 100, international 100, methodological 99.60, communicative 99.20, organisational 99.20, pedagogical 82." }
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", scores: [{ name: "Digital", val: "100" }, { name: "International", val: "100" }, { name: "Methodological", val: "99.60" }, { name: "Communicative", val: "99.20" }, { name: "Organisational", val: "99.20" }, { name: "Pedagogical", val: "82" }] }
       ],
       languages: [
         { name: "Russian", level: "Native" },
@@ -622,7 +656,7 @@ window.RESUME = {
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
         { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", extra: "Цифровая 100, международная 100, методическая 99,60, коммуникативная 99,20, организационная 99,20, педагогическая 82." }
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", scores: [{ name: "Цифровая", val: "100" }, { name: "Международная", val: "100" }, { name: "Методическая", val: "99,60" }, { name: "Коммуникативная", val: "99,20" }, { name: "Организационная", val: "99,20" }, { name: "Педагогическая", val: "82" }] }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -810,13 +844,52 @@ window.RESUME = {
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
         { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", extra: "Digital 100, international 100, methodological 99.60, communicative 99.20, organisational 99.20, pedagogical 82." }
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", scores: [{ name: "Digital", val: "100" }, { name: "International", val: "100" }, { name: "Methodological", val: "99.60" }, { name: "Communicative", val: "99.20" }, { name: "Organisational", val: "99.20" }, { name: "Pedagogical", val: "82" }] }
       ],
       languages: [
         { name: "Russian", level: "Native" },
         { name: "English", level: "A2, Elementary, preparing for B2. I read technical documentation, work in English-language AI and IT tools, and handle written correspondence." }
       ],
       format: "Remote: full-time, part-time or project-based. Time zone UTC+6. English at work means written correspondence and documentation."
+    }
+  },
+  /* Drawer "context" line per case, keyed by track → lang → repo. Facts only from the profiles above. */
+  caseContext: {
+    education: {
+      ru: {
+        "7-kl-Model": "ОШ №3, Бишкек: 10 параллельных 7-х классов, в кабинете 6 рабочих ПК. Темы — моделирование и формализация.",
+        "Urok-script": "Курс Python для 7 класса в той же школе: 27 часов практики, интерпретатор нельзя поставить на каждый ПК.",
+        "IKR9": "Контрольные и экзамены 6, 7 и 9 классов в ОШ №3, Бишкек.",
+        "Practicum-7kl": "Кабинет информатики ОШ №3: 4K-доска, телефоны учеников и сеть, которая проседает.",
+        "auca-summer-app": "Сопровождение англоязычного студента по обмену и принимающей семьи."
+      },
+      en: {
+        "7-kl-Model": "School No. 3, Bishkek: 10 parallel grade-7 classes, 6 working PCs in the room. Topics: modelling and formalisation.",
+        "Urok-script": "A grade-7 Python course at the same school: 27 hours of practice, and no interpreter on every PC.",
+        "IKR9": "Tests and exams for grades 6, 7 and 9 at School No. 3, Bishkek.",
+        "Practicum-7kl": "The School No. 3 computer room: a 4K board, student phones, and a network that drops.",
+        "auca-summer-app": "Support for an English-speaking exchange student and the host family."
+      }
+    },
+    builder: {
+      ru: {
+        "duty-free-erp-system": "Публичный прототип кассы duty-free на двух языках, деплой на Vercel.",
+        "IKR9": "Школьные экзамены 6, 7 и 9 классов без бюджета на сервер.",
+        "7-kl-Model": "Оцениваемая практика в 7 классах, где рабочих ПК меньше, чем учеников.",
+        "Urok-script": "Интерактивный курс Python из 27 уроков для школьников, в браузере.",
+        "ai_game_promt": "Промо инди-игры из одного брифа: веб-инструмент на GitHub Pages.",
+        "Caring-Diary": "Личное PWA-приложение без аккаунта и сервера.",
+        "NEW-GAME-SDC": "Браузерная казуальная RPG — эксперимент с игровыми механиками."
+      },
+      en: {
+        "duty-free-erp-system": "A public, bilingual duty-free checkout prototype deployed on Vercel.",
+        "IKR9": "School exams for grades 6, 7 and 9, with no budget for a server.",
+        "7-kl-Model": "Graded practice in grade 7, with fewer working PCs than students.",
+        "Urok-script": "A 27-lesson interactive Python course for school students, in the browser.",
+        "ai_game_promt": "Promo for an indie game from one brief: a web tool on GitHub Pages.",
+        "Caring-Diary": "A personal PWA with no account and no server.",
+        "NEW-GAME-SDC": "A casual browser RPG — an experiment with game mechanics."
+      }
     }
   }
 };

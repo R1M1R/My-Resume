@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <meta name="theme-color" content="#F6F3EE">
+  <meta name="theme-color" content="#FAF7F0">
   <title>Emir_Useinov_CV_Education_RU</title>
   <meta name="description" content="Эмир Усеинов — учитель информатики и EdTech-разработчик. Два профиля: школы и удалённые продукты.">
   <meta name="author" content="Emir Useinov">
@@ -24,7 +24,7 @@
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Georgia,serif' font-size='12' font-weight='700' fill='%23F6F3EE'%3EEU%3C/text%3E%3C/svg%3E">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <script type="application/ld+json" id="jsonld">{"@context":"https://schema.org","@type":"Person","name":"Emir Useinov","url":"https://r1m1r.github.io/My-Resume/","email":"useinov.e98@gmail.com","sameAs":["https://github.com/R1M1R","https://t.me/EmBet315"]}</script>
   <script>
@@ -37,9 +37,12 @@
         if (allowed.indexOf(fromStore) !== -1) return fromStore;
         return fallback;
       }
-      var track = pick(tracks, params.get("track"), localStorage.getItem("cv-track"), "education");
-      var lang = pick(langs, params.get("lang"), localStorage.getItem("cv-lang"), "ru");
-      var theme = localStorage.getItem("cv-theme") === "dark" ? "dark" : "light";
+      function stored(key) {
+        try { return localStorage.getItem(key); } catch (error) { return null; }
+      }
+      var track = pick(tracks, params.get("track"), stored("cv-track"), "education");
+      var lang = pick(langs, params.get("lang"), stored("cv-lang"), "ru");
+      var theme = stored("cv-theme") === "dark" ? "dark" : "light";
       var titles = {
         education: { ru: "Emir_Useinov_CV_Education_RU", en: "Emir_Useinov_CV_Education_EN" },
         builder: { ru: "Emir_Useinov_CV_EdTech_Builder_RU", en: "Emir_Useinov_CV_EdTech_Builder_EN" }
@@ -47,6 +50,8 @@
       document.documentElement.lang = lang;
       document.documentElement.dataset.track = track;
       document.documentElement.dataset.theme = theme;
+      document.querySelector('meta[name="color-scheme"]').setAttribute("content", theme);
+      document.querySelector('meta[name="theme-color"]').setAttribute("content", theme === "dark" ? "#09090B" : "#FAF7F0");
       document.title = titles[track][lang];
     })();
   </script>

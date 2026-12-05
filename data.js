@@ -5,7 +5,7 @@ window.RESUME = {
   person: {
     name: { ru: "Эмир Усеинов", en: "Emir Useinov" },
     monogram: "EU",
-    avatar: "avatar.jpg",
+    avatar: "avatar.jpeg",
     email: "useinov.e98@gmail.com",
     telegram: "@EmBet315",
     linkedin: "",
@@ -21,10 +21,12 @@ window.RESUME = {
       langLabel: "Язык",
       themeLight: "Включить тёмную тему",
       themeDark: "Включить светлую тему",
-      print: "Скачать PDF",
-      statusEducation: "Открыт к предложениям · релокация и дистанционно",
-      statusBuilder: "Открыт к предложениям · удалённо, UTC+6",
-      copyLink: "Ссылка для HR",
+      print: "PDF",
+      printFull: "Скачать PDF (A4)",
+      statusEducation: "Открыт к предложениям • ОАЭ / Азия / Удалённо",
+      statusBuilder: "Открыт к предложениям • Удалённо, UTC+6",
+      copyLink: "Скопировать ссылку для HR",
+      copyLinkShort: "Для HR",
       copied: "Скопировано",
       copiedEmail: "Почта скопирована",
       copiedTelegram: "Telegram скопирован",
@@ -32,7 +34,10 @@ window.RESUME = {
       paletteHint: "Поиск",
       close: "Закрыть",
       caseLive: "Открыть Live Demo",
-      caseCode: "Смотреть код на GitHub",
+      caseCode: "GitHub",
+      caseFrame: "Контекст / Задача",
+      caseBuild: "Архитектура и стек",
+      caseEffect: "Измеримый эффект",
       context: "Контекст",
       dockContact: "Связаться",
       jump: "К проектам",
@@ -64,7 +69,8 @@ window.RESUME = {
       trackLabel: "Профиль",
       tracksShort: { education: "Школы", builder: "EdTech" },
       impactLabel: "Ключевые цифры",
-      openCase: "Подробнее",
+      openCase: "Разбор кейса",
+      liveDemo: "Live Demo",
       stackLabel: "Стек",
       live: "Live",
       langSwitch: "English version",
@@ -77,7 +83,15 @@ window.RESUME = {
       cmdTrack: "Открыть профиль",
       cmdCase: "кейс",
       cmdEmpty: "Ничего не найдено",
-      cmdNav: "↑↓ выбор · Enter выполнить · Esc закрыть"
+      cmdNav: "↑↓ выбор · Enter выполнить · Esc закрыть",
+      cmdSections: "Разделы",
+      diagTitle: "Независимая диагностика компетенций",
+      diagKicker: "7 оцениваемых направлений",
+      diagExpert: "Эксперт",
+      diagMax: "MAX",
+      diagHint: "Наведите на шкалу или вершину радара.",
+      skillFocus: "Связанные проекты",
+      skillReset: "Сбросить"
     },
     en: {
       skip: "Skip to content",
@@ -86,18 +100,23 @@ window.RESUME = {
       langLabel: "Language",
       themeLight: "Switch to dark theme",
       themeDark: "Switch to light theme",
-      print: "Download PDF",
-      statusEducation: "Open to offers · relocation and remote teaching",
-      statusBuilder: "Open to offers · remote, UTC+6",
-      copyLink: "HR link",
+      print: "PDF",
+      printFull: "Download PDF (A4)",
+      statusEducation: "Open to offers • UAE / Asia / Remote",
+      statusBuilder: "Open to offers • Remote, UTC+6",
+      copyLink: "Copy link for HR",
+      copyLinkShort: "For HR",
       copied: "Copied",
       copiedEmail: "Email copied",
       copiedTelegram: "Telegram copied",
       palette: "Commands",
       paletteHint: "Search",
       close: "Close",
-      caseLive: "Open live demo",
-      caseCode: "View code on GitHub",
+      caseLive: "Open Live Demo",
+      caseCode: "GitHub",
+      caseFrame: "Context / Task",
+      caseBuild: "Architecture and stack",
+      caseEffect: "Measurable effect",
       context: "Context",
       dockContact: "Contact",
       jump: "Work",
@@ -130,6 +149,7 @@ window.RESUME = {
       tracksShort: { education: "Schools", builder: "EdTech" },
       impactLabel: "Key numbers",
       openCase: "Case study",
+      liveDemo: "Live Demo",
       stackLabel: "Stack",
       live: "Live",
       langSwitch: "Русская версия",
@@ -142,19 +162,44 @@ window.RESUME = {
       cmdTrack: "Open profile",
       cmdCase: "case",
       cmdEmpty: "Nothing found",
-      cmdNav: "↑↓ select · Enter run · Esc close"
+      cmdNav: "↑↓ select · Enter run · Esc close",
+      cmdSections: "Sections",
+      diagTitle: "Teacher Competence Diagnostics",
+      diagKicker: "7 assessed areas",
+      diagExpert: "Expert",
+      diagMax: "MAX",
+      diagHint: "Hover a bar or a radar vertex.",
+      skillFocus: "Related work",
+      skillReset: "Clear"
     }
+  },
+  diagnostics: {
+    total: "92.81",
+    status: { ru: "Эксперт", en: "Expert" },
+    order: {
+      education: ["digital", "international", "method", "comm", "org", "pastoral", "ped"],
+      builder: ["digital", "method", "org", "comm", "international", "pastoral", "ped"]
+    },
+    axes: [
+      { id: "digital", ru: "Цифровая", en: "Digital", radar: { ru: "Цифр.", en: "Digital" }, value: 100, max: true, hint: { ru: "Собственные PWA, Skulpt, Firebase и инструменты на уроке.", en: "Own PWAs, Skulpt, Firebase and tools used in class." } },
+      { id: "international", ru: "Международная", en: "International", radar: { ru: "Междунар.", en: "Intl" }, value: 100, max: true, hint: { ru: "Практика за рубежом, AUCA Summer и двуязычные продукты.", en: "Classroom practice abroad, AUCA Summer and bilingual products." } },
+      { id: "method", ru: "Методическая", en: "Methodological", radar: { ru: "Метод.", en: "Method" }, value: 99.6, hint: { ru: "Авторские модули, миссии и порог оценки в курсе Python.", en: "Original modules, missions and a grade threshold in the Python course." } },
+      { id: "comm", ru: "Коммуникативная", en: "Communicative", radar: { ru: "Комм.", en: "Comm" }, value: 99.2, hint: { ru: "Оценка, разбор по темам и отчёт читаются без ручного пересказа.", en: "The score, the topic breakdown and the report need no retyping." } },
+      { id: "org", ru: "Организационная", en: "Organizational", radar: { ru: "Орг.", en: "Org" }, value: 99.2, hint: { ru: "10 параллельных классов, журнал, CSV и общешкольные события.", en: "10 parallel classes, a journal, CSV export and whole-school events." } },
+      { id: "pastoral", ru: "Воспитательная", en: "Pastoral Care & Mentoring", enBuilder: "Mentoring & Engagement", radar: { ru: "Воспит.", en: "Care", enBuilder: "Mentor" }, value: 99.2, hint: { ru: "Наставничество, проектная работа и «День науки» для 164 учеников.", en: "Mentoring, project work and Science Day for 164 students.", enBuilder: "Mentoring, project work and events for 164 students and 80+ teachers." } },
+      { id: "ped", ru: "Педагогическая", en: "Pedagogical", radar: { ru: "Педагог.", en: "Pedagogy" }, value: 82, hint: { ru: "Ежедневная информатика и предметная STEM-аттестация 87,5%.", en: "Daily computer science, plus a STEM subject attestation of 87.5%." } }
+    ]
   },
   education: {
     ru: {
       eyebrow: "Школы · очно и онлайн",
       title: "Учитель информатики • EdTech-интегратор • Преподаватель программирования и Digital Design",
-      summary: "Преподаватель информатики с международным опытом работы. Бакалавр КФУ по дизайну интерьера, профессиональная переподготовка МАПК по информатике и компьютерным технологиям. Проектирую практические модули, внедряю прикладной ИИ в уроки и собираю свои веб-инструменты: журнал в Firebase, Python в браузере, автооценивание и офлайн-уроки для 4K-доски.",
+      summary: "Учитель информатики с практикой за рубежом и в Skyeng. Собираю инструменты урока сам: журнал в Firebase, Python в браузере, автооценивание и офлайн-уроки для 4K-доски.",
       impact: [
-        { value: "5+ лет", label: "Преподавание информатики и программирования: очно за рубежом и онлайн" },
-        { value: "87,5%", label: "Независимая предметная STEM-аттестация учителей информатики, 2025" },
-        { value: "10 классов", label: "Параллельные 7-е классы в 2026–2027 учебном году по авторской практике" },
-        { value: "BYOD & Offline", label: "Свои PWA и автономные уроки там, где мало ПК и пропадает сеть" }
+        { value: "92.81", label: "Оценка «Эксперт» • Цифровая и Международная 100/100" },
+        { value: "5+ лет", label: "Информатика и программирование, РФ/за рубежом и Skyeng" },
+        { value: "10 классов", label: "Параллельное ведение по авторской практике" },
+        { value: "BYOD & Offline", label: "Запущенные PWA и автономные 4K-уроки" }
       ],
       valueTitle: "Ценность для школы",
       value: [
@@ -168,6 +213,12 @@ window.RESUME = {
           role: "Учитель информатики",
           org: "ОШ №3, Бишкек · международный проект «Российский учитель за рубежом», ФГБОУ ЦМС Минпросвещения России",
           when: "2024 — н.в.",
+          highlights: [
+            "В 2026–2027 — **10** параллельных 7-х классов. В кабинете **6** рабочих ПК: практика идёт с телефонов и с офлайн-доски.",
+            "В расписании свои инструменты: Цифролаб 7, ПайтонЛаб 7 и НЕОН-7.",
+            "IKR9 закрывает перенос отметок: оценка, темы и отчёт по классу попадают в таблицу сами.",
+            "«День науки» — **164** ученика 9–10 классов; встречи для **80+** педагогов."
+          ],
           points: [
             {
               task: "В 2026–2027 учебном году — 10 параллельных 7-х классов; раньше также 6-е и 9-е. В кабинете 6 рабочих ПК и офлайн-доска.",
@@ -191,6 +242,10 @@ window.RESUME = {
           role: "Преподаватель программирования",
           org: "Онлайн-школа Skyeng",
           when: "Фев 2024 — фев 2025 и фев 2021 — окт 2022",
+          highlights: [
+            "Индивидуальные и групповые занятия по программированию и цифровой грамотности.",
+            "Два контракта, суммарно **2,5+** года."
+          ],
           points: [
             {
               task: "Школьники приходят с разными целями внутри большой онлайн-школы.",
@@ -203,6 +258,9 @@ window.RESUME = {
           role: "Частный преподаватель информатики и IT-ментор",
           org: "Частная практика",
           when: "2021 — н.в.",
+          highlights: [
+            "ОГЭ, ЕГЭ и менторство по основам тестирования ПО на Python — с **2021** года, параллельно школе и Skyeng."
+          ],
           points: [
             {
               task: "Подготовка к ОГЭ и ЕГЭ и запрос студентов на основы тестирования программ.",
@@ -299,10 +357,10 @@ window.RESUME = {
         { title: "IT-инфраструктура класса", items: ["Windows и Linux Mint", "Ventoy / WinPE", "Скрипты PowerShell", "Настройка ПК и принтеров"] }
       ],
       education: [
+        { title: "2025", detail: "Предметная STEM-аттестация по информатике — 87,5%." },
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
-        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
+        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -313,12 +371,12 @@ window.RESUME = {
     en: {
       eyebrow: "Schools · classroom and online",
       title: "Computer Science & ICT Educator • EdTech Integrator • Coding & Digital Design Specialist",
-      summary: "Computer science teacher with international classroom experience. Bachelor's degree in interior design from Kazan Federal University, and a professional retraining diploma in computer science and IT from MAPK. I design practice-first modules, bring applied AI into lessons, and build the tools a class can open: a Firebase journal, in-browser Python, self-filing assessments, and offline lessons for a 4K board.",
+      summary: "Computer science teacher with classroom practice abroad and at Skyeng. I build the tools a class opens: a Firebase journal, in-browser Python, self-filing tests, and offline lessons for a 4K board.",
       impact: [
-        { value: "5+ years", label: "Teaching CS and programming, in person abroad and online" },
-        { value: "87.5%", label: "Independent STEM subject attestation for CS teachers, 2025" },
-        { value: "10 classes", label: "Parallel grade-7 groups in 2026–27 on an original practical programme" },
-        { value: "BYOD & Offline", label: "Own PWAs and self-contained lessons where PCs and Wi-Fi are scarce" }
+        { value: "92.81", label: "Expert rating • Digital and International 100/100" },
+        { value: "5+ years", label: "Computer science and programming, abroad and at Skyeng" },
+        { value: "10 classes", label: "Parallel groups on an original practical programme" },
+        { value: "BYOD & Offline", label: "PWAs and self-contained 4K lessons in use" }
       ],
       valueTitle: "What a school gets",
       value: [
@@ -332,6 +390,12 @@ window.RESUME = {
           role: "Computer science teacher",
           org: "School No. 3, Bishkek · international project “A Russian Teacher Abroad”, FGBOU TSMS, Ministry of Education of Russia",
           when: "2024 – present",
+          highlights: [
+            "In 2026–27, **10** parallel grade-7 classes. The room has **6** working PCs, so practice runs on phones and on an offline board.",
+            "Digital Lab 7, Python Lab 7 and NEON-7 sit in the timetable.",
+            "IKR9 files the score, the topic breakdown and the class report without retyping.",
+            "Science Day for **164** students in grades 9–10; sessions for **80+** teachers."
+          ],
           points: [
             {
               task: "In 2026–27 I teach 10 parallel grade-7 classes; before that, grades 6 and 9 as well. The room has 6 working PCs and an offline board.",
@@ -355,6 +419,10 @@ window.RESUME = {
           role: "Programming teacher",
           org: "Skyeng, online school",
           when: "Feb 2024 – Feb 2025 and Feb 2021 – Oct 2022",
+          highlights: [
+            "One-to-one and group lessons in programming and digital literacy.",
+            "Two contracts, **2.5+** years in total."
+          ],
           points: [
             {
               task: "School students arrive with different goals inside a large online product.",
@@ -367,6 +435,9 @@ window.RESUME = {
           role: "Private CS tutor and IT mentor",
           org: "Independent practice",
           when: "2021 – present",
+          highlights: [
+            "State exam prep and mentoring on testing fundamentals in Python, ongoing since **2021** alongside school and Skyeng."
+          ],
           points: [
             {
               task: "State exam prep (OGE, EGE) and university students who need the basics of software testing.",
@@ -463,10 +534,10 @@ window.RESUME = {
         { title: "Classroom IT", items: ["Windows and Linux Mint", "Ventoy / WinPE", "PowerShell scripts", "PCs and printers"] }
       ],
       education: [
+        { title: "2025", detail: "STEM subject attestation in computer science — 87.5%." },
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
-        { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
+        { title: "2023", detail: "Yandex Practicum. Python Developer program." }
       ],
       languages: [
         { name: "Russian", level: "Native" },
@@ -479,12 +550,12 @@ window.RESUME = {
     ru: {
       eyebrow: "Удалённо · EdTech, AI, автоматизация",
       title: "EdTech Product Builder • AI-прототипировщик • Специалист по веб-автоматизации и LXD",
-      summary: "Проектирую и быстро запускаю рабочие веб-продукты, интерактивные учебные тренажёры, PWA и системы автоматизации с AI-workflow (Cursor, LLM). В одном лице сходятся три вещи: визуал и пользовательский сценарий (диплом дизайнера), методика (5+ лет в преподавании и EdTech) и сборка до деплоя на GitHub Pages, Vercel, Firebase и Google Apps Script. Макеты без адреса не сдаю.",
+      summary: "Собираю рабочие веб-продукты, тренажёры и автоматизации до адреса на GitHub Pages, Vercel, Firebase или Google Apps Script. Сценарий, интерфейс и деплой — один цикл.",
       impact: [
-        { value: "Идея → MVP", label: "Сборка и деплой PWA, веб-инструментов и прототипов через AI-workflow" },
-        { value: "Full-cycle LXD", label: "От педагогического сценария и интерфейса до кода, который открывается в браузере" },
-        { value: "Автоматизация", label: "Google Apps Script, Firebase, Python-скрипты. Без ручного переноса таблиц" },
-        { value: "5+ лет", label: "EdTech на практике: Skyeng, школьный проект за рубежом, свои тренажёры" }
+        { value: "100 / 100", label: "Цифровая компетенция • Статус «Эксперт» 92.81" },
+        { value: "Idea → Live", label: "Быстрая сборка MVP, PWA и автоматизаций через AI" },
+        { value: "Full-Cycle LXD", label: "От UI/UX и методики до продакшена" },
+        { value: "5+ лет EdTech", label: "Skyeng, международный проект, свои веб-продукты" }
       ],
       valueTitle: "Какие задачи закрываю удалённо",
       value: [
@@ -498,6 +569,10 @@ window.RESUME = {
           role: "Независимый EdTech и AI product builder",
           org: "Свои веб-решения для урока и публичные прототипы",
           when: "2024 — н.в.",
+          highlights: [
+            "Полный цикл до адреса: Цифролаб 7, ПайтонЛаб 7, IKR9, кабинеты на Vercel, «Аурелия», PWA-дневник.",
+            "Журнал в Firebase, приём на Google Apps Script и PDF-сводки на Python — без ручного переноса строк."
+          ],
           points: [
             {
               task: "Учебным и прикладным сценариям не хватало инструмента, который можно открыть, а не описать.",
@@ -515,6 +590,10 @@ window.RESUME = {
           role: "EdTech-интегратор и преподаватель информатики",
           org: "ОШ №3, Бишкек · международный проект ФГБОУ ЦМС Минпросвещения России",
           when: "2024 — н.в.",
+          highlights: [
+            "Информатика в **10** классах: модули и свои инструменты в обычном уроке.",
+            "Для 9 класса — офлайн-доска проектов с CSV. «День науки» — **164** ученика; встречи для **80+** педагогов."
+          ],
           points: [
             {
               task: "Ежедневная информатика в 10 классах без готовой цифровой среды.",
@@ -528,6 +607,10 @@ window.RESUME = {
           role: "Онлайн-преподаватель программирования и ментор",
           org: "Skyeng и частная практика",
           when: "2021 — 2025",
+          highlights: [
+            "**2,5+** года преподавателем программирования в Skyeng и менторство по тестированию на Python.",
+            "Тот же ритм в тренажёрах: короткий цикл, видимый прогресс, сдача с телефона."
+          ],
           points: [
             {
               task: "Понять онлайн-обучение изнутри продукта: внимание, шаг урока, прогресс.",
@@ -653,10 +736,10 @@ window.RESUME = {
         { title: "Системная автоматизация", items: ["PowerShell для развёртывания", "Windows", "Linux Mint", "Диагностика рабочих станций"] }
       ],
       education: [
+        { title: "2025", detail: "Предметная STEM-аттестация по информатике — 87,5%." },
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
-        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
+        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -667,12 +750,12 @@ window.RESUME = {
     en: {
       eyebrow: "Remote · EdTech, AI, automation",
       title: "EdTech Product Builder • AI-Assisted Rapid Prototyper • Automation & LXD Specialist",
-      summary: "I design and ship working web products, interactive learning tools, PWAs and small automations, using an AI workflow (Cursor, LLMs) to move from a brief to a URL. Three things sit in one person: a design degree, five-plus years of teaching and EdTech, and deployment to GitHub Pages, Vercel, Firebase or Google Apps Script.",
+      summary: "I ship working web products, trainers and automations to a URL on GitHub Pages, Vercel, Firebase or Google Apps Script. The scenario, the interface and the deploy are one cycle.",
       impact: [
-        { value: "Idea → MVP", label: "PWAs, web tools and prototypes built and deployed with an AI workflow" },
-        { value: "Full-cycle LXD", label: "From the learning scenario and the interface to code that runs in the browser" },
-        { value: "Automation", label: "Google Apps Script, Firebase, Python scripts — no retyping into sheets" },
-        { value: "5+ years", label: "EdTech in practice: Skyeng, a school project abroad, and my own trainers" }
+        { value: "100 / 100", label: "Digital competence • Expert rating 92.81" },
+        { value: "Idea → Live", label: "MVPs, PWAs and automations assembled with an AI workflow" },
+        { value: "Full-Cycle LXD", label: "From UI, UX and the lesson design to production" },
+        { value: "5+ years EdTech", label: "Skyeng, an international school project, and my own products" }
       ],
       valueTitle: "What I take on remotely",
       value: [
@@ -686,6 +769,10 @@ window.RESUME = {
           role: "Independent EdTech and AI product builder",
           org: "Web tools used in class, and public prototypes",
           when: "2024 – present",
+          highlights: [
+            "Full loop to a URL: Digital Lab 7, Python Lab 7, IKR9, Vercel apps, Aurelia and a diary PWA.",
+            "A Firebase journal, Google Apps Script intake and Python PDF reports — no retyping of each row."
+          ],
           points: [
             {
               task: "Teaching and applied workflows needed something you can open, not something you can only describe.",
@@ -703,6 +790,10 @@ window.RESUME = {
           role: "EdTech integrator and computer science teacher",
           org: "School No. 3, Bishkek · international project, FGBOU TSMS, Ministry of Education of Russia",
           when: "2024 – present",
+          highlights: [
+            "Computer science for **10** classes, with original modules and my own tools in the ordinary lesson.",
+            "Grade 9 uses an offline project board with CSV. Science Day reached **164** students; sessions reached **80+** teachers."
+          ],
           points: [
             {
               task: "Daily computer science for 10 classes, with no ready-made digital environment.",
@@ -716,6 +807,10 @@ window.RESUME = {
           role: "Online programming teacher and mentor",
           org: "Skyeng and private practice",
           when: "2021 – 2025",
+          highlights: [
+            "**2.5+** years teaching programming at Skyeng, plus mentoring on testing basics in Python.",
+            "The same habits move into trainers: a short loop, visible progress, and a task you can finish on a phone."
+          ],
           points: [
             {
               task: "Learn online teaching from inside a product: attention, the lesson step, visible progress.",
@@ -841,10 +936,10 @@ window.RESUME = {
         { title: "Systems automation", items: ["PowerShell for setup", "Windows", "Linux Mint", "Workstation diagnosis"] }
       ],
       education: [
+        { title: "2025", detail: "STEM subject attestation in computer science — 87.5%." },
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
-        { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
+        { title: "2023", detail: "Yandex Practicum. Python Developer program." }
       ],
       languages: [
         { name: "Russian", level: "Native" },

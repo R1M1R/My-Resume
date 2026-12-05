@@ -7,7 +7,7 @@
   };
   var TRACKS = ["education", "builder"];
   var LANGS = ["ru", "en"];
-  var THEME_COLOR = { light: "#FAF7F0", dark: "#09090B" };
+  var THEME_COLOR = { light: "#FAFAF9", dark: "#09090B" };
   var GH_KEY = "cv-gh-repos-v1";
   var GH_URL = "https://api.github.com/users/R1M1R/repos?per_page=100&sort=updated";
   var SVG_NS = "http://www.w3.org/2000/svg";
@@ -70,7 +70,8 @@
       lang: pick(LANGS, params.get("lang"), store.get("cv-lang"), "ru"),
       theme: store.get("cv-theme") === "dark" ? "dark" : "light",
       lock: params.get("lock") === "1",
-      filter: "all"
+      filter: "all",
+      skill: ""
     };
   }
 
@@ -84,7 +85,7 @@
     url.searchParams.set("lang", state.lang);
     if (state.lock) url.searchParams.set("lock", "1");
     else url.searchParams.delete("lock");
-    history.replaceState(null, "", url);
+    try { history.replaceState(null, "", url); } catch (error) { /* file:// */ }
     if (!state.lock) store.set("cv-track", state.track);
     store.set("cv-lang", state.lang);
     store.set("cv-theme", state.theme);
@@ -94,6 +95,8 @@
     if (state.lock || track === state.track || TRACKS.indexOf(track) === -1) return;
     state.track = track;
     state.filter = "all";
+    state.skill = "";
+    state.skillLabel = "";
     reflectUrl();
     transition(render);
   }
@@ -193,6 +196,7 @@
     renderDock(ui);
     applyRepoMeta();
     layoutProjects();
+    applySkillFocus();
     observeCounters();
     onScroll();
   }
@@ -243,12 +247,8 @@
     var bar = document.getElementById("topbar");
     var person = window.RESUME.person;
     var inner = el("div", "topbar-inner");
-    var brand = el("a", "brand", { href: "#content" });
-    brand.append(
-      el("span", "brand-mark", { "aria-hidden": "true" }, person.monogram),
-      el("b", null, null, person.name[state.lang]),
-      el("span", "brand-tag", null, ui.brand)
-    );
+    var brand = el("a", "brand", { href: "#content", "aria-label": person.name[state.lang] });
+    brand.append(el("span", "brand-mark", { "aria-hidden": "true" }, person.monogram));
     var controls = el("div", "controls");
 
     if (!state.lock) {
@@ -275,6 +275,16 @@
       }, lang.toUpperCase()));
     });
     controls.append(langs);
+
+    if (!state.lock) {
+      var hr = el("button", "hr-btn", {
+        type: "button",
+        "aria-label": ui.copyLink,
+        onclick: function () { copyText(hrLink(), ui.copiedLink); }
+      });
+      hr.append(el("span", "hr-full", null, ui.copyLink), el("span", "hr-short", { "aria-hidden": "true" }, ui.copyLinkShort));
+      controls.append(hr);
+    }
 
     controls.append(el("button", "icon-btn", {
       type: "button",
@@ -307,8 +317,8 @@
     main.replaceChildren(
       heroBlock(profile, ui),
       source,
-      impactRow(profile, ui),
       valueBlock(profile),
+      diagnosticsBlock(ui),
       experienceBlock(profile, ui),
       projectBlock(profile, ui),
       skillBlock(profile, ui),
@@ -316,64 +326,106 @@
       langBlock(profile, ui),
       el("footer", "colophon", null, person.name[state.lang] + " · Bishkek · UTC+6 · github.com/R1M1R")
     );
+    revealSections();
   }
 
   function heroBlock(profile, ui) {
     var person = window.RESUME.person;
     var hero = el("header", "hero");
-
-    var identity = el("div", "identity");
-    var meta = el("div", "identity-meta");
-    var status = el("p", "status");
-    status.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
-    meta.append(status, el("p", "eyebrow", null, profile.eyebrow));
-    identity.append(avatarNode(person), meta);
-
+    var copy = el("div", "hero-copy");
     var actions = el("div", "hero-actions no-print");
-    var jump = el("a", "btn btn-primary magnet", { href: "#work" });
-    jump.append(document.createTextNode(ui.jump), icon("M3 8h9.5M8.5 4 12.5 8l-4 4", true));
-    actions.append(jump);
-    if (!state.lock) {
-      actions.append(el("button", "btn magnet", {
-        type: "button",
-        onclick: function () { copyText(hrLink(), ui.copiedLink); }
-      }, ui.copyLink));
-    }
-
-    [
-      identity,
-      el("h1", null, null, person.name[state.lang]),
-      el("p", "headline", null, profile.title),
-      contactList(ui),
-      el("p", "summary", null, profile.summary),
-      actions
-    ].forEach(function (node, index) {
+    var contact = el("button", "btn btn-primary magnet", {
+      type: "button",
+      onclick: function () { copyText(person.email, ui.copiedEmail); }
+    }, ui.dockContact);
+    var pdf = el("button", "btn", { type: "button", onclick: printCv }, ui.printFull);
+    var github = el("a", "btn btn-icon", {
+      href: person.github,
+      target: "_blank",
+      rel: "noopener noreferrer",
+      "aria-label": "GitHub"
+    }, icon("M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4V14c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.8-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.3.6.1-.5.3-.8.5-1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3-1.9 3.7-3.7 3.9.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"));
+    actions.append(contact, pdf, github);
+    [el("p", "eyebrow", null, profile.eyebrow), el("h1", null, null, person.name[state.lang]), headlineNode(profile), el("p", "summary", null, profile.summary), actions, contactList(ui)].forEach(function (node, index) {
       node.style.setProperty("--i", String(index));
-      hero.append(node);
+      copy.append(node);
     });
+    hero.append(copy, portraitCard(person, ui), impactRow(profile, ui));
     return hero;
   }
 
-  function avatarNode(person) {
-    var wrap = el("div", "avatar");
+  function headlineNode(profile) {
+    var node = el("p", "headline");
+    var keys = ["информатики", "Computer Science", "EdTech"];
+    var phrase = "";
+    for (var i = 0; i < keys.length; i += 1) {
+      if (profile.title.indexOf(keys[i]) !== -1) { phrase = keys[i]; break; }
+    }
+    if (!phrase) { node.textContent = profile.title; return node; }
+    var at = profile.title.indexOf(phrase);
+    node.append(
+      document.createTextNode(profile.title.slice(0, at)),
+      el("span", "accent-word", null, phrase),
+      document.createTextNode(profile.title.slice(at + phrase.length))
+    );
+    return node;
+  }
+
+  function portraitCard(person, ui) {
+    var card = el("aside", "portrait");
     var img = document.createElement("img");
     img.alt = person.name[state.lang];
-    img.width = 88;
-    img.height = 88;
+    img.width = 680;
+    img.height = 850;
     img.decoding = "async";
     var sources = [person.avatar, "avatar.jpg", "avatar.jpeg"].filter(function (src, index, list) {
       return src && list.indexOf(src) === index;
     });
     var index = 0;
-    img.onload = function () { wrap.classList.add("has-photo"); };
+    img.onload = function () { card.classList.add("has-photo"); };
     img.onerror = function () {
       index += 1;
       if (index < sources.length) img.src = sources[index];
       else img.remove();
     };
     img.src = sources[0];
-    wrap.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram));
-    return wrap;
+    var badge = el("button", "portrait-badge no-print", {
+      type: "button",
+      onclick: function () {
+        var node = document.getElementById("diagnostics");
+        if (node) node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      }
+    });
+    badge.append(el("b", null, null, "92.81"), document.createTextNode(" • " + ui.diagExpert));
+    var glass = el("p", "portrait-glass");
+    glass.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
+    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram), badge, glass);
+    return card;
+  }
+
+  function richText(text) {
+    var node = el("span");
+    String(text).split(/(\*\*[^*]+\*\*)/).forEach(function (part) {
+      if (part.slice(0, 2) === "**" && part.slice(-2) === "**") node.append(el("strong", null, null, part.slice(2, -2)));
+      else if (part) node.append(document.createTextNode(part));
+    });
+    return node;
+  }
+
+  function revealSections() {
+    var nodes = document.querySelectorAll(".block");
+    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    var observer = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        entry.target.classList.add("is-in");
+        observer.unobserve(entry.target);
+      });
+    }, { threshold: 0.12 });
+    nodes.forEach(function (node) {
+      node.classList.add("reveal");
+      observer.observe(node);
+    });
   }
 
   function contactList(ui) {
@@ -409,11 +461,18 @@
     list.append(item);
   }
 
+  function metricValueClass(value) {
+    var text = String(value);
+    if (/[A-Za-zА-Яа-яЁё]/.test(text) || text.length > 12) return "long";
+    if (text.indexOf("/") !== -1) return "split";
+    return "";
+  }
+
   function impactRow(profile, ui) {
     var row = el("section", "impact", { "aria-label": ui.impactLabel });
     profile.impact.forEach(function (item) {
       var card = el("article", "metric spot");
-      var value = el("b", item.value.length > 12 ? "long" : null, { "data-count": item.value }, item.value);
+      var value = el("b", metricValueClass(item.value), { "data-count": item.value }, item.value);
       card.append(value, el("span", null, null, item.label));
       row.append(card);
     });
@@ -444,12 +503,16 @@
   }
 
   function experienceBlock(profile, ui) {
-    var section = el("section", "block");
+    var section = el("section", "block", { id: "experience" });
     var list = el("ol", "jobs timeline");
     profile.experience.forEach(function (job) {
       var item = el("li", "job");
       var body = el("div", "job-body");
-      body.append(el("h3", null, null, job.role), el("p", "org", null, job.org), pointList(ui, job.points));
+      var bullets = el("ul", "bullets");
+      (job.highlights || []).forEach(function (line) {
+        bullets.append(el("li", null, null, richText(line)));
+      });
+      body.append(el("h3", null, null, job.role), el("p", "org", null, job.org), bullets);
       if (job.note) body.append(el("p", "note", null, job.note));
       item.append(el("div", "when", null, job.when), body);
       list.append(item);
@@ -487,7 +550,9 @@
     profile.projects.forEach(function (project, index) {
       list.append(projectCard(project, ui, index));
     });
-    section.append(sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui)), list);
+    var banner = el("p", "skill-banner no-print", { hidden: "" });
+    banner.append(el("span", "skill-banner-text"), el("button", null, { type: "button", onclick: function () { setSkill(""); } }, ui.skillReset));
+    section.append(sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui)), banner, list);
     return section;
   }
 
@@ -536,6 +601,8 @@
     card.dataset.repo = project.repo || "";
     card.dataset.index = String(index);
 
+    var stage = el("div", "project-stage");
+    stage.append(projectMock(project));
     var top = el("div", "project-top");
     var meta = el("p", "repo-meta");
     meta.append(
@@ -547,15 +614,20 @@
     if (hasDemo(project)) top.append(liveBadge(ui));
 
     var stack = el("ul", "stack");
-    project.stack.forEach(function (item) { stack.append(el("li", null, null, item)); });
+    project.stack.slice(0, 4).forEach(function (item) { stack.append(el("li", null, null, item)); });
 
+    var insight = project.insight || (project.points[0] && project.points[0].result) || "";
     var foot = el("div", "project-foot");
     var links = el("div", "links");
+    var demos = (project.links || []).filter(function (link) { return link.kind === "demo"; });
+    var code = null;
+    (project.links || []).forEach(function (link) { if (link.kind === "github") code = link; });
+    if (demos[0]) links.append(externalLink(demos[0].href, ui.liveDemo));
+    if (code) links.append(externalLink(code.href, "GitHub"));
+    var printed = el("p", "print-links");
     (project.links || []).forEach(function (link) {
       var href = safeUrl(link.href);
-      if (!href) return;
-      links.append(el("a", "text-link", { href: href, target: "_blank", rel: "noopener noreferrer" }, link.label));
-      links.append(el("span", "print-url", null, link.short || href.replace(/^https?:\/\//, "")));
+      if (href) printed.append(el("span", "print-url", null, link.short || href.replace(/^https?:\/\//, "")));
     });
     var open = el("button", "case-btn", {
       type: "button",
@@ -566,13 +638,87 @@
     open.addEventListener("click", function () { openCase(index, open); });
     foot.append(links, open);
 
-    card.append(top, el("h3", null, null, project.title), pointList(ui, project.points), stack, foot);
+    card.append(stage, top, el("h3", null, null, project.title), el("p", "insight", null, insight), stack, foot, printed);
     card.addEventListener("click", function (event) {
       if (event.target.closest("a, button")) return;
       if (String(window.getSelection ? window.getSelection() : "")) return;
       openCase(index, open);
     });
     return card;
+  }
+
+  function externalLink(href, label) {
+    var safe = safeUrl(href);
+    if (!safe) return el("span");
+    return el("a", "text-link", { href: safe, target: "_blank", rel: "noopener noreferrer" }, label);
+  }
+
+  function projectMock(project) {
+    var kind = mockKind(project.repo);
+    var root = el("div", "mock mock-" + kind, { "aria-hidden": "true" });
+    if (kind === "phone") {
+      var device = el("div", "device");
+      var mission = el("div", "mission");
+      mission.append(el("b", null, null, "M1"), el("i"), el("i"), el("i", "short"));
+      device.append(el("div", "device-bar"), mission, el("div", "sync", null, "Firebase"));
+      root.append(device);
+    } else if (kind === "code") {
+      var win = el("div", "win");
+      var bar = el("div", "win-top");
+      bar.append(el("span"), el("span"), el("span"), el("em", null, null, "Skulpt Run"));
+      var code = el("pre");
+      code.append(codeLine("name", " = ", "\"7\""));
+      code.append(document.createTextNode("\n"));
+      code.append(codeLine("print", "(name)"));
+      code.append(document.createTextNode("\n"));
+      code.append(codeLine("for", " i in range(3):"));
+      win.append(bar, code);
+      root.append(win);
+    } else if (kind === "exam") {
+      var dash = el("div", "dash");
+      var kpis = el("div", "kpis");
+      kpis.append(el("b", null, null, "9A"), el("b", null, null, "OK"));
+      var rows = el("div", "rows");
+      rows.append(el("i"), el("i"), el("i"));
+      dash.append(kpis, rows, el("div", "shield", null, "tab"));
+      root.append(dash);
+    } else if (kind === "erp") {
+      var sheet = el("div", "sheet");
+      var chips = el("div", "chips");
+      chips.append(el("span", null, null, "RU"), el("span", null, null, "EN"), el("span", null, null, "PIN"));
+      sheet.append(chips, el("div", "gridlines"));
+      root.append(sheet);
+    } else if (kind === "board") {
+      root.append(el("div", "screen"), el("div", "phone-sm"));
+    } else {
+      var frame = el("div", "frame");
+      var body = el("div", "frame-body");
+      body.append(el("i"), el("i"), el("i", "short"));
+      frame.append(el("div", "frame-bar"), body);
+      root.append(frame);
+    }
+    return root;
+  }
+
+  function codeLine(keyword, rest, stringValue) {
+    var line = el("span", "line");
+    line.append(el("b", null, null, keyword));
+    if (stringValue) line.append(document.createTextNode(rest), el("i", null, null, stringValue));
+    else line.append(document.createTextNode(rest));
+    return line;
+  }
+
+  function mockKind(repo) {
+    if (repo === "7-kl-Model") return "phone";
+    if (repo === "Urok-script") return "code";
+    if (repo === "IKR9") return "exam";
+    if (repo === "duty-free-erp-system") return "erp";
+    if (repo === "Practicum-7kl") return "board";
+    if (repo === "auca-summer-app") return "portal";
+    if (repo === "ai_game_promt") return "promo";
+    if (repo === "Caring-Diary") return "diary";
+    if (repo === "NEW-GAME-SDC") return "game";
+    return "window";
   }
 
   function hasDemo(project) {
@@ -597,13 +743,10 @@
     });
     var isFlag = function (card) { return card.classList.contains("flagship"); };
     var rest = cards;
-    if (cards.length >= 4 && isFlag(cards[0]) && isFlag(cards[1])) {
-      setSpan(cards[0], 4);
-      setSpan(cards[1], 2, 2);
-      cards[1].classList.add("is-tall");
-      setSpan(cards[2], 2);
-      setSpan(cards[3], 2);
-      rest = cards.slice(4);
+    if (cards.length >= 2 && isFlag(cards[0]) && isFlag(cards[1])) {
+      setSpan(cards[0], 3);
+      setSpan(cards[1], 3);
+      rest = cards.slice(2);
     }
     var row = [];
     var used = 0;
@@ -629,12 +772,28 @@
   }
 
   function skillBlock(profile, ui) {
-    var section = el("section", "block");
+    var section = el("section", "block", { id: "skills" });
     var grid = el("div", "skills");
     profile.skills.forEach(function (group) {
       var card = el("article", "skill spot");
       var pills = el("ul", "pills");
-      group.items.forEach(function (item) { pills.append(el("li", null, null, item)); });
+      group.items.forEach(function (item) {
+        var key = skillKey(item);
+        if (!key) {
+          pills.append(el("li", null, null, item));
+          return;
+        }
+        pills.append(el("li", null, null, el("button", null, {
+          type: "button",
+          "data-skill": key,
+          "aria-pressed": "false",
+          onclick: function () {
+            setSkill(state.skill === key ? "" : key, item);
+            var work = document.getElementById("work");
+            if (state.skill && work) work.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+          }
+        }, item)));
+      });
       card.append(el("h3", null, null, group.title), pills);
       grid.append(card);
     });
@@ -642,11 +801,72 @@
     return section;
   }
 
+  function skillKey(text) {
+    var value = String(text || "");
+    if (/\bskulpt\b/i.test(value) && !/python/i.test(value)) return "skulpt";
+    if (/python|skulpt/i.test(value)) return "python";
+    if (/firebase/i.test(value)) return "firebase";
+    if (/apps script/i.test(value)) return "gas";
+    if (/\bpwa\b/i.test(value)) return "pwa";
+    if (/\bai\b|openai|cursor/i.test(value)) return "ai";
+    if (/ui\/ux|интерфейс урока|интерфейс веб|web product interface|lesson ui/i.test(value)) return "ui";
+    return "";
+  }
+
+  function matchesSkill(text, key) {
+    var value = String(text || "");
+    if (key === "skulpt") return /skulpt/i.test(value);
+    if (key === "python") return /python|skulpt/i.test(value);
+    if (key === "firebase") return /firebase/i.test(value);
+    if (key === "gas") return /apps script/i.test(value);
+    if (key === "pwa") return /\bpwa\b/i.test(value);
+    if (key === "ai") return /\bai\b|openai|cursor/i.test(value);
+    if (key === "ui") return /react|css|интерфейс|interface|ui/i.test(value);
+    return false;
+  }
+
+  function projectSkillText(project) {
+    var bits = [project.title, (project.stack || []).join(" "), (project.tags || []).join(" ")];
+    (project.points || []).forEach(function (point) {
+      bits.push(point.task, point.solution, point.result);
+    });
+    return bits.join(" ");
+  }
+
+  function setSkill(key, label) {
+    state.skill = key || "";
+    state.skillLabel = key ? (label || state.skillLabel || key) : "";
+    applySkillFocus();
+  }
+
+  function applySkillFocus() {
+    var ui = currentUi;
+    var active = state.skill;
+    document.querySelectorAll(".project").forEach(function (card) {
+      var project = currentProjects[Number(card.dataset.index)];
+      var hit = !!(active && project && matchesSkill(projectSkillText(project), active));
+      card.classList.toggle("is-hit", hit);
+      card.classList.toggle("is-dim", !!(active && !hit && !card.classList.contains("is-filtered-out")));
+    });
+    var freshLabel = "";
+    document.querySelectorAll("[data-skill]").forEach(function (button) {
+      var on = button.dataset.skill === active;
+      button.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on && !freshLabel) freshLabel = button.textContent;
+    });
+    if (freshLabel) state.skillLabel = freshLabel;
+    var banner = document.querySelector(".skill-banner");
+    if (!banner || !ui) return;
+    banner.hidden = !active;
+    var text = banner.querySelector(".skill-banner-text");
+    if (text) text.textContent = active ? ui.skillFocus + ": " + (state.skillLabel || active) : "";
+  }
+
   function eduBlock(profile, ui) {
-    var section = el("section", "block");
+    var section = el("section", "block", { id: "education" });
     var list = el("ul", "facts");
-    profile.education.forEach(function (item) {
-      var row = el("li");
+    profile.education.forEach(function (item, index) {
+      var row = el("li", index === 0 ? "fact-lead" : (index === 1 ? "fact-sub" : ""));
       var detail = el("span");
       detail.append(document.createTextNode(item.detail));
       if (item.scores && item.scores.length) {
@@ -663,6 +883,209 @@
     });
     section.append(sectionHead(ui.education), list);
     return section;
+  }
+
+  function diagnosticsBlock(ui) {
+    var section = el("section", "block block-diag", { id: "diagnostics" });
+    section.append(el("p", "diag-print print-only", null, diagPrintLine()), scorecard(ui));
+    return section;
+  }
+
+  function axisById(id) {
+    var axes = window.RESUME.diagnostics.axes;
+    for (var i = 0; i < axes.length; i += 1) if (axes[i].id === id) return axes[i];
+    return null;
+  }
+
+  function axisLabel(axis, mode) {
+    var pack = mode === "radar" ? axis.radar : axis;
+    if (state.lang === "en" && state.track === "builder" && pack.enBuilder) return pack.enBuilder;
+    return pack[state.lang];
+  }
+
+  function axisHint(axis) {
+    if (state.lang === "en" && state.track === "builder" && axis.hint.enBuilder) return axis.hint.enBuilder;
+    return axis.hint[state.lang];
+  }
+
+  function formatScore(value) {
+    return value % 1 === 0 ? String(value) : value.toFixed(2);
+  }
+
+  function diagPrintLine() {
+    var data = window.RESUME.diagnostics;
+    var parts = data.order.education.map(function (id) {
+      var axis = axisById(id);
+      return axisLabel(axis, "full") + " " + formatScore(axis.value);
+    });
+    var status = data.status[state.lang];
+    return "Teacher Competence Diagnostics — " + data.total + " / 100 (" + status + "): " + parts.join(" • ");
+  }
+
+  function scorecard(ui) {
+    var data = window.RESUME.diagnostics;
+    var card = el("article", "scorecard screen-only spot");
+    card.setAttribute("aria-label", ui.diagTitle);
+
+    var head = el("div", "diag-head");
+    var titles = el("div", "diag-titles");
+    titles.append(el("h3", null, null, ui.diagTitle), el("p", null, null, ui.diagKicker));
+    var score = el("div", "diag-score");
+    var figure = el("p", "diag-figure");
+    figure.append(el("b", null, { "data-count": data.total }, data.total), el("span", null, null, " / 100"));
+    var pill = el("p", "diag-pill");
+    pill.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(ui.diagExpert));
+    score.append(figure, pill);
+    head.append(titles, score);
+
+    var body = el("div", "diag-body");
+    body.append(radarChart(data, card), barColumn(data, ui, card));
+    var hint = el("p", "diag-hint", { "aria-live": "polite" }, ui.diagHint);
+    card.append(head, body, hint);
+
+    card.addEventListener("pointerleave", function (event) {
+      if (event.pointerType === "touch") return;
+      setDiagActive(card, "");
+    });
+    card.addEventListener("focusout", function (event) {
+      if (!card.contains(event.relatedTarget)) setDiagActive(card, "");
+    });
+    return card;
+  }
+
+  function bindAxis(node, card, id) {
+    node.dataset.axis = id;
+    node.addEventListener("pointerenter", function () { setDiagActive(card, id); });
+    node.addEventListener("focus", function () { setDiagActive(card, id); });
+    node.addEventListener("click", function () { setDiagActive(card, id); });
+  }
+
+  function setDiagActive(card, id) {
+    var ui = currentUi;
+    card.classList.toggle("is-hot", !!id);
+    card.dataset.active = id || "";
+    card.querySelectorAll("[data-axis]").forEach(function (node) {
+      node.classList.toggle("is-on", !!id && node.dataset.axis === id);
+    });
+    var hint = card.querySelector(".diag-hint");
+    var axis = id ? axisById(id) : null;
+    if (hint && ui) hint.textContent = axis ? axisHint(axis) : ui.diagHint;
+  }
+
+  function radarChart(data, card) {
+    var order = data.order.education;
+    var count = order.length;
+    var gradId = "diag-fill-" + Math.random().toString(36).slice(2, 8);
+    var svg = svgEl("svg", {
+      class: "radar",
+      viewBox: "-210 -196 420 392",
+      role: "group",
+      "aria-label": data.total + " / 100"
+    });
+    var title = svgEl("title");
+    title.textContent = data.total + " / 100";
+    var defs = svgEl("defs");
+    var grad = svgEl("linearGradient", { id: gradId, x1: "0", y1: "0", x2: "1", y2: "1" });
+    var stopA = svgEl("stop", { offset: "0" });
+    var stopB = svgEl("stop", { offset: "1" });
+    stopA.setAttribute("style", "stop-color: var(--accent); stop-opacity: 0.55");
+    stopB.setAttribute("style", "stop-color: var(--accent-2); stop-opacity: 0.2");
+    grad.append(stopA, stopB);
+    defs.append(grad);
+    svg.append(title, defs);
+    [0.25, 0.5, 0.75, 1].forEach(function (scale, index, list) {
+      svg.append(svgEl("polygon", {
+        class: "radar-grid" + (index === list.length - 1 ? " is-outer" : ""),
+        points: ringPoints(count, scale)
+      }));
+    });
+    order.forEach(function (id, index) {
+      var outer = polar(index, count, 1);
+      svg.append(svgEl("line", { class: "radar-spoke", x1: "0", y1: "0", x2: outer[0], y2: outer[1] }));
+    });
+    var scaler = svgEl("g", { class: "radar-scaler" });
+    scaler.append(svgEl("polygon", { class: "radar-fill", points: valuePoints(order), fill: "url(#" + gradId + ")" }));
+    svg.append(scaler);
+    order.forEach(function (id, index) {
+      var axis = axisById(id);
+      var dotAt = polar(index, count, axis.value / 100);
+      var labelAt = polar(index, count, 1.36);
+      var group = svgEl("g", { class: "radar-axis", tabindex: "0", role: "button" });
+      group.setAttribute("aria-label", axisLabel(axis, "full") + " " + formatScore(axis.value));
+      group.append(
+        svgEl("circle", { class: "radar-glow", cx: dotAt[0], cy: dotAt[1], r: "14" }),
+        svgEl("circle", { class: "radar-hit", cx: dotAt[0], cy: dotAt[1], r: "16" }),
+        svgEl("circle", { class: "radar-dot", cx: dotAt[0], cy: dotAt[1], r: "4.5" })
+      );
+      var label = svgEl("text", {
+        class: "radar-label",
+        x: labelAt[0],
+        y: labelAt[1],
+        "text-anchor": anchorFor(labelAt[0]),
+        "dominant-baseline": "middle"
+      });
+      label.textContent = axisLabel(axis, "radar");
+      group.append(label);
+      bindAxis(group, card, id);
+      svg.append(group);
+    });
+    return svg;
+  }
+
+  function barColumn(data, ui, card) {
+    var list = el("div", "diag-rows");
+    data.order[state.track].forEach(function (id, index) {
+      var axis = axisById(id);
+      var row = el("button", "diag-row", { type: "button" });
+      var val = el("span", "diag-val");
+      val.append(document.createTextNode(formatScore(axis.value)));
+      if (axis.max) val.append(el("em", "max-badge", null, ui.diagMax));
+      var bar = el("span", "diag-bar", { "aria-hidden": "true" });
+      var fill = document.createElement("i");
+      fill.style.setProperty("--v", String(axis.value));
+      fill.style.transitionDelay = (index * 45) + "ms";
+      bar.append(fill);
+      row.append(el("span", "diag-name", null, axisLabel(axis, "full")), val, bar);
+      row.setAttribute("aria-label", axisLabel(axis, "full") + " " + formatScore(axis.value));
+      bindAxis(row, card, id);
+      list.append(row);
+    });
+    return list;
+  }
+
+  function svgEl(name, attrs) {
+    var node = document.createElementNS(SVG_NS, name);
+    if (attrs) {
+      Object.keys(attrs).forEach(function (key) {
+        if (attrs[key] != null) node.setAttribute(key, attrs[key]);
+      });
+    }
+    return node;
+  }
+
+  function polar(index, count, scale) {
+    var angle = -Math.PI / 2 + index * (2 * Math.PI / count);
+    var radius = 108 * scale;
+    return [(Math.cos(angle) * radius).toFixed(1), (Math.sin(angle) * radius).toFixed(1)];
+  }
+
+  function ringPoints(count, scale) {
+    var points = [];
+    for (var i = 0; i < count; i += 1) points.push(polar(i, count, scale).join(","));
+    return points.join(" ");
+  }
+
+  function valuePoints(order) {
+    return order.map(function (id, index) {
+      return polar(index, order.length, axisById(id).value / 100).join(",");
+    }).join(" ");
+  }
+
+  function anchorFor(x) {
+    var n = Number(x);
+    if (n < -18) return "end";
+    if (n > 18) return "start";
+    return "middle";
   }
 
   function langBlock(profile, ui) {
@@ -735,17 +1158,32 @@
   function observeCounters() {
     if (counterObserver) counterObserver.disconnect();
     counterObserver = null;
-    if (countedOnce || reduceMotion || !("IntersectionObserver" in window)) return;
-    var row = document.querySelector(".impact");
-    if (!row) return;
+    var hosts = [];
+    document.querySelectorAll(".impact, .scorecard").forEach(function (node) { hosts.push(node); });
+    if (reduceMotion || !("IntersectionObserver" in window)) {
+      hosts.forEach(function (node) { node.classList.add("is-in"); });
+      return;
+    }
     counterObserver = new IntersectionObserver(function (entries) {
-      if (!entries.some(function (entry) { return entry.isIntersecting; })) return;
-      counterObserver.disconnect();
-      counterObserver = null;
-      countedOnce = true;
-      row.querySelectorAll("[data-count]").forEach(countUp);
-    }, { threshold: 0.4 });
-    counterObserver.observe(row);
+      entries.forEach(function (entry) {
+        if (!entry.isIntersecting) return;
+        var node = entry.target.classList.contains("diag-head") ? entry.target.closest(".scorecard") : entry.target;
+        if (!node || node.classList.contains("is-in")) return;
+        node.classList.add("is-in");
+        if (node.classList.contains("impact")) {
+          if (!countedOnce) {
+            countedOnce = true;
+            node.querySelectorAll("[data-count]").forEach(countUp);
+          }
+        } else {
+          node.querySelectorAll("[data-count]").forEach(countUp);
+        }
+        counterObserver.unobserve(entry.target);
+      });
+    }, { threshold: 0.2 });
+    hosts.forEach(function (node) {
+      counterObserver.observe(node.classList.contains("scorecard") ? (node.querySelector(".diag-head") || node) : node);
+    });
   }
 
   function countUp(node) {
@@ -850,9 +1288,11 @@
     tiltNode = tilt;
     if (tilt) {
       var rect = tilt.getBoundingClientRect();
-      var dx = Math.max(-0.5, Math.min(0.5, (x - rect.left) / rect.width - 0.5));
-      var dy = Math.max(-0.5, Math.min(0.5, (y - rect.top) / rect.height - 0.5));
-      tilt.style.transform = "perspective(1200px) rotateX(" + (-dy * 4).toFixed(2) + "deg) rotateY(" + (dx * 4).toFixed(2) + "deg)";
+      var dx = clamp((x - rect.left) / rect.width - 0.5, -0.5, 0.5);
+      var dy = clamp((y - rect.top) / rect.height - 0.5, -0.5, 0.5);
+      var tiltY = clamp(dx * 4, -2, 2);
+      var tiltX = clamp(-dy * 4, -2, 2);
+      tilt.style.transform = "perspective(1200px) rotateX(" + tiltX.toFixed(2) + "deg) rotateY(" + tiltY.toFixed(2) + "deg)";
     }
 
     var magnet = finePointer && target ? target.closest(".magnet") : null;
@@ -1006,20 +1446,20 @@
       head.append(meta, titleRow, close);
 
       var body = el("div", "drawer-body");
-      var context = caseContext(project);
-      if (context) body.append(caseSection(ui.context, context, "is-context"));
-      project.points.forEach(function (point) {
-        body.append(
-          caseSection(ui.task, point.task),
-          caseSection(ui.solution, point.solution),
-          caseSection(ui.result, point.result, "is-result")
-        );
+      project.points.forEach(function (point, pointIndex) {
+        var frame = el("section", "case-section is-context");
+        frame.append(el("h3", null, null, ui.caseFrame));
+        if (pointIndex === 0 && caseContext(project)) frame.append(el("p", "case-context", null, caseContext(project)));
+        frame.append(el("p", null, null, point.task));
+        var build = el("section", "case-section");
+        build.append(el("h3", null, null, ui.caseBuild), el("p", null, null, point.solution));
+        if (pointIndex === 0) {
+          var stack = el("ul", "stack");
+          project.stack.forEach(function (item) { stack.append(el("li", null, null, item)); });
+          build.append(stack);
+        }
+        body.append(frame, build, caseSection(ui.caseEffect, point.result, "is-result"));
       });
-      var stack = el("ul", "stack");
-      project.stack.forEach(function (item) { stack.append(el("li", null, null, item)); });
-      var stackSection = el("section", "case-section");
-      stackSection.append(el("h3", null, null, ui.stackLabel), stack);
-      body.append(stackSection);
 
       var actions = el("div", "drawer-actions");
       var demos = (project.links || []).filter(function (link) { return link.kind === "demo"; });
@@ -1063,6 +1503,18 @@
       add(ui.cmdActions, ui.cmdTrack + ": " + ui.tracks[other], function () { setTrack(other); });
       add(ui.cmdActions, ui.copyLink, function () { copyText(hrLink(), ui.copiedLink); }, "lock=1");
     }
+    [
+      ["#diagnostics", ui.diagTitle],
+      ["#experience", ui.experience],
+      ["#work", ui.projects],
+      ["#skills", ui.skills],
+      ["#education", ui.education]
+    ].forEach(function (row) {
+      add(ui.cmdSections, row[1], function () {
+        var node = document.querySelector(row[0]);
+        if (node) node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
+      });
+    });
     currentProjects.forEach(function (project, index) {
       if (!project || (project.optional && state.filter !== "game")) return;
       add(ui.projects, project.title, function () { openCase(index); }, ui.cmdCase, true);

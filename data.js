@@ -187,13 +187,13 @@ window.RESUME = {
       builder: ["digital", "method", "org", "comm", "international", "pastoral", "ped"]
     },
     axes: [
-      { id: "digital", ru: "Цифровая", en: "Digital", radar: { ru: "Цифр.", en: "Digital" }, value: 100, max: true, hint: { ru: "Собственные PWA, Skulpt, Firebase и инструменты на уроке.", en: "Own PWAs, Skulpt, Firebase and tools used in class." } },
-      { id: "international", ru: "Международная", en: "International", radar: { ru: "Междунар.", en: "Intl" }, value: 100, max: true, hint: { ru: "Практика за рубежом, AUCA Summer и двуязычные продукты.", en: "Classroom practice abroad, AUCA Summer and bilingual products." } },
-      { id: "method", ru: "Методическая", en: "Methodological", radar: { ru: "Метод.", en: "Method" }, value: 99.6, hint: { ru: "Авторские модули, миссии и порог оценки в курсе Python.", en: "Original modules, missions and a grade threshold in the Python course." } },
-      { id: "comm", ru: "Коммуникативная", en: "Communicative", radar: { ru: "Комм.", en: "Comm" }, value: 99.2, hint: { ru: "Оценка, разбор по темам и отчёт читаются без ручного пересказа.", en: "The score, the topic breakdown and the report need no retyping." } },
-      { id: "org", ru: "Организационная", en: "Organizational", radar: { ru: "Орг.", en: "Org" }, value: 99.2, hint: { ru: "10 параллельных классов, журнал, CSV и общешкольные события.", en: "10 parallel classes, a journal, CSV export and whole-school events." } },
-      { id: "pastoral", ru: "Воспитательная", en: "Pastoral Care & Mentoring", enBuilder: "Mentoring & Engagement", radar: { ru: "Воспит.", en: "Care", enBuilder: "Mentor" }, value: 99.2, hint: { ru: "Наставничество, проектная работа и «День науки» для 164 учеников.", en: "Mentoring, project work and Science Day for 164 students.", enBuilder: "Mentoring, project work and events for 164 students and 80+ teachers." } },
-      { id: "ped", ru: "Педагогическая", en: "Pedagogical", radar: { ru: "Педагог.", en: "Pedagogy" }, value: 82, hint: { ru: "Ежедневная информатика и предметная STEM-аттестация 87,5%.", en: "Daily computer science, plus a STEM subject attestation of 87.5%." } }
+      { id: "digital", ru: "Цифровая", en: "Digital", radar: { ru: "Цифровая", en: "Digital" }, value: 100, max: true, hint: { ru: "Собственные PWA, Skulpt, Firebase и инструменты на уроке.", en: "Own PWAs, Skulpt, Firebase and tools used in class." } },
+      { id: "international", ru: "Международная", en: "International", radar: { ru: "Международная", en: "International" }, value: 100, max: true, hint: { ru: "Практика за рубежом, AUCA Summer и двуязычные продукты.", en: "Classroom practice abroad, AUCA Summer and bilingual products." } },
+      { id: "method", ru: "Методическая", en: "Methodological", radar: { ru: "Методическая", en: "Method" }, value: 99.6, hint: { ru: "Авторские модули, миссии и порог оценки в курсе Python.", en: "Original modules, missions and a grade threshold in the Python course." } },
+      { id: "comm", ru: "Коммуникативная", en: "Communicative", radar: { ru: "Коммуникативная", en: "Communication" }, value: 99.2, hint: { ru: "Оценка, разбор по темам и отчёт читаются без ручного пересказа.", en: "The score, the topic breakdown and the report need no retyping." } },
+      { id: "org", ru: "Организационная", en: "Organizational", radar: { ru: "Организационная", en: "Organization" }, value: 99.2, hint: { ru: "10 параллельных классов, журнал, CSV и общешкольные события.", en: "10 parallel classes, a journal, CSV export and whole-school events." } },
+      { id: "pastoral", ru: "Воспитательная", en: "Pastoral Care & Mentoring", enBuilder: "Mentoring & Engagement", radar: { ru: "Воспитательная", en: "Mentoring", enBuilder: "Mentoring" }, value: 99.2, hint: { ru: "Наставничество, проектная работа и «День науки» для 164 учеников.", en: "Mentoring, project work and Science Day for 164 students.", enBuilder: "Mentoring, project work and events for 164 students and 80+ teachers." } },
+      { id: "ped", ru: "Педагогическая", en: "Pedagogical", radar: { ru: "Педагогическая", en: "Pedagogy" }, value: 82, hint: { ru: "Ежедневная информатика и предметная STEM-аттестация 87,5%.", en: "Daily computer science, plus a STEM subject attestation of 87.5%." } }
     ]
   },
   education: {
@@ -217,12 +217,12 @@ window.RESUME = {
       experience: [
         {
           role: "Учитель информатики",
-          org: "ОШ №3, Бишкек · международный проект «Российский учитель за рубежом», ФГБОУ ЦМС Минпросвещения России",
-          when: "2024 — н.в.",
+          org: "ОШ №3, Бишкек\n«Российский учитель за рубежом»",
+          when: "2024 — н. в.",
           highlights: [
             "В 2026–2027 — **10** параллельных 7-х классов. В кабинете **6** рабочих ПК: практика идёт с телефонов и с офлайн-доски.",
-            "В расписании свои инструменты: Цифролаб 7, ПайтонЛаб 7 и НЕОН-7.",
-            "IKR9 закрывает перенос отметок: оценка, темы и отчёт по классу попадают в таблицу сами.",
+            "В расписании стоят Цифролаб 7, ПайтонЛаб 7 и НЕОН-7.",
+            "IKR9 убирает ручной перенос: оценка и отчёт по классу сами попадают в таблицу.",
             "«День науки» — **164** ученика 9–10 классов; встречи для **80+** педагогов."
           ],
           points: [
@@ -247,7 +247,7 @@ window.RESUME = {
         {
           role: "Преподаватель программирования",
           org: "Онлайн-школа Skyeng",
-          when: "Фев 2024 — фев 2025 и фев 2021 — окт 2022",
+          when: "2024 — 2025\n2021 — 2022",
           highlights: [
             "Индивидуальные и групповые занятия по программированию и цифровой грамотности.",
             "Два контракта, суммарно **2,5+** года."
@@ -263,7 +263,7 @@ window.RESUME = {
         {
           role: "Частный преподаватель информатики и IT-ментор",
           org: "Частная практика",
-          when: "2021 — н.в.",
+          when: "2021 — н. в.",
           highlights: [
             "ОГЭ, ЕГЭ и менторство по основам тестирования ПО на Python — с **2021** года, параллельно школе и Skyeng."
           ],
@@ -394,7 +394,7 @@ window.RESUME = {
       experience: [
         {
           role: "Computer science teacher",
-          org: "School No. 3, Bishkek · international project “A Russian Teacher Abroad”, FGBOU TSMS, Ministry of Education of Russia",
+          org: "School No. 3, Bishkek\nA Russian Teacher Abroad",
           when: "2024 – present",
           highlights: [
             "In 2026–27, **10** parallel grade-7 classes. The room has **6** working PCs, so practice runs on phones and on an offline board.",
@@ -424,7 +424,7 @@ window.RESUME = {
         {
           role: "Programming teacher",
           org: "Skyeng, online school",
-          when: "Feb 2024 – Feb 2025 and Feb 2021 – Oct 2022",
+          when: "2024 — 2025\n2021 — 2022",
           highlights: [
             "One-to-one and group lessons in programming and digital literacy.",
             "Two contracts, **2.5+** years in total."
@@ -574,7 +574,7 @@ window.RESUME = {
         {
           role: "Независимый EdTech и AI product builder",
           org: "Свои веб-решения для урока и публичные прототипы",
-          when: "2024 — н.в.",
+          when: "2024 — н. в.",
           highlights: [
             "Полный цикл до адреса: Цифролаб 7, ПайтонЛаб 7, IKR9, кабинеты на Vercel, «Аурелия», PWA-дневник.",
             "Журнал в Firebase, приём на Google Apps Script и PDF-сводки на Python — без ручного переноса строк."
@@ -594,8 +594,8 @@ window.RESUME = {
         },
         {
           role: "EdTech-интегратор и преподаватель информатики",
-          org: "ОШ №3, Бишкек · международный проект ФГБОУ ЦМС Минпросвещения России",
-          when: "2024 — н.в.",
+          org: "ОШ №3, Бишкек\n«Российский учитель за рубежом»",
+          when: "2024 — н. в.",
           highlights: [
             "Информатика в **10** классах: модули и свои инструменты в обычном уроке.",
             "Для 9 класса — офлайн-доска проектов с CSV. «День науки» — **164** ученика; встречи для **80+** педагогов."
@@ -794,7 +794,7 @@ window.RESUME = {
         },
         {
           role: "EdTech integrator and computer science teacher",
-          org: "School No. 3, Bishkek · international project, FGBOU TSMS, Ministry of Education of Russia",
+          org: "School No. 3, Bishkek\nA Russian Teacher Abroad",
           when: "2024 – present",
           highlights: [
             "Computer science for **10** classes, with original modules and my own tools in the ordinary lesson.",

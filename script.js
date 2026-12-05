@@ -343,7 +343,7 @@
       target: "_blank",
       rel: "noopener noreferrer",
       "aria-label": "GitHub"
-    }, icon("M8 0C3.6 0 0 3.6 0 8c0 3.5 2.3 6.5 5.5 7.6.4.1.5-.2.5-.4V14c-2.2.5-2.7-1-2.7-1-.4-.9-.9-1.2-.9-1.2-.8-.5.1-.5.1-.5.8.1 1.2.8 1.2.8.7 1.2 1.8.8 2.3.6.1-.5.3-.8.5-1-1.8-.2-3.6-.9-3.6-3.9 0-.9.3-1.6.8-2.1-.1-.2-.4-1 .1-2.1 0 0 .7-.2 2.2.8a7.5 7.5 0 0 1 4 0c1.5-1 2.2-.8 2.2-.8.5 1.1.2 1.9.1 2.1.5.5.8 1.2.8 2.1 0 3-1.9 3.7-3.7 3.9.3.2.5.7.5 1.4v2.1c0 .2.1.5.5.4C13.7 14.5 16 11.5 16 8c0-4.4-3.6-8-8-8z"));
+    }, icon("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.67c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"));
     actions.append(contact, pdf, github);
     [el("p", "eyebrow", null, profile.eyebrow), el("h1", null, null, person.name[state.lang]), headlineNode(profile), el("p", "summary", null, profile.summary), actions, contactList(ui)].forEach(function (node, index) {
       node.style.setProperty("--i", String(index));
@@ -396,10 +396,12 @@
       }
     });
     badge.append(el("b", null, null, "92.81"), document.createTextNode(" • " + ui.diagExpert));
-    var glass = el("p", "portrait-glass");
-    glass.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
-    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram), badge, glass);
-    return card;
+    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram), badge);
+    var wrap = el("aside", "portrait-wrap");
+    var status = el("p", "portrait-status");
+    status.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
+    wrap.append(card, status);
+    return wrap;
   }
 
   function richText(text) {
@@ -501,6 +503,22 @@
     return section;
   }
 
+  function orgNode(org) {
+    var node = el("p", "org");
+    String(org).split("\n").forEach(function (line) {
+      node.append(el("span", null, null, line));
+    });
+    return node;
+  }
+
+  function whenNode(when) {
+    var wrap = el("div", "when");
+    String(when).split("\n").forEach(function (line) {
+      wrap.append(el("span", null, null, line));
+    });
+    return wrap;
+  }
+
   function experienceBlock(profile, ui) {
     var section = el("section", "block", { id: "experience" });
     var list = el("ol", "jobs chronicle");
@@ -511,9 +529,8 @@
       (job.highlights || []).forEach(function (line) {
         bullets.append(el("li", null, null, richText(line)));
       });
-      body.append(el("h3", null, null, job.role), el("p", "org", null, job.org), bullets);
-      if (job.note) body.append(el("p", "note", null, job.note));
-      item.append(el("div", "when", null, job.when), body);
+      body.append(el("h3", null, null, job.role), orgNode(job.org), bullets);
+      item.append(whenNode(job.when), body);
       list.append(item);
     });
     section.append(sectionHead(ui.experience), list);
@@ -1071,7 +1088,7 @@
     var gradId = "diag-fill-" + Math.random().toString(36).slice(2, 8);
     var svg = svgEl("svg", {
       class: "radar",
-      viewBox: "-210 -196 420 392",
+      viewBox: "-320 -290 640 580",
       role: "group",
       "aria-label": data.total + " / 100"
     });
@@ -1102,7 +1119,7 @@
     order.forEach(function (id, index) {
       var axis = axisById(id);
       var dotAt = polar(index, count, axis.value / 100);
-      var labelAt = polar(index, count, 1.36);
+      var labelAt = polar(index, count, 1.72);
       var group = svgEl("g", { class: "radar-axis", tabindex: "0", role: "button" });
       group.setAttribute("aria-label", axisLabel(axis, "full") + " " + formatScore(axis.value));
       group.append(
@@ -1158,7 +1175,7 @@
 
   function polar(index, count, scale) {
     var angle = -Math.PI / 2 + index * (2 * Math.PI / count);
-    var radius = 108 * scale;
+    var radius = 92 * scale;
     return [(Math.cos(angle) * radius).toFixed(1), (Math.sin(angle) * radius).toFixed(1)];
   }
 

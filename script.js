@@ -690,6 +690,27 @@
       root.append(sheet);
     } else if (kind === "board") {
       root.append(el("div", "screen"), el("div", "phone-sm"));
+    } else if (kind === "diary") {
+      var diary = el("div", "frame");
+      var days = el("div", "chips");
+      days.append(el("span", null, null, "M"), el("span", null, null, "T"), el("span", null, null, "W"), el("span", null, null, "T"));
+      var note = el("div", "frame-body");
+      note.append(el("i"), el("i", "short"));
+      diary.append(el("div", "frame-bar"), days, note);
+      root.append(diary);
+    } else if (kind === "promo") {
+      var promo = el("div", "frame");
+      var art = el("div", "promo-art");
+      promo.append(el("div", "frame-bar"), art, el("div", "sync", null, "Prompt"));
+      root.append(promo);
+    } else if (kind === "portal") {
+      var portal = el("div", "frame");
+      var cols = el("div", "chips");
+      cols.append(el("span", null, null, "RU"), el("span", null, null, "EN"));
+      var lines = el("div", "frame-body");
+      lines.append(el("i"), el("i"), el("i", "short"));
+      portal.append(el("div", "frame-bar"), cols, lines);
+      root.append(portal);
     } else {
       var frame = el("div", "frame");
       var body = el("div", "frame-body");
@@ -751,8 +772,11 @@
     var row = [];
     var used = 0;
     var flush = function () {
-      var left = 6 - used;
-      for (var i = 0; left > 0 && row.length; i += 1, left -= 1) row[i % row.length].span += 1;
+      if (row.length === 1) row[0].span = Math.min(3, Math.max(row[0].span, 2));
+      else {
+        var left = 6 - used;
+        for (var i = 0; left > 0 && row.length > 1; i += 1, left -= 1) row[i % row.length].span += 1;
+      }
       row.forEach(function (entry) { setSpan(entry.card, entry.span); });
       row = [];
       used = 0;
@@ -865,7 +889,14 @@
   function eduBlock(profile, ui) {
     var section = el("section", "block", { id: "education" });
     var list = el("ul", "facts");
-    profile.education.forEach(function (item, index) {
+    profile.education.slice().sort(function (a, b) {
+      function rank(item) {
+        var year = parseInt(item.title, 10) || 0;
+        var stem = /87[,.]5|STEM|аттестац/i.test(item.detail) ? 1 : 0;
+        return year * 10 - stem;
+      }
+      return rank(b) - rank(a);
+    }).forEach(function (item, index) {
       var row = el("li", index === 0 ? "fact-lead" : (index === 1 ? "fact-sub" : ""));
       var detail = el("span");
       detail.append(document.createTextNode(item.detail));
@@ -1170,14 +1201,9 @@
         var node = entry.target.classList.contains("diag-head") ? entry.target.closest(".scorecard") : entry.target;
         if (!node || node.classList.contains("is-in")) return;
         node.classList.add("is-in");
-        if (node.classList.contains("impact")) {
-          if (!countedOnce) {
-            countedOnce = true;
-            node.querySelectorAll("[data-count]").forEach(countUp);
-          }
-        } else {
-          node.querySelectorAll("[data-count]").forEach(countUp);
-        }
+        node.querySelectorAll("[data-count]").forEach(function (item) {
+          item.textContent = item.getAttribute("data-count");
+        });
         counterObserver.unobserve(entry.target);
       });
     }, { threshold: 0.2 });

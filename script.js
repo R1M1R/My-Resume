@@ -259,7 +259,7 @@
           "aria-pressed": track === state.track ? "true" : "false",
           onclick: function () { setTrack(track); }
         });
-        button.append(el("span", "long", null, ui.tracks[track]), el("span", "short", { "aria-hidden": "true" }, ui.tracksShort[track]));
+        button.textContent = ui.tracksShort[track];
         tracks.append(button);
       });
       controls.append(tracks);
@@ -277,13 +277,12 @@
     controls.append(langs);
 
     if (!state.lock) {
-      var hr = el("button", "hr-btn", {
+      controls.append(el("button", "icon-btn hr-btn", {
         type: "button",
+        title: ui.copyLink,
         "aria-label": ui.copyLink,
         onclick: function () { copyText(hrLink(), ui.copiedLink); }
-      });
-      hr.append(el("span", "hr-full", null, ui.copyLink), el("span", "hr-short", { "aria-hidden": "true" }, ui.copyLinkShort));
-      controls.append(hr);
+      }, icon("M4 8.5h8M8.5 5l3.5 3.5L8.5 12", true)));
     }
 
     controls.append(el("button", "icon-btn", {
@@ -323,7 +322,7 @@
       projectBlock(profile, ui),
       skillBlock(profile, ui),
       eduBlock(profile, ui),
-      langBlock(profile, ui),
+      closingBlock(profile, ui),
       el("footer", "colophon", null, person.name[state.lang] + " · Bishkek · UTC+6 · github.com/R1M1R")
     );
     revealSections();
@@ -488,9 +487,9 @@
 
   function valueBlock(profile) {
     var section = el("section", "block block-value");
-    var grid = el("div", "cards");
+    var grid = el("div", "ledger");
     profile.value.forEach(function (card, index) {
-      var node = el("article", "card spot" + (index === 0 ? " is-lead" : ""));
+      var node = el("article", "entry" + (index === 0 ? " is-lead" : ""));
       node.append(
         el("span", "idx", null, String(index + 1).padStart(2, "0")),
         el("h3", null, null, card.title),
@@ -504,7 +503,7 @@
 
   function experienceBlock(profile, ui) {
     var section = el("section", "block", { id: "experience" });
-    var list = el("ol", "jobs timeline");
+    var list = el("ol", "jobs chronicle");
     profile.experience.forEach(function (job) {
       var item = el("li", "job");
       var body = el("div", "job-body");
@@ -537,22 +536,52 @@
 
   /* ---------- Projects ---------- */
 
+  var FEATURED = {
+    education: ["7-kl-Model", "Urok-script"],
+    builder: ["duty-free-erp-system", "IKR9"]
+  };
+
   function matchesFilter(project) {
-    if (state.filter === "all") return !project.optional;
+    if (state.filter === "all") return true;
     return project.tags.indexOf(state.filter) !== -1;
+  }
+
+  function isFeatured(project) {
+    return FEATURED[state.track].indexOf(project.repo) !== -1;
+  }
+
+  function blurbFor(project) {
+    var pack = (window.RESUME.blurbs && window.RESUME.blurbs[state.lang]) || {};
+    var found = pack[project.repo];
+    var fallback = (project.points[0] && project.points[0].result) || "";
+    return found || { metric: "", line: fallback, lead: fallback };
   }
 
   function projectBlock(profile, ui) {
     var section = el("section", "block", { id: "work" });
-    var list = el("div", "projects");
+    var featured = el("div", "featured");
+    var indexList = el("div", "work-index");
     currentProjects = [];
     if (!profile.projects.some(function (project) { return project.tags.indexOf(state.filter) !== -1; })) state.filter = "all";
     profile.projects.forEach(function (project, index) {
-      list.append(projectCard(project, ui, index));
+      currentProjects[index] = project;
+      if (!matchesFilter(project)) {
+        if (isFeatured(project)) featured.append(projectCard(project, ui, index, true));
+        else indexList.append(workRow(project, ui, index, true));
+        return;
+      }
+      if (isFeatured(project)) featured.append(projectCard(project, ui, index, false));
+      else indexList.append(workRow(project, ui, index, false));
     });
     var banner = el("p", "skill-banner no-print", { hidden: "" });
     banner.append(el("span", "skill-banner-text"), el("button", null, { type: "button", onclick: function () { setSkill(""); } }, ui.skillReset));
-    section.append(sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui)), banner, list);
+    section.append(
+      sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui)),
+      banner,
+      featured,
+      el("h3", "index-title", null, ui.indexTitle),
+      indexList
+    );
     return section;
   }
 
@@ -585,22 +614,53 @@
       button.setAttribute("aria-pressed", button.dataset.tag === tag ? "true" : "false");
     });
     var apply = function () {
-      document.querySelectorAll(".project").forEach(function (card) {
+      document.querySelectorAll(".project, .work-row").forEach(function (card) {
         var project = currentProjects[Number(card.dataset.index)];
         card.classList.toggle("is-filtered-out", !project || !matchesFilter(project));
       });
-      layoutProjects();
     };
     if (document.startViewTransition && !reduceMotion) document.startViewTransition(apply);
     else apply();
   }
 
-  function projectCard(project, ui, index) {
+  function workRow(project, ui, index, hidden) {
+    var row = el("button", "work-row" + (project.optional ? " optional" : "") + (hidden ? " is-filtered-out" : ""), { type: "button" });
+    row.dataset.repo = project.repo || "";
+    row.dataset.index = String(index);
+    var copy = blurbFor(project);
+    var demo = (project.links || []).filter(function (link) { return link.kind === "demo"; })[0];
+    var code = null;
+    (project.links || []).forEach(function (link) { if (link.kind === "github") code = link; });
+    var actions = el("span", "row-actions");
+    if (demo) actions.append(externalLink(demo.href, "Demo ↗"));
+    if (code) actions.append(externalLink(code.href, "GitHub"));
+    actions.append(el("span", "row-case", null, ui.openCase));
+    var printed = el("span", "print-links");
+    (project.links || []).forEach(function (link) {
+      var href = safeUrl(link.href);
+      if (href) printed.append(el("span", "print-url", null, link.short || href.replace(/^https?:\/\//, "")));
+    });
+    row.append(
+      el("span", "row-title", null, project.title),
+      el("span", "row-line", null, copy.line),
+      el("span", "row-stack", null, project.stack.slice(0, 2).join(" · ")),
+      actions,
+      printed
+    );
+    row.addEventListener("click", function (event) {
+      if (event.target.closest("a")) return;
+      openCase(index, row);
+    });
+    return row;
+  }
+
+  function projectCard(project, ui, index, hidden) {
     currentProjects[index] = project;
-    var card = el("article", "project spot" + (index < 2 ? " flagship" : "") + (project.optional ? " optional" : "") + (matchesFilter(project) ? "" : " is-filtered-out"));
+    var card = el("article", "project spot flagship" + (project.optional ? " optional" : "") + (hidden ? " is-filtered-out" : ""));
     card.dataset.repo = project.repo || "";
     card.dataset.index = String(index);
 
+    var copy = blurbFor(project);
     var stage = el("div", "project-stage");
     stage.append(projectMock(project));
     var top = el("div", "project-top");
@@ -610,13 +670,13 @@
       document.createTextNode(" · "),
       el("span", null, { "data-year-slot": "1" }, project.year || "")
     );
-    top.append(meta);
+    top.append(meta, el("span", "metric-chip", null, copy.metric));
     if (hasDemo(project)) top.append(liveBadge(ui));
 
     var stack = el("ul", "stack");
     project.stack.slice(0, 4).forEach(function (item) { stack.append(el("li", null, null, item)); });
 
-    var insight = project.insight || (project.points[0] && project.points[0].result) || "";
+    var insight = copy.lead;
     var foot = el("div", "project-foot");
     var links = el("div", "links");
     var demos = (project.links || []).filter(function (link) { return link.kind === "demo"; });
@@ -755,7 +815,9 @@
   /* Asymmetric bento on a 6-column grid. With both flagships visible: a wide lead (4),
      a tall second (2 × 2 rows) and two regulars beside it. The rest pack into rows of 6;
      a short row stretches its cards instead of leaving a hole. */
-  function layoutProjects() {
+  function layoutProjects() {}
+
+  function layoutProjectsUnused() {
     var cards = Array.prototype.filter.call(document.querySelectorAll(".project"), function (card) {
       card.style.removeProperty("--span");
       card.style.removeProperty("--rows");
@@ -799,7 +861,7 @@
     var section = el("section", "block", { id: "skills" });
     var grid = el("div", "skills");
     profile.skills.forEach(function (group) {
-      var card = el("article", "skill spot");
+      var card = el("article", "skill-row");
       var pills = el("ul", "pills");
       group.items.forEach(function (item) {
         var key = skillKey(item);
@@ -866,7 +928,7 @@
   function applySkillFocus() {
     var ui = currentUi;
     var active = state.skill;
-    document.querySelectorAll(".project").forEach(function (card) {
+    document.querySelectorAll(".project, .work-row").forEach(function (card) {
       var project = currentProjects[Number(card.dataset.index)];
       var hit = !!(active && project && matchesSkill(projectSkillText(project), active));
       card.classList.toggle("is-hit", hit);
@@ -1119,15 +1181,22 @@
     return "middle";
   }
 
-  function langBlock(profile, ui) {
-    var section = el("section", "block");
+  function closingBlock(profile, ui) {
+    var person = window.RESUME.person;
+    var section = el("section", "block closing", { id: "contact" });
     var list = el("ul", "facts");
     profile.languages.forEach(function (item) {
       var row = el("li");
       row.append(el("b", null, null, item.name), el("span", null, null, item.level));
       list.append(row);
     });
-    section.append(sectionHead(ui.languages), list, el("p", "format", null, profile.format));
+    var actions = el("div", "close-actions no-print");
+    actions.append(
+      el("button", "btn btn-primary", { type: "button", onclick: function () { copyText(person.email, ui.copiedEmail); } }, ui.cmdCopyEmail),
+      el("a", "btn", { href: telegramHref(person.telegram), target: "_blank", rel: "noopener noreferrer" }, ui.writeTelegram),
+      el("button", "btn", { type: "button", onclick: printCv }, ui.printFull)
+    );
+    section.append(list, el("h2", "close-title", null, ui.closeTitle), el("p", "format", null, profile.format), actions);
     return section;
   }
 
@@ -1206,34 +1275,23 @@
         });
         counterObserver.unobserve(entry.target);
       });
-    }, { threshold: 0.2 });
+    }, { threshold: 0.05 });
     hosts.forEach(function (node) {
       counterObserver.observe(node.classList.contains("scorecard") ? (node.querySelector(".diag-head") || node) : node);
     });
   }
 
+  function settleCounters() {
+    document.querySelectorAll("[data-count]").forEach(function (node) {
+      node.textContent = node.getAttribute("data-count");
+    });
+  }
+
   function countUp(node) {
     var original = node.getAttribute("data-count");
-    var match = original.match(/\d+(?:[.,]\d+)?/);
-    if (!match) return;
-    var raw = match[0];
-    var separator = raw.indexOf(",") !== -1 ? "," : ".";
-    var target = parseFloat(raw.replace(",", "."));
-    var decimals = (raw.split(/[.,]/)[1] || "").length;
-    var startedAt = performance.now();
-    var duration = 1000;
+    if (!original) return;
+    node.textContent = original;
     node.setAttribute("aria-label", original);
-    function frame(now) {
-      var progress = Math.min(1, (now - startedAt) / duration);
-      var eased = 1 - Math.pow(1 - progress, 4);
-      if (progress < 1) {
-        node.textContent = original.replace(raw, (target * eased).toFixed(decimals).replace(".", separator));
-        requestAnimationFrame(frame);
-      } else {
-        node.textContent = original;
-      }
-    }
-    requestAnimationFrame(frame);
   }
 
   /* ---------- Global listeners ---------- */
@@ -1357,6 +1415,7 @@
   }
 
   function beforePrint() {
+    settleCounters();
     closeOverlay(true);
     resetPointerEffects();
     document.title = titleFor(state.track, state.lang);

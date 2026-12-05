@@ -67,7 +67,10 @@ window.RESUME = {
       contactGithub: "GitHub",
       contactLinkedin: "LinkedIn",
       trackLabel: "Профиль",
-      tracksShort: { education: "Школы", builder: "EdTech" },
+      tracksShort: { education: "Школы", builder: "Продукты" },
+      indexTitle: "Другие выбранные проекты",
+      closeTitle: "Открыт к сильным задачам и предложениям",
+      writeTelegram: "Написать в Telegram",
       impactLabel: "Ключевые цифры",
       openCase: "Разбор кейса",
       liveDemo: "Live Demo",
@@ -146,7 +149,10 @@ window.RESUME = {
       contactGithub: "GitHub",
       contactLinkedin: "LinkedIn",
       trackLabel: "Profile",
-      tracksShort: { education: "Schools", builder: "EdTech" },
+      tracksShort: { education: "Education", builder: "Builder" },
+      indexTitle: "Selected work",
+      closeTitle: "Available for Selected Roles & Projects",
+      writeTelegram: "Message on Telegram",
       impactLabel: "Key numbers",
       openCase: "Case study",
       liveDemo: "Live Demo",
@@ -949,6 +955,30 @@ window.RESUME = {
     }
   },
   /* Drawer "context" line per case, keyed by track → lang → repo. Facts only from the profiles above. */
+  blurbs: {
+    ru: {
+      "7-kl-Model": { metric: "4 миссии", line: "Четыре миссии по моделированию на смартфоне и журнал в Firebase.", lead: "4 интерактивные миссии по моделированию для смартфонов (BYOD) с автоматическим журналом успеваемости в Firebase. Числа в заданиях считаются из фамилии ученика, баллы и дневник попадают в журнал без ручного сбора." },
+      "Urok-script": { metric: "27 уроков", line: "Python в браузере на Skulpt, без установки на школьные ПК.", lead: "Браузерная песочница Python (Skulpt) на 27 уроков: ученики запускают код с телефонов без установки ПО, прогресс уходит в Google Таблицы. Следующая глава открывается после оценки не ниже 3." },
+      "IKR9": { metric: "6–9 классы", line: "Контрольные и экзамены уходят в таблицу без ручного переноса.", lead: "Serverless-платформа для контрольных и экзаменов: античит-фиксация вкладок, автопроверка и мгновенная выгрузка аналитики в Google Apps Script без платного хостинга. У каждой параллели свой приёмник, при обрыве сети остаётся код сверки." },
+      "Practicum-7kl": { metric: "4K + BYOD", line: "Урок на большой доске и практика с телефона, когда сеть проседает.", lead: "Автономные уроки для 4K-доски и телефонов: НЕОН-7 живёт в кэше после первого открытия, рядом HTML про ОС, сенсоры, ИИ и этику. Отдельный сервер для кабинета не нужен." },
+      "auca-summer-app": { metric: "RU / EN", line: "Двуязычный гид для студента по обмену и принимающей семьи.", lead: "Двуязычный портал на React и Firebase: расписание, дневник и спокойный обзор для принимающей семьи. Есть роли студента и семьи, демо-режим и сборка для старых Android." },
+      "duty-free-erp-system": { metric: "Vercel", line: "Касса, склад и смены duty-free в одном прототипе на Vercel.", lead: "Интерактивный ERP-прототип на Vercel: учёт поставок, кассовых смен и остатков в едином интерфейсе. Четыре роли, два языка, демо-вход PIN 0000. В этой версии нет серверной базы." },
+      "ai_game_promt": { metric: "OpenAI", line: "Из одного брифа — пакет промо для инди-игры.", lead: "Веб-инструмент на базе AI-пайплайна для быстрой генерации и упаковки промо-материалов инди-проектов. Ключ остаётся в браузере владельца. На выходе промпты, текст для Steam и пост, плюс экспорт в Markdown." },
+      "Caring-Diary": { metric: "PWA", line: "Дневник на экране «Домой»: трекеры и записи только на устройстве.", lead: "Мобильный PWA-дневник в эстетике iOS с трекерами привычек и приватным локальным хранением данных. Фото сжимаются на устройстве. Аккаунта и сервера нет." },
+      "NEW-GAME-SDC": { metric: "Canvas", line: "Казуальная RPG в браузере, с заделом под Яндекс Игры.", lead: "Казуальная RPG в браузере: отдельные модули сцены, графики, аудио и локализации, SDK Яндекс Игр подключён на странице. Играбельная сборка стоит на GitHub Pages." }
+    },
+    en: {
+      "7-kl-Model": { metric: "4 missions", line: "Four modelling missions on a phone, with a Firebase journal.", lead: "Four interactive modelling missions for phones (BYOD), with an automatic grade journal in Firebase. Task numbers come from the student’s name, and scores reach the journal without manual collection." },
+      "Urok-script": { metric: "27 lessons", line: "In-browser Python on Skulpt, with nothing to install.", lead: "An in-browser Python sandbox (Skulpt) of 27 lessons: students run code from their phones with nothing to install, and progress posts to Google Sheets. The next chapter unlocks at grade 3 or better." },
+      "IKR9": { metric: "Grades 6–9", line: "Exams file themselves into a spreadsheet, with no paid host.", lead: "A serverless platform for tests and exams: tab-switch logging, automatic marking, and an instant analytics row in Google Apps Script, with no paid hosting. Each grade has its own endpoint, and a verification code remains if the network drops." },
+      "Practicum-7kl": { metric: "4K + BYOD", line: "A board lesson and phone practice when the classroom network drops.", lead: "Self-contained lessons for a 4K board and phones. NEON-7 stays in the cache after the first open, beside HTML on operating systems, sensors, and AI ethics. The room needs no separate server." },
+      "auca-summer-app": { metric: "RU / EN", line: "A bilingual guide for an exchange student and the host family.", lead: "A bilingual React and Firebase portal: schedule, diary, and a calm view for the host family. It has student and family roles, a demo mode, and a build for older Android phones." },
+      "duty-free-erp-system": { metric: "Vercel", line: "A duty-free checkout, stock and shifts in one Vercel prototype.", lead: "An interactive ERP prototype on Vercel: deliveries, shifts and stock in one interface. Four roles, two languages, demo PIN 0000. This version has no server database." },
+      "ai_game_promt": { metric: "OpenAI", line: "One game brief becomes a promo pack.", lead: "A web tool on an AI pipeline for packing promo material for indie projects. The key stays in the owner’s browser. Output is prompts, Steam copy and a post, plus a Markdown export." },
+      "Caring-Diary": { metric: "PWA", line: "A home-screen diary: trackers and notes stay on the device.", lead: "A mobile PWA diary in an iOS-like interface, with habit trackers and private on-device storage. Photos are compressed on the phone. There is no account and no server." },
+      "NEW-GAME-SDC": { metric: "Canvas", line: "A casual browser RPG, with the Yandex Games SDK on the page.", lead: "A casual RPG in the browser: separate modules for the scene, graphics, audio and localisation, with the Yandex Games SDK on the page. The playable build is on GitHub Pages." }
+    }
+  },
   caseContext: {
     education: {
       ru: {

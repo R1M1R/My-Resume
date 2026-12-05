@@ -247,10 +247,10 @@ window.RESUME = {
         {
           role: "Преподаватель программирования",
           org: "Онлайн-школа Skyeng",
-          when: "2024 — 2025\n2021 — 2022",
+          when: "фев\u00A02021\u00A0—\u00A0окт\u00A02022\nфев\u00A02024\u00A0—\u00A0фев\u00A02025",
           highlights: [
             "Индивидуальные и групповые занятия по программированию и цифровой грамотности.",
-            "Два контракта, суммарно **2,5+** года."
+            "Два контракта, фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025, суммарно **2,5+** года."
           ],
           points: [
             {
@@ -424,10 +424,10 @@ window.RESUME = {
         {
           role: "Programming teacher",
           org: "Skyeng, online school",
-          when: "2024 — 2025\n2021 — 2022",
+          when: "Feb\u00A02021\u00A0–\u00A0Oct\u00A02022\nFeb\u00A02024\u00A0–\u00A0Feb\u00A02025",
           highlights: [
             "One-to-one and group lessons in programming and digital literacy.",
-            "Two contracts, **2.5+** years in total."
+            "Two contracts, Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025, **2.5+** years in total."
           ],
           points: [
             {
@@ -566,7 +566,7 @@ window.RESUME = {
       valueTitle: "Какие задачи закрываю удалённо",
       value: [
         { title: "EdTech и Learning Experience Design", text: "Сухую методичку превращаю в веб-тренажёр, симуляцию, мобильный сценарий или тест, который проверяется сам. Сценарий и интерфейс делаю вместе с кодом." },
-        { title: "Веб-приложения, PWA и Telegram-боты", text: "Собираю и выкладываю веб-приложения, PWA и Telegram-боты (Python / Aiogram): промо-инструменты и кабинеты на HTML5/JS, Next.js, Firebase, GitHub Pages и Vercel." },
+        { title: "Веб-приложения, PWA и боты", text: "Собираю и выкладываю веб-приложения и PWA: промо-инструменты и кабинеты на HTML5/JS, Next.js, Firebase, GitHub Pages и Vercel. Чат-бота на Python / Aiogram собираю, когда сценарию нужен диалог." },
         { title: "Автоматизация и EdTech Ops", text: "Убираю ручной перенос: приём ответов и журналы на Google Apps Script, данные в Firebase, отчёты скриптами на Python." },
         { title: "Интерактив и браузерные игры", text: "Игровые механики и браузерные игры для вовлечения. Интерфейс опирается на дизайн-образование: сетка, тип, состояние, а не случайный неон." }
       ],
@@ -612,15 +612,15 @@ window.RESUME = {
         {
           role: "Онлайн-преподаватель программирования и ментор",
           org: "Skyeng и частная практика",
-          when: "2021 — 2025",
+          when: "фев\u00A02021\u00A0—\u00A0окт\u00A02022\nфев\u00A02024\u00A0—\u00A0фев\u00A02025",
           highlights: [
-            "**2,5+** года преподавателем программирования в Skyeng и менторство по тестированию на Python.",
+            "Skyeng: фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025 (**2,5+** года) и менторство по тестированию на Python.",
             "Тот же ритм в тренажёрах: короткий цикл, видимый прогресс, сдача с телефона."
           ],
           points: [
             {
               task: "Понять онлайн-обучение изнутри продукта: внимание, шаг урока, прогресс.",
-              solution: "2,5+ года преподавателем программирования в Skyeng (фев 2021 — окт 2022 и фев 2024 — фев 2025) и менторство студентов по основам тестирования на Python.",
+              solution: "2,5+ года преподавателем программирования в Skyeng (фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025) и менторство студентов по основам тестирования на Python.",
               result: "Этот опыт переносится в тренажёры: короткий цикл, видимый прогресс, задание, которое можно сдать с телефона."
             }
           ]
@@ -766,7 +766,7 @@ window.RESUME = {
       valueTitle: "What I take on remotely",
       value: [
         { title: "EdTech and learning experience design", text: "I turn a dry outline into a web trainer, a simulation, a phone flow or a test that marks itself. The scenario, the interface and the code are one job." },
-        { title: "Web apps, PWAs and Telegram bots", text: "I ship web apps, PWAs and Telegram bots (Python / Aiogram): promo tools and cabinets on HTML5/JS, Next.js, Firebase, GitHub Pages and Vercel." },
+        { title: "Web apps, PWAs and bots", text: "I ship web apps and PWAs: promo tools and cabinets on HTML5/JS, Next.js, Firebase, GitHub Pages and Vercel. I can build a Telegram bot in Python / Aiogram when a flow needs a chat." },
         { title: "Automation and EdTech ops", text: "I remove manual transfer: answer intake and journals on Google Apps Script, class data in Firebase, and Python scripts for reports." },
         { title: "Interaction and browser games", text: "Game mechanics and browser games where engagement is the point. The interface comes from design training: grid, type, state — not a random neon skin." }
       ],
@@ -812,15 +812,15 @@ window.RESUME = {
         {
           role: "Online programming teacher and mentor",
           org: "Skyeng and private practice",
-          when: "2021 – 2025",
+          when: "Feb\u00A02021\u00A0–\u00A0Oct\u00A02022\nFeb\u00A02024\u00A0–\u00A0Feb\u00A02025",
           highlights: [
-            "**2.5+** years teaching programming at Skyeng, plus mentoring on testing basics in Python.",
+            "Skyeng: Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025 (**2.5+** years), plus mentoring on testing basics in Python.",
             "The same habits move into trainers: a short loop, visible progress, and a task you can finish on a phone."
           ],
           points: [
             {
               task: "Learn online teaching from inside a product: attention, the lesson step, visible progress.",
-              solution: "2.5+ years as a programming teacher at Skyeng (Feb 2021 – Oct 2022 and Feb 2024 – Feb 2025), plus mentoring university students on testing basics in Python.",
+              solution: "2.5+ years as a programming teacher at Skyeng (Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025), plus mentoring university students on testing basics in Python.",
               result: "The same habits move into trainers: a short loop, visible progress, and a task you can finish on a phone."
             }
           ]

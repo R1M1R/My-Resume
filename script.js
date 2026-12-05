@@ -199,6 +199,8 @@
     applySkillFocus();
     observeCounters();
     onScroll();
+    fitRadar(true);
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { fitRadar(true); });
   }
 
   function setMeta(profile) {
@@ -395,12 +397,14 @@
         if (node) node.scrollIntoView({ behavior: reduceMotion ? "auto" : "smooth", block: "start" });
       }
     });
-    badge.append(el("b", null, null, "92.81"), document.createTextNode(" • " + ui.diagExpert));
-    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram), badge);
+    badge.append(el("b", null, null, "92.81"), document.createTextNode(" · " + ui.diagExpert));
+    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram));
     var wrap = el("aside", "portrait-wrap");
     var status = el("p", "portrait-status");
     status.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
-    wrap.append(card, status);
+    var meta = el("div", "portrait-meta");
+    meta.append(badge, status);
+    wrap.append(card, meta);
     return wrap;
   }
 
@@ -1088,9 +1092,10 @@
     var gradId = "diag-fill-" + Math.random().toString(36).slice(2, 8);
     var svg = svgEl("svg", {
       class: "radar",
-      viewBox: "-320 -290 640 580",
+      viewBox: "-220 -180 440 360",
       role: "group",
-      "aria-label": data.total + " / 100"
+      "aria-label": data.total + " / 100",
+      overflow: "hidden"
     });
     var title = svgEl("title");
     title.textContent = data.total + " / 100";
@@ -1121,20 +1126,22 @@
       var dotAt = polar(index, count, axis.value / 100);
       var labelAt = polar(index, count, 1.72);
       var group = svgEl("g", { class: "radar-axis", tabindex: "0", role: "button" });
+      var fullName = axisLabel(axis, "radar");
       group.setAttribute("aria-label", axisLabel(axis, "full") + " " + formatScore(axis.value));
       group.append(
-        svgEl("circle", { class: "radar-glow", cx: dotAt[0], cy: dotAt[1], r: "14" }),
-        svgEl("circle", { class: "radar-hit", cx: dotAt[0], cy: dotAt[1], r: "16" }),
-        svgEl("circle", { class: "radar-dot", cx: dotAt[0], cy: dotAt[1], r: "4.5" })
+        svgEl("circle", { class: "radar-glow", cx: dotAt[0], cy: dotAt[1], r: "8" }),
+        svgEl("circle", { class: "radar-hit", cx: dotAt[0], cy: dotAt[1], r: "12" }),
+        svgEl("circle", { class: "radar-dot", cx: dotAt[0], cy: dotAt[1], r: "3.2" })
       );
       var label = svgEl("text", {
         class: "radar-label",
         x: labelAt[0],
         y: labelAt[1],
         "text-anchor": anchorFor(labelAt[0]),
-        "dominant-baseline": "middle"
+        "dominant-baseline": "middle",
+        "font-size": "15"
       });
-      label.textContent = axisLabel(axis, "radar");
+      label.textContent = fullName;
       group.append(label);
       bindAxis(group, card, id);
       svg.append(group);
@@ -1173,9 +1180,12 @@
     return node;
   }
 
+  /* Polygon stays small in ems so the full words around it stay readable. */
+  var RADAR_R = 52;
+
   function polar(index, count, scale) {
     var angle = -Math.PI / 2 + index * (2 * Math.PI / count);
-    var radius = 92 * scale;
+    var radius = RADAR_R * scale;
     return [(Math.cos(angle) * radius).toFixed(1), (Math.sin(angle) * radius).toFixed(1)];
   }
 
@@ -1189,6 +1199,24 @@
     return order.map(function (id, index) {
       return polar(index, order.length, axisById(id).value / 100).join(",");
     }).join(" ");
+  }
+
+  /* Pull the viewBox tight around the full words so none are clipped into a false abbreviation. */
+  function fitRadar(force) {
+    var svg = document.querySelector(".radar");
+    if (!svg) return;
+    if (!force && svg.dataset.fit === "1") return;
+    var box;
+    try { box = svg.getBBox(); } catch (error) { return; }
+    if (!box || box.width < 40 || box.height < 40) return;
+    var pad = 10;
+    svg.setAttribute("viewBox", [
+      (box.x - pad).toFixed(1),
+      (box.y - pad).toFixed(1),
+      (box.width + pad * 2).toFixed(1),
+      (box.height + pad * 2).toFixed(1)
+    ].join(" "));
+    svg.dataset.fit = "1";
   }
 
   function anchorFor(x) {
@@ -1800,13 +1828,18 @@
     return node;
   }
 
+  /* 16-unit artwork sits inside a 22-unit frame so a 1.5 stroke and the GitHub mark
+     cannot touch the SVG edge. Icon-only buttons do not slide this graphic on hover. */
   function icon(d, stroke) {
     var svg = document.createElementNS(SVG_NS, "svg");
     svg.setAttribute("width", "16");
     svg.setAttribute("height", "16");
-    svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("viewBox", "0 0 22 22");
+    svg.setAttribute("overflow", "hidden");
     svg.setAttribute("aria-hidden", "true");
     svg.setAttribute("focusable", "false");
+    var g = document.createElementNS(SVG_NS, "g");
+    g.setAttribute("transform", "translate(3 3)");
     var path = document.createElementNS(SVG_NS, "path");
     path.setAttribute("d", d);
     if (stroke) {
@@ -1818,7 +1851,8 @@
     } else {
       path.setAttribute("fill", "currentColor");
     }
-    svg.append(path);
+    g.append(path);
+    svg.append(g);
     return svg;
   }
 

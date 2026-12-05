@@ -852,7 +852,7 @@
       var rect = tilt.getBoundingClientRect();
       var dx = Math.max(-0.5, Math.min(0.5, (x - rect.left) / rect.width - 0.5));
       var dy = Math.max(-0.5, Math.min(0.5, (y - rect.top) / rect.height - 0.5));
-      tilt.style.transform = "perspective(1200px) rotateX(" + (-dy * 6).toFixed(2) + "deg) rotateY(" + (dx * 6).toFixed(2) + "deg)";
+      tilt.style.transform = "perspective(1200px) rotateX(" + (-dy * 4).toFixed(2) + "deg) rotateY(" + (dx * 4).toFixed(2) + "deg)";
     }
 
     var magnet = finePointer && target ? target.closest(".magnet") : null;

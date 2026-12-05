@@ -152,7 +152,7 @@ window.RESUME = {
       summary: "Преподаватель информатики с международным опытом работы. Бакалавр КФУ по дизайну интерьера, профессиональная переподготовка МАПК по информатике и компьютерным технологиям. Проектирую практические модули, внедряю прикладной ИИ в уроки и собираю свои веб-инструменты: журнал в Firebase, Python в браузере, автооценивание и офлайн-уроки для 4K-доски.",
       impact: [
         { value: "5+ лет", label: "Преподавание информатики и программирования: очно за рубежом и онлайн" },
-        { value: "92,81", label: "STEM-аттестация учителей информатики, уровень «Эксперт», 2025" },
+        { value: "87,5%", label: "Независимая предметная STEM-аттестация учителей информатики, 2025" },
         { value: "10 классов", label: "Параллельные 7-е классы в 2026–2027 учебном году по авторской практике" },
         { value: "BYOD & Offline", label: "Свои PWA и автономные уроки там, где мало ПК и пропадает сеть" }
       ],
@@ -185,7 +185,7 @@ window.RESUME = {
               result: "«День науки» для 164 учеников 9–10 классов; события для 80+ педагогов."
             }
           ],
-          note: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт» (ноябрь 2025)."
+          note: "Независимая предметная STEM-аттестация учителей информатики — 87,5% (ноябрь 2025)."
         },
         {
           role: "Преподаватель программирования",
@@ -302,7 +302,7 @@ window.RESUME = {
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
         { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", scores: [{ name: "Цифровая", val: "100" }, { name: "Международная", val: "100" }, { name: "Методическая", val: "99,60" }, { name: "Коммуникативная", val: "99,20" }, { name: "Организационная", val: "99,20" }, { name: "Педагогическая", val: "82" }] }
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -316,7 +316,7 @@ window.RESUME = {
       summary: "Computer science teacher with international classroom experience. Bachelor's degree in interior design from Kazan Federal University, and a professional retraining diploma in computer science and IT from MAPK. I design practice-first modules, bring applied AI into lessons, and build the tools a class can open: a Firebase journal, in-browser Python, self-filing assessments, and offline lessons for a 4K board.",
       impact: [
         { value: "5+ years", label: "Teaching CS and programming, in person abroad and online" },
-        { value: "92.81", label: "STEM attestation for CS teachers, Expert level, 2025" },
+        { value: "87.5%", label: "Independent STEM subject attestation for CS teachers, 2025" },
         { value: "10 classes", label: "Parallel grade-7 groups in 2026–27 on an original practical programme" },
         { value: "BYOD & Offline", label: "Own PWAs and self-contained lessons where PCs and Wi-Fi are scarce" }
       ],
@@ -349,7 +349,7 @@ window.RESUME = {
               result: "Science Day for 164 students in grades 9–10; sessions for 80+ teachers."
             }
           ],
-          note: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level (November 2025)."
+          note: "Independent STEM subject attestation for computer science teachers — 87.5% (November 2025)."
         },
         {
           role: "Programming teacher",
@@ -466,7 +466,7 @@ window.RESUME = {
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
         { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", scores: [{ name: "Digital", val: "100" }, { name: "International", val: "100" }, { name: "Methodological", val: "99.60" }, { name: "Communicative", val: "99.20" }, { name: "Organisational", val: "99.20" }, { name: "Pedagogical", val: "82" }] }
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
       ],
       languages: [
         { name: "Russian", level: "Native" },
@@ -522,7 +522,7 @@ window.RESUME = {
               result: "Инструменты стоят в расписании. «День науки» — 164 ученика 9–10 классов; встречи для 80+ педагогов."
             }
           ],
-          note: "Предметная STEM-аттестация — 92,81, уровень «Эксперт» (ноябрь 2025)."
+          note: "Предметная STEM-аттестация — 87,5% (ноябрь 2025)."
         },
         {
           role: "Онлайн-преподаватель программирования и ментор",
@@ -656,7 +656,7 @@ window.RESUME = {
         { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
         { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
         { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." },
-        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 92,81, уровень «Эксперт».", scores: [{ name: "Цифровая", val: "100" }, { name: "Международная", val: "100" }, { name: "Методическая", val: "99,60" }, { name: "Коммуникативная", val: "99,20" }, { name: "Организационная", val: "99,20" }, { name: "Педагогическая", val: "82" }] }
+        { title: "2025", detail: "Независимая предметная STEM-аттестация учителей информатики — 87,5%." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -710,7 +710,7 @@ window.RESUME = {
               result: "The tools sit in the timetable. Science Day reached 164 students in grades 9–10; sessions reached 80+ teachers."
             }
           ],
-          note: "STEM subject attestation — 92.81, Expert level (November 2025)."
+          note: "STEM subject attestation — 87.5% (November 2025)."
         },
         {
           role: "Online programming teacher and mentor",
@@ -844,7 +844,7 @@ window.RESUME = {
         { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
         { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
         { title: "2023", detail: "Yandex Practicum. Python Developer program." },
-        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 92.81, Expert level.", scores: [{ name: "Digital", val: "100" }, { name: "International", val: "100" }, { name: "Methodological", val: "99.60" }, { name: "Communicative", val: "99.20" }, { name: "Organisational", val: "99.20" }, { name: "Pedagogical", val: "82" }] }
+        { title: "2025", detail: "Independent STEM subject attestation for computer science teachers — 87.5%." }
       ],
       languages: [
         { name: "Russian", level: "Native" },

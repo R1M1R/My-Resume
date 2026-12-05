@@ -22,6 +22,10 @@
   };
 
   var state = readState();
+  var soundOn = store.get("cv-sound") === "1";
+  var audioCtx = null;
+  var clockTimer = 0;
+  var nativeScroll = !!(window.CSS && CSS.supports && (CSS.supports("animation-timeline: scroll()") || CSS.supports("animation-timeline", "scroll()")));
   var repoMeta = {};
   var currentProjects = [];
   var currentUi = null;
@@ -46,6 +50,7 @@
     render();
     if (main) setTimeout(function () { main.classList.remove("intro"); }, 1800);
     bindGlobal();
+    startClock();
     loadRepos().then(function (repos) {
       if (!repos) return;
       repos.forEach(function (repo) {
@@ -98,6 +103,7 @@
     state.skill = "";
     state.skillLabel = "";
     reflectUrl();
+    playClick();
     transition(render);
   }
 
@@ -112,7 +118,7 @@
     return state.lang === "ru" ? "en" : "ru";
   }
 
-  function toggleTheme() {
+  function toggleTheme(event) {
     var next = state.theme === "dark" ? "light" : "dark";
     var apply = function () {
       state.theme = next;
@@ -125,7 +131,20 @@
       }
     };
     if (reduceMotion) { apply(); return; }
-    if (document.startViewTransition) { document.startViewTransition(apply); return; }
+    if (document.startViewTransition) {
+      var origin = event && event.currentTarget && event.currentTarget.getBoundingClientRect ? event.currentTarget : document.querySelector("[data-theme-toggle]");
+      var rect = origin && origin.getBoundingClientRect ? origin.getBoundingClientRect() : null;
+      var x = rect ? rect.left + rect.width / 2 : window.innerWidth - 48;
+      var y = rect ? rect.top + rect.height / 2 : 28;
+      document.documentElement.style.setProperty("--vt-x", x + "px");
+      document.documentElement.style.setProperty("--vt-y", y + "px");
+      document.documentElement.classList.add("vt-theme");
+      var transitionRun = document.startViewTransition(apply);
+      var clear = function () { document.documentElement.classList.remove("vt-theme"); };
+      if (transitionRun && transitionRun.finished && transitionRun.finished.then) transitionRun.finished.then(clear, clear);
+      else setTimeout(clear, 700);
+      return;
+    }
     var root = document.documentElement;
     root.classList.add("theme-fade");
     apply();
@@ -319,13 +338,14 @@
       heroBlock(profile, ui),
       source,
       valueBlock(profile),
+      processBlock(ui),
       diagnosticsBlock(ui),
       experienceBlock(profile, ui),
       projectBlock(profile, ui),
       skillBlock(profile, ui),
       eduBlock(profile, ui),
       closingBlock(profile, ui),
-      el("footer", "colophon", null, person.name[state.lang] + " · Bishkek · UTC+6 · github.com/R1M1R")
+      colophon(person)
     );
     revealSections();
     requestAnimationFrame(placeSegs);
@@ -340,6 +360,111 @@
     });
   }
 
+  function processBlock(ui) {
+    var steps = {
+      builder: {
+        ru: ["Задача и UX", "Быстрый прототип (AI-workflow)", "Интеграция данных и автосбор", "Продакшен-деплой"],
+        en: ["Brief and UX", "Fast prototype (AI workflow)", "Data hookup and auto-filing", "Production deploy"]
+      },
+      education: {
+        ru: ["Диагностика класса", "Авторский модуль (BYOD)", "Автооценивание и аналитика", "Измеримый прогресс"],
+        en: ["Read the class", "Original BYOD module", "Auto-marking and analytics", "Visible progress"]
+      }
+    };
+    var section = el("section", "process no-print", { "aria-label": ui.processTitle });
+    var list = el("ol", "process-row");
+    steps[state.track][state.lang].forEach(function (label, index) {
+      var item = el("li");
+      item.append(el("b", null, null, String(index + 1).padStart(2, "0")), el("span", null, null, label));
+      list.append(item);
+    });
+    section.append(el("h2", null, null, ui.processTitle), list);
+    return section;
+  }
+
+  function availabilityNode() {
+    var node = el("p", "availability no-print", { "data-clock": "1" });
+    node.textContent = clockText();
+    return node;
+  }
+
+  function zoned(offset) {
+    var shifted = new Date(Date.now() + offset * 3600000);
+    return { h: shifted.getUTCHours(), m: shifted.getUTCMinutes() };
+  }
+
+  function inWork(offset) {
+    var part = zoned(offset);
+    return part.h >= 9 && part.h < 18;
+  }
+
+  function clockText() {
+    var bish = zoned(6);
+    var time = String(bish.h).padStart(2, "0") + ":" + String(bish.m).padStart(2, "0");
+    var uae = inWork(6) && inWork(4);
+    var europe = inWork(6) && inWork(1);
+    if (state.lang === "ru") {
+      return "Бишкек " + time + " UTC+6 · ОАЭ −2 ч, " + (uae ? "общее окно" : "вне окна") + " · Европа CET " + (europe ? "общее окно" : "вне окна");
+    }
+    return "Bishkek " + time + " UTC+6 · UAE −2h, " + (uae ? "shared hours" : "outside hours") + " · Europe CET " + (europe ? "shared hours" : "outside hours");
+  }
+
+  function startClock() {
+    clearInterval(clockTimer);
+    clockTimer = setInterval(function () {
+      document.querySelectorAll("[data-clock]").forEach(function (node) { node.textContent = clockText(); });
+    }, 60000);
+  }
+
+  function colophon(person) {
+    var foot = el("footer", "colophon");
+    foot.append(document.createTextNode(person.name[state.lang] + " · Bishkek · UTC+6 · github.com/R1M1R"));
+    var sound = el("button", "sound-toggle no-print", {
+      type: "button",
+      "aria-pressed": soundOn ? "true" : "false",
+      onclick: toggleSound
+    }, soundLabel());
+    foot.append(sound);
+    return foot;
+  }
+
+  function soundLabel() {
+    var ui = window.RESUME.ui[state.lang];
+    return soundOn ? ui.soundOn : ui.soundOff;
+  }
+
+  function toggleSound() {
+    soundOn = !soundOn;
+    store.set("cv-sound", soundOn ? "1" : "0");
+    document.querySelectorAll(".sound-toggle").forEach(function (button) {
+      button.textContent = soundLabel();
+      button.setAttribute("aria-pressed", soundOn ? "true" : "false");
+    });
+    if (soundOn) playClick();
+  }
+
+  function playClick() {
+    if (!soundOn) return;
+    try {
+      var Ctx = window.AudioContext || window.webkitAudioContext;
+      if (!Ctx) return;
+      if (!audioCtx) audioCtx = new Ctx();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      var time = audioCtx.currentTime;
+      var osc = audioCtx.createOscillator();
+      var gain = audioCtx.createGain();
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(740, time);
+      osc.frequency.exponentialRampToValueAtTime(180, time + 0.035);
+      gain.gain.setValueAtTime(0.03, time);
+      gain.gain.exponentialRampToValueAtTime(0.0001, time + 0.05);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start(time);
+      osc.stop(time + 0.06);
+    } catch (error) { /* audio blocked */ }
+  }
+
   function heroBlock(profile, ui) {
     var person = window.RESUME.person;
     var hero = el("header", "hero");
@@ -351,7 +476,7 @@
     }, ui.dockContact);
     var pdf = el("button", "btn", { type: "button", onclick: printCv }, ui.printFull);
     actions.append(contact, pdf);
-    [el("p", "eyebrow", null, profile.eyebrow), el("h1", null, null, person.name[state.lang]), headlineNode(profile), el("p", "summary", null, profile.summary), actions, contactList(ui)].forEach(function (node, index) {
+    [el("p", "eyebrow", null, profile.eyebrow), el("h1", null, null, person.name[state.lang]), headlineNode(profile), el("p", "summary", null, profile.summary), actions, contactList(ui), availabilityNode()].forEach(function (node, index) {
       node.style.setProperty("--i", String(index));
       copy.append(node);
     });
@@ -411,7 +536,7 @@
 
   function revealSections() {
     var nodes = document.querySelectorAll(".block");
-    if (reduceMotion || !("IntersectionObserver" in window)) return;
+    if (reduceMotion || nativeScroll || !("IntersectionObserver" in window)) return;
     var observer = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
         if (!entry.isIntersecting) return;
@@ -635,6 +760,7 @@
 
   function setFilter(tag) {
     if (tag === state.filter) return;
+    playClick();
     state.filter = tag;
     document.querySelectorAll(".filters button").forEach(function (button) {
       button.setAttribute("aria-pressed", button.dataset.tag === tag ? "true" : "false");
@@ -1139,7 +1265,7 @@
     node.dataset.axis = id;
     node.addEventListener("pointerenter", function () { setDiagActive(card, id); });
     node.addEventListener("focus", function () { setDiagActive(card, id); });
-    node.addEventListener("click", function () { setDiagActive(card, id); });
+    node.addEventListener("click", function () { setDiagActive(card, id); playClick(); });
   }
 
   function setDiagActive(card, id) {
@@ -1323,13 +1449,7 @@
       row.append(el("b", null, null, item.name), el("span", null, null, item.level));
       list.append(row);
     });
-    var actions = el("div", "close-actions no-print");
-    actions.append(
-      el("button", "btn btn-primary", { type: "button", onclick: function () { copyText(person.email, ui.copiedEmail); } }, ui.cmdCopyEmail),
-      el("a", "btn", { href: telegramHref(person.telegram), target: "_blank", rel: "noopener noreferrer" }, ui.writeTelegram),
-      el("button", "btn", { type: "button", onclick: printCv }, ui.printFull)
-    );
-    section.append(list, el("h2", "close-title", null, ui.closeTitle), el("p", "format", null, profile.format), actions);
+    section.append(list, el("h2", "close-title", null, ui.closeTitle), el("p", "format", null, profile.format), availabilityNode(), concierge(ui, person));
     return section;
   }
 
@@ -1467,7 +1587,9 @@
     var bar = document.getElementById("topbar");
     if (bar) bar.classList.toggle("is-scrolled", y > 12);
     var height = document.documentElement.scrollHeight - window.innerHeight;
-    document.documentElement.style.setProperty("--read", height > 0 ? Math.min(1, y / height).toFixed(4) : "0");
+    if (!nativeScroll) {
+      document.documentElement.style.setProperty("--read", height > 0 ? Math.min(1, y / height).toFixed(4) : "0");
+    }
 
     placeSegs();
     var jobs = document.querySelector(".chronicle");
@@ -1475,7 +1597,7 @@
     var line = window.innerHeight * 0.6;
     var rect = jobs.getBoundingClientRect();
     var progress = reduceMotion ? 1 : Math.max(0, Math.min(1, (line - rect.top) / rect.height));
-    jobs.style.setProperty("--beam", progress.toFixed(4));
+    if (!nativeScroll) jobs.style.setProperty("--beam", progress.toFixed(4));
     jobs.querySelectorAll(".job").forEach(function (job) {
       job.classList.toggle("is-lit", reduceMotion || job.getBoundingClientRect().top + 28 < line);
     });
@@ -1584,14 +1706,19 @@
     var root = document.getElementById(kind === "palette" ? "palette" : "modal");
     if (!root) return null;
     root.classList.remove("is-closing");
-    var panel = build(root);
-    root.hidden = false;
-    document.documentElement.classList.add("has-overlay");
-    setInert(true);
-    resetPointerEffects();
-    overlay = { kind: kind, root: root, panel: panel, opener: keepOpener || opener || document.activeElement };
-    var focusTarget = panel.querySelector("[data-autofocus]") || panel;
-    focusTarget.focus({ preventScroll: true });
+    var panel = null;
+    var reveal = function () {
+      panel = build(root);
+      root.hidden = false;
+      document.documentElement.classList.add("has-overlay");
+      setInert(true);
+      resetPointerEffects();
+      overlay = { kind: kind, root: root, panel: panel, opener: keepOpener || opener || document.activeElement };
+      var focusTarget = panel.querySelector("[data-autofocus]") || panel;
+      focusTarget.focus({ preventScroll: true });
+    };
+    if (!reduceMotion && document.startViewTransition) document.startViewTransition(reveal);
+    else reveal();
     return panel;
   }
 
@@ -1608,6 +1735,7 @@
       current.root.replaceChildren();
     };
     if (immediate || reduceMotion) finish();
+    else if (document.startViewTransition) document.startViewTransition(finish);
     else {
       current.root.classList.add("is-closing");
       setTimeout(finish, 200);
@@ -1651,6 +1779,176 @@
     return byLang[project.repo] || "";
   }
 
+  function sandbox(project, demo, ui, study, panel) {
+    var href = safeUrl(demo.href);
+    var bar = el("div", "case-tabs", { role: "tablist" });
+    var caseBtn = el("button", "is-on", { type: "button", role: "tab", "aria-selected": "true" }, ui.caseTab);
+    var liveBtn = el("button", null, { type: "button", role: "tab", "aria-selected": "false" }, ui.liveTab + " ▶");
+    bar.append(caseBtn, liveBtn);
+    if (project.repo === "duty-free-erp-system") bar.append(el("span", "pin-chip", null, ui.livePin));
+    var stage = el("div", "sandbox", { hidden: "" });
+    var tools = el("div", "sandbox-tools");
+    var desk = el("button", "is-on", { type: "button" }, ui.liveDesk);
+    var phone = el("button", null, { type: "button" }, ui.liveMobile);
+    var open = el("a", "ghost-link", { href: href, target: "_blank", rel: "noopener noreferrer" });
+    open.append(document.createTextNode(ui.liveOpen), el("span", "arrow", { "aria-hidden": "true" }, "↗"));
+    tools.append(desk, phone, open);
+    var frame = el("div", "sandbox-frame");
+    var skeleton = el("div", "sandbox-skeleton", null, ui.liveTab);
+    var fallback = el("div", "sandbox-fallback", { hidden: "" });
+    fallback.append(el("p", null, null, ui.liveBlocked), open.cloneNode(true));
+    var iframe = document.createElement("iframe");
+    iframe.title = project.title;
+    iframe.hidden = true;
+    iframe.setAttribute("referrerpolicy", "no-referrer");
+    iframe.setAttribute("loading", "lazy");
+    var loaded = false;
+    var armed = false;
+    function showFallback() {
+      iframe.hidden = true;
+      skeleton.hidden = true;
+      fallback.hidden = false;
+    }
+    iframe.addEventListener("load", function () {
+      loaded = true;
+      skeleton.hidden = true;
+      iframe.hidden = false;
+    });
+    iframe.addEventListener("error", showFallback);
+    function arm() {
+      if (armed) return;
+      armed = true;
+      frame.append(skeleton, iframe, fallback);
+      iframe.src = href;
+      setTimeout(function () { if (!loaded) showFallback(); }, 4500);
+    }
+    function select(live) {
+      caseBtn.classList.toggle("is-on", !live);
+      liveBtn.classList.toggle("is-on", live);
+      caseBtn.setAttribute("aria-selected", live ? "false" : "true");
+      liveBtn.setAttribute("aria-selected", live ? "true" : "false");
+      study.hidden = live;
+      stage.hidden = !live;
+      panel.classList.toggle("is-sandbox", live);
+      if (live) arm();
+    }
+    caseBtn.addEventListener("click", function () { select(false); });
+    liveBtn.addEventListener("click", function () { select(true); playClick(); });
+    desk.addEventListener("click", function () {
+      frame.classList.remove("is-mobile");
+      desk.classList.add("is-on");
+      phone.classList.remove("is-on");
+    });
+    phone.addEventListener("click", function () {
+      frame.classList.add("is-mobile");
+      phone.classList.add("is-on");
+      desk.classList.remove("is-on");
+    });
+    stage.append(tools, frame);
+    var wrap = el("div", "case-switch");
+    wrap.append(bar, stage);
+    return wrap;
+  }
+
+  function sceneOptions() {
+    var ru = state.lang === "ru";
+    if (state.track === "builder") {
+      return [
+        { label: "Full-time Remote", text: ru
+          ? "Здравствуйте. Меня зовут Эмир Усеинов. Пишу по поводу полной удалённой занятости: веб-продукты, EdTech и автоматизация. Часовой пояс UTC+6, Бишкек."
+          : "Hello. I am Emir Useinov. I am writing about a full-time remote role in web products, EdTech and automation. I am in Bishkek, UTC+6." },
+        { label: ru ? "EdTech / LXD-проект" : "EdTech / LXD project", text: ru
+          ? "Здравствуйте. Меня зовут Эмир Усеинов. Могу взять EdTech / LXD-проект: тренажёр, журнал или система оценивания, от сценария до адреса."
+          : "Hello. I am Emir Useinov. I can take an EdTech / LXD project: a trainer, a journal or an assessment flow, from the scenario to a URL." },
+        { label: ru ? "MVP / Автоматизация под ключ" : "Turnkey MVP / automation", text: ru
+          ? "Здравствуйте. Меня зовут Эмир Усеинов. Могу собрать MVP или автоматизацию под ключ на Vercel, Firebase или Google Apps Script."
+          : "Hello. I am Emir Useinov. I can ship a turnkey MVP or automation on Vercel, Firebase or Google Apps Script." }
+      ];
+    }
+    return [
+      { label: ru ? "Релокация (ОАЭ / Азия)" : "Relocation (UAE / Asia)", text: ru
+        ? "Здравствуйте. Меня зовут Эмир Усеинов, учитель информатики. Рассматриваю релокацию в ОАЭ или Азию. Сейчас Бишкек, UTC+6."
+        : "Hello. I am Emir Useinov, a computer science teacher. I am open to relocation in the UAE or Asia. I am in Bishkek, UTC+6." },
+      { label: ru ? "Международная / частная школа" : "International / private school", text: ru
+        ? "Здравствуйте. Меня зовут Эмир Усеинов. Пишу по поводу позиции учителя информатики в международной или частной школе."
+        : "Hello. I am Emir Useinov. I am writing about a computer science teaching post at an international or private school." },
+      { label: ru ? "Онлайн-направление / EdTech" : "Online track / EdTech", text: ru
+        ? "Здравствуйте. Меня зовут Эмир Усеинов. Интересно онлайн-направление или EdTech: информатика, Python и свои инструменты для класса."
+        : "Hello. I am Emir Useinov. I am interested in an online track or EdTech role: computer science, Python and classroom tools I build myself." }
+    ];
+  }
+
+  function concierge(ui, person) {
+    var box = el("div", "concierge no-print");
+    box.append(el("h3", null, null, ui.concierge));
+    var scenes = sceneOptions();
+    var chosen = 0;
+    var mail = el("a", "btn btn-primary", { href: emailHref(person.email) }, ui.sceneMail);
+    var telegram = el("a", "btn", { target: "_blank", rel: "noopener noreferrer" }, ui.sceneTelegram);
+    var chips = el("div", "scene-row");
+    function applyScene(index) {
+      chosen = index;
+      var text = scenes[index].text;
+      chips.querySelectorAll("button").forEach(function (button, buttonIndex) {
+        button.setAttribute("aria-pressed", buttonIndex === index ? "true" : "false");
+      });
+      mail.href = "mailto:" + person.email + "?subject=" + encodeURIComponent(scenes[index].label) + "&body=" + encodeURIComponent(text);
+      telegram.href = telegramHref(person.telegram) + "?text=" + encodeURIComponent(text);
+    }
+    scenes.forEach(function (scene, index) {
+      chips.append(el("button", null, {
+        type: "button",
+        "aria-pressed": "false",
+        onclick: function () { applyScene(index); playClick(); }
+      }, scene.label));
+    });
+    var actions = el("div", "close-actions");
+    actions.append(
+      el("button", "btn", { type: "button", onclick: function () { copyText(person.email, ui.copiedEmail); } }, ui.cmdCopyEmail),
+      mail,
+      telegram,
+      el("button", "btn", { type: "button", onclick: printCv }, ui.printFull)
+    );
+    box.append(chips, actions);
+    applyScene(0);
+    return box;
+  }
+
+  function markdownProfile() {
+    var person = window.RESUME.person;
+    var profile = window.RESUME[state.track][state.lang];
+    var data = window.RESUME.diagnostics;
+    var lines = ["# " + person.name[state.lang], "", profile.title, "", profile.summary, "", "## Contact", "", "- Email: " + person.email, "- Telegram: https://t.me/EmBet315", "- GitHub: " + person.github, "- Site: " + hrLink(), "", "## Teacher Competence Diagnostics", "", "92.81 / 100 (" + (state.lang === "ru" ? "Эксперт" : "Expert") + ")", ""];
+    data.order[state.track].forEach(function (id) {
+      var axis = axisById(id);
+      lines.push("- " + axisLabel(axis, "full") + ": " + formatScore(axis.value));
+    });
+    lines.push("", "## Experience", "");
+    profile.experience.forEach(function (job) {
+      lines.push("### " + job.role);
+      lines.push(job.org.replace(/\n/g, " · ") + " · " + job.when.replace(/\n/g, " / "));
+      (job.highlights || []).forEach(function (item) { lines.push("- " + String(item).replace(/\*\*/g, "")); });
+      lines.push("");
+    });
+    lines.push("## Selected work", "");
+    profile.projects.forEach(function (project) {
+      if (project.optional) return;
+      var demo = (project.links || []).filter(function (link) { return link.kind === "demo"; })[0];
+      lines.push("### " + project.title);
+      lines.push((project.stack || []).join(" · "));
+      if (demo) lines.push(demo.href);
+      lines.push("");
+    });
+    lines.push("## Education", "");
+    profile.education.forEach(function (item) {
+      lines.push("- " + item.title + " — " + (item.program || item.detail));
+      if (item.program && item.detail) lines.push("  " + item.detail);
+    });
+    lines.push("", "## Languages", "");
+    profile.languages.forEach(function (item) { lines.push("- " + item.name + ": " + item.level); });
+    return lines.join("\n");
+  }
+
   function openCase(index, opener) {
     var project = currentProjects[index];
     var ui = currentUi;
@@ -1679,6 +1977,7 @@
         impact.append(el("h3", null, null, ui.impactTitle), chips);
         body.append(impact);
       }
+      var study = el("div", "case-study");
       project.points.forEach(function (point, pointIndex) {
         var frame = el("section", "case-section is-context");
         frame.append(el("h3", null, null, ui.caseFrame));
@@ -1691,8 +1990,11 @@
           project.stack.forEach(function (item) { stack.append(el("li", null, null, item)); });
           build.append(stack);
         }
-        body.append(frame, build, caseSection(ui.caseEffect, point.result, "is-result"));
+        study.append(frame, build, caseSection(ui.caseEffect, point.result, "is-result"));
       });
+      body.append(study);
+      var demo = (project.links || []).filter(function (link) { return link.kind === "demo" && safeUrl(link.href); })[0];
+      if (demo) body.insertBefore(sandbox(project, demo, ui, study, panel), study);
 
       var actions = el("div", "drawer-actions");
       var demos = (project.links || []).filter(function (link) { return link.kind === "demo"; });
@@ -1729,6 +2031,8 @@
     add(ui.cmdActions, ui.cmdCopyTelegram, function () { copyText(person.telegram, ui.copiedTelegram); }, person.telegram);
     add(ui.cmdActions, ui.cmdGithub, function () { window.open(person.github, "_blank", "noopener"); }, "github.com/R1M1R");
     add(ui.cmdActions, ui.print, printCv, "PDF");
+    add(ui.cmdActions, ui.copyMd, function () { copyText(markdownProfile(), ui.copiedMd); }, state.track + " · " + state.lang);
+    add(ui.cmdActions, soundLabel(), toggleSound);
     add(ui.cmdActions, ui.langSwitch, function () { setLang(otherLang()); }, otherLang().toUpperCase());
     add(ui.cmdActions, themeLabel(), toggleTheme);
     if (!state.lock) {
@@ -1883,6 +2187,7 @@
   }
 
   function copyText(text, message) {
+    playClick();
     var finish = function () { toast(message || (currentUi && currentUi.copied) || "Copied"); };
     if (navigator.clipboard && navigator.clipboard.writeText && window.isSecureContext) {
       navigator.clipboard.writeText(text).then(finish).catch(function () { fallbackCopy(text); finish(); });

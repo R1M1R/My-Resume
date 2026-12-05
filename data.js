@@ -90,7 +90,22 @@ window.RESUME = {
       diagMax: "MAX",
       diagHint: "Наведите на шкалу или вершину радара.",
       skillFocus: "Связанные проекты",
-      skillReset: "Сбросить"
+      skillReset: "Сбросить",
+      caseTab: "Разбор кейса",
+      liveTab: "Живое демо",
+      liveOpen: "Открыть на весь экран",
+      liveDesk: "Desktop",
+      liveMobile: "Mobile",
+      liveBlocked: "Этот адрес не встраивается в страницу. Откройте живое приложение в новой вкладке.",
+      livePin: "Демо-PIN: 0000",
+      processTitle: "Как я работаю",
+      copyMd: "Скопировать резюме в Markdown (для AI / ATS)",
+      copiedMd: "Markdown скопирован",
+      soundOn: "Tactile Sound: On",
+      soundOff: "Tactile Sound: Off",
+      concierge: "Начать диалог",
+      sceneMail: "Письмо",
+      sceneTelegram: "Telegram"
     },
     en: {
       skip: "Skip to content",
@@ -168,7 +183,22 @@ window.RESUME = {
       diagMax: "MAX",
       diagHint: "Hover a bar or a radar vertex.",
       skillFocus: "Related work",
-      skillReset: "Clear"
+      skillReset: "Clear",
+      caseTab: "Case study",
+      liveTab: "Live demo",
+      liveOpen: "Open full screen",
+      liveDesk: "Desktop",
+      liveMobile: "Mobile",
+      liveBlocked: "This address cannot be embedded. Open the live app in a new tab.",
+      livePin: "Demo PIN: 0000",
+      processTitle: "How I work",
+      copyMd: "Copy résumé as Markdown (for AI / ATS)",
+      copiedMd: "Markdown copied",
+      soundOn: "Tactile Sound: On",
+      soundOff: "Tactile Sound: Off",
+      concierge: "Start a conversation",
+      sceneMail: "Email",
+      sceneTelegram: "Telegram"
     }
   },
   diagnostics: {
@@ -212,10 +242,10 @@ window.RESUME = {
           org: "ОШ №3, Бишкек\n«Российский учитель за рубежом»",
           when: "2024 — н. в.",
           highlights: [
-            "В 2026–2027 — **10** параллельных 7-х классов. В кабинете **6** рабочих ПК: практика идёт с телефонов и с офлайн-доски.",
-            "В расписании стоят Цифролаб 7, ПайтонЛаб 7 и НЕОН-7.",
-            "IKR9 убирает ручной перенос: оценка и отчёт по классу сами попадают в таблицу.",
-            "«День науки» — **164** ученика 9–10 классов; встречи для **80+** педагогов."
+            "Веду **10** параллельных 7-х классов в 2026–2027: при **6** рабочих ПК практика идёт с телефонов и с офлайн-доски.",
+            "Ставлю в расписание Цифролаб 7, ПайтонЛаб 7 и НЕОН-7.",
+            "Снимаю ручной перенос отметок через IKR9: оценка и отчёт по классу сами попадают в таблицу.",
+            "Провожу «День науки» для **164** учеников 9–10 классов и встречи для **80+** педагогов."
           ],
           points: [
             {
@@ -240,8 +270,8 @@ window.RESUME = {
           org: "Онлайн-школа Skyeng",
           when: "фев\u00A02021\u00A0—\u00A0окт\u00A02022\nфев\u00A02024\u00A0—\u00A0фев\u00A02025",
           highlights: [
-            "Индивидуальные и групповые занятия по программированию и цифровой грамотности.",
-            "Два контракта, фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025, суммарно **2,5+** года."
+            "Веду индивидуальные и групповые занятия по программированию и цифровой грамотности.",
+            "Закрыл два контракта в Skyeng, фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025, суммарно **2,5+** года."
           ],
           points: [
             {
@@ -256,7 +286,7 @@ window.RESUME = {
           org: "Частная практика",
           when: "2021 — н. в.",
           highlights: [
-            "ОГЭ, ЕГЭ и менторство по основам тестирования ПО на Python — с **2021** года, параллельно школе и Skyeng."
+            "Готовлю к ОГЭ и ЕГЭ и менторю основы тестирования ПО на Python с **2021** года, параллельно школе и Skyeng."
           ],
           points: [
             {
@@ -393,10 +423,10 @@ window.RESUME = {
           org: "School No. 3, Bishkek\nA Russian Teacher Abroad",
           when: "2024 – present",
           highlights: [
-            "In 2026–27, **10** parallel grade-7 classes. The room has **6** working PCs, so practice runs on phones and on an offline board.",
-            "Digital Lab 7, Python Lab 7 and NEON-7 sit in the timetable.",
-            "IKR9 files the score, the topic breakdown and the class report without retyping.",
-            "Science Day for **164** students in grades 9–10; sessions for **80+** teachers."
+            "Teach **10** parallel grade-7 classes in 2026–27: with **6** working PCs, practice runs on phones and on an offline board.",
+            "Place Digital Lab 7, Python Lab 7 and NEON-7 in the timetable.",
+            "Remove manual mark transfer with IKR9: the score and the class report land in the sheet.",
+            "Run Science Day for **164** students in grades 9–10 and sessions for **80+** teachers."
           ],
           points: [
             {
@@ -421,8 +451,8 @@ window.RESUME = {
           org: "Skyeng, online school",
           when: "Feb\u00A02021\u00A0–\u00A0Oct\u00A02022\nFeb\u00A02024\u00A0–\u00A0Feb\u00A02025",
           highlights: [
-            "One-to-one and group lessons in programming and digital literacy.",
-            "Two contracts, Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025, **2.5+** years in total."
+            "Teach one-to-one and group lessons in programming and digital literacy.",
+            "Completed two Skyeng contracts, Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025, **2.5+** years in total."
           ],
           points: [
             {
@@ -437,7 +467,7 @@ window.RESUME = {
           org: "Independent practice",
           when: "2021 – present",
           highlights: [
-            "State exam prep and mentoring on testing fundamentals in Python, ongoing since **2021** alongside school and Skyeng."
+            "Prepare students for state exams and mentor testing fundamentals in Python, ongoing since **2021** alongside school and Skyeng."
           ],
           points: [
             {
@@ -576,8 +606,8 @@ window.RESUME = {
           org: "Свои веб-решения для урока и публичные прототипы",
           when: "2024 — н. в.",
           highlights: [
-            "Полный цикл до адреса: Цифролаб 7, ПайтонЛаб 7, IKR9, кабинеты на Vercel, «Аурелия», PWA-дневник.",
-            "Журнал в Firebase, приём на Google Apps Script и PDF-сводки на Python — без ручного переноса строк."
+            "Довожу до адреса Цифролаб 7, ПайтонЛаб 7, IKR9, кабинеты на Vercel, «Аурелию» и PWA-дневник.",
+            "Собираю журнал в Firebase, приём на Google Apps Script и PDF-сводки на Python без ручного переноса строк."
           ],
           points: [
             {
@@ -597,8 +627,8 @@ window.RESUME = {
           org: "ОШ №3, Бишкек\n«Российский учитель за рубежом»",
           when: "2024 — н. в.",
           highlights: [
-            "Информатика в **10** классах: модули и свои инструменты в обычном уроке.",
-            "Для 9 класса — офлайн-доска проектов с CSV. «День науки» — **164** ученика; встречи для **80+** педагогов."
+            "Веду информатику в **10** классах: авторские модули и свои инструменты в обычном уроке.",
+            "Собираю для 9 класса офлайн-доску проектов с CSV и провожу «День науки» для **164** учеников и встречи для **80+** педагогов."
           ],
           points: [
             {
@@ -613,8 +643,8 @@ window.RESUME = {
           org: "Skyeng и частная практика",
           when: "фев\u00A02021\u00A0—\u00A0окт\u00A02022\nфев\u00A02024\u00A0—\u00A0фев\u00A02025",
           highlights: [
-            "Skyeng: фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025 (**2,5+** года) и менторство по тестированию на Python.",
-            "Тот же ритм в тренажёрах: короткий цикл, видимый прогресс, сдача с телефона."
+            "Преподаю в Skyeng с фев\u00A02021\u00A0—\u00A0окт\u00A02022 и фев\u00A02024\u00A0—\u00A0фев\u00A02025 (**2,5+** года) и менторю тестирование на Python.",
+            "Переношу тот же ритм в тренажёры: короткий цикл, видимый прогресс, сдача с телефона."
           ],
           points: [
             {
@@ -783,8 +813,8 @@ window.RESUME = {
           org: "Web tools used in class, and public prototypes",
           when: "2024 – present",
           highlights: [
-            "Full loop to a URL: Digital Lab 7, Python Lab 7, IKR9, Vercel apps, Aurelia and a diary PWA.",
-            "A Firebase journal, Google Apps Script intake and Python PDF reports — no retyping of each row."
+            "Ship Digital Lab 7, Python Lab 7, IKR9, Vercel apps, Aurelia and a diary PWA to a public URL.",
+            "Build a Firebase journal, Google Apps Script intake and Python PDF reports so no row is retyped."
           ],
           points: [
             {
@@ -804,8 +834,8 @@ window.RESUME = {
           org: "School No. 3, Bishkek\nA Russian Teacher Abroad",
           when: "2024 – present",
           highlights: [
-            "Computer science for **10** classes, with original modules and my own tools in the ordinary lesson.",
-            "Grade 9 uses an offline project board with CSV. Science Day reached **164** students; sessions reached **80+** teachers."
+            "Teach computer science for **10** classes with original modules and my own tools in the ordinary lesson.",
+            "Run a grade-9 offline project board with CSV, Science Day for **164** students, and sessions for **80+** teachers."
           ],
           points: [
             {
@@ -820,8 +850,8 @@ window.RESUME = {
           org: "Skyeng and private practice",
           when: "Feb\u00A02021\u00A0–\u00A0Oct\u00A02022\nFeb\u00A02024\u00A0–\u00A0Feb\u00A02025",
           highlights: [
-            "Skyeng: Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025 (**2.5+** years), plus mentoring on testing basics in Python.",
-            "The same habits move into trainers: a short loop, visible progress, and a task you can finish on a phone."
+            "Teach at Skyeng across Feb\u00A02021\u00A0–\u00A0Oct\u00A02022 and Feb\u00A02024\u00A0–\u00A0Feb\u00A02025 (**2.5+** years) and mentor testing basics in Python.",
+            "Carry the same loop into trainers: a short cycle, visible progress, and a task you can finish on a phone."
           ],
           points: [
             {

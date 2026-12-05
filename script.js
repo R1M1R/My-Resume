@@ -328,6 +328,16 @@
       el("footer", "colophon", null, person.name[state.lang] + " · Bishkek · UTC+6 · github.com/R1M1R")
     );
     revealSections();
+    requestAnimationFrame(placeSegs);
+  }
+
+  function placeSegs() {
+    document.querySelectorAll(".seg").forEach(function (seg) {
+      var on = seg.querySelector('[aria-pressed="true"]');
+      if (!on) return;
+      seg.style.setProperty("--pill-x", on.offsetLeft + "px");
+      seg.style.setProperty("--pill-w", on.offsetWidth + "px");
+    });
   }
 
   function heroBlock(profile, ui) {
@@ -340,13 +350,7 @@
       onclick: function () { copyText(person.email, ui.copiedEmail); }
     }, ui.dockContact);
     var pdf = el("button", "btn", { type: "button", onclick: printCv }, ui.printFull);
-    var github = el("a", "btn btn-icon", {
-      href: person.github,
-      target: "_blank",
-      rel: "noopener noreferrer",
-      "aria-label": "GitHub"
-    }, icon("M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 4.67c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8z"));
-    actions.append(contact, pdf, github);
+    actions.append(contact, pdf);
     [el("p", "eyebrow", null, profile.eyebrow), el("h1", null, null, person.name[state.lang]), headlineNode(profile), el("p", "summary", null, profile.summary), actions, contactList(ui)].forEach(function (node, index) {
       node.style.setProperty("--i", String(index));
       copy.append(node);
@@ -356,20 +360,7 @@
   }
 
   function headlineNode(profile) {
-    var node = el("p", "headline");
-    var keys = ["информатики", "Computer Science", "EdTech"];
-    var phrase = "";
-    for (var i = 0; i < keys.length; i += 1) {
-      if (profile.title.indexOf(keys[i]) !== -1) { phrase = keys[i]; break; }
-    }
-    if (!phrase) { node.textContent = profile.title; return node; }
-    var at = profile.title.indexOf(phrase);
-    node.append(
-      document.createTextNode(profile.title.slice(0, at)),
-      el("span", "accent-word", null, phrase),
-      document.createTextNode(profile.title.slice(at + phrase.length))
-    );
-    return node;
+    return el("p", "headline", null, profile.title);
   }
 
   function portraitCard(person, ui) {
@@ -398,7 +389,8 @@
       }
     });
     badge.append(el("b", null, null, "92.81"), document.createTextNode(" · " + ui.diagExpert));
-    card.append(img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram));
+    card.classList.add("beam");
+    card.append(el("span", "beam", { "aria-hidden": "true" }), img, el("span", "monogram", { "aria-hidden": "true" }, person.monogram));
     var wrap = el("aside", "portrait-wrap");
     var status = el("p", "portrait-status");
     status.append(el("i", null, { "aria-hidden": "true" }), document.createTextNode(state.track === "builder" ? ui.statusBuilder : ui.statusEducation));
@@ -445,6 +437,15 @@
     return list;
   }
 
+  function contactIcon(kind) {
+    var paths = {
+      email: "M2.5 4.5h11v7h-11zM2.5 4.5 8 8.5l5.5-4",
+      telegram: "M2 8.2 14 3.2 8.2 14 7 9.2 2 8.2Z",
+      github: "M8 2.2a5.8 5.8 0 0 0-1.8 11.3c.3.1.4-.1.4-.3v-1.1c-1.6.3-1.9-.7-1.9-.7-.3-.6-.6-.8-.6-.8-.5-.3 0-.3 0-.3.5 0 .8.5.8.5.5.8 1.2.6 1.5.4.1-.4.2-.6.4-.8-1.2-.1-2.5-.6-2.5-2.7 0-.6.2-1.1.6-1.5 0-.2-.2-.8.1-1.6 0 0 .5-.2 1.6.6a5.4 5.4 0 0 1 2.8 0c1.1-.8 1.6-.6 1.6-.6.3.8.1 1.4.1 1.6.3.4.6.9.6 1.5 0 2.1-1.3 2.6-2.5 2.7.2.2.4.5.4 1.1v1.6c0 .2.1.4.4.3A5.8 5.8 0 0 0 8 2.2Z"
+    };
+    return icon(paths[kind] || paths.email, kind !== "github");
+  }
+
   function addContact(list, kind, label, text, href) {
     var item = el("li");
     if (!href) {
@@ -454,7 +455,7 @@
     }
     var copies = kind === "email" || kind === "telegram";
     var link = el("a", null, copies ? { href: href } : { href: href, target: "_blank", rel: "noopener noreferrer" });
-    link.append(el("span", "k", { "aria-hidden": "true" }, label), el("span", "v", null, text));
+    link.append(contactIcon(kind), el("span", "k", { "aria-hidden": "true" }, label), el("span", "v", null, text));
     link.setAttribute("aria-label", label + ": " + text);
     if (copies) {
       link.addEventListener("click", function (event) {
@@ -678,6 +679,7 @@
   function projectCard(project, ui, index, hidden) {
     currentProjects[index] = project;
     var card = el("article", "project spot flagship" + (project.optional ? " optional" : "") + (hidden ? " is-filtered-out" : ""));
+    card.append(el("span", "sheen", { "aria-hidden": "true" }));
     card.dataset.repo = project.repo || "";
     card.dataset.index = String(index);
 
@@ -975,14 +977,14 @@
     profile.education.slice().sort(function (a, b) {
       function rank(item) {
         var year = parseInt(item.title, 10) || 0;
-        var stem = /87[,.]5|STEM|аттестац/i.test(item.detail) ? 1 : 0;
-        return year * 10 - stem;
+        return year * 10;
       }
       return rank(b) - rank(a);
     }).forEach(function (item, index) {
       var row = el("li", index === 0 ? "fact-lead" : (index === 1 ? "fact-sub" : ""));
-      var detail = el("span");
-      detail.append(document.createTextNode(item.detail));
+      var detail = el("span", "fact-body");
+      detail.append(el("span", "fact-program", null, item.program || item.detail));
+      if (item.program && item.detail) detail.append(el("span", "fact-org", null, item.detail));
       if (item.scores && item.scores.length) {
         var scores = el("div", "stem-scores screen-only");
         item.scores.forEach(function (score) {
@@ -1038,7 +1040,8 @@
 
   function scorecard(ui) {
     var data = window.RESUME.diagnostics;
-    var card = el("article", "scorecard screen-only spot");
+    var card = el("article", "scorecard screen-only spot beam");
+    card.append(el("span", "beam", { "aria-hidden": "true" }));
     card.setAttribute("aria-label", ui.diagTitle);
 
     var head = el("div", "diag-head");
@@ -1084,6 +1087,18 @@
     var hint = card.querySelector(".diag-hint");
     var axis = id ? axisById(id) : null;
     if (hint && ui) hint.textContent = axis ? axisHint(axis) : ui.diagHint;
+    var floater = card.querySelector(".radar-float");
+    var dot = id ? card.querySelector('.radar-axis.is-on .radar-dot') : null;
+    if (floater) {
+      if (axis && dot) {
+        floater.setAttribute("x", dot.getAttribute("cx"));
+        floater.setAttribute("y", String(Number(dot.getAttribute("cy")) - 8));
+        floater.textContent = formatScore(axis.value);
+        floater.classList.add("is-on");
+      } else {
+        floater.classList.remove("is-on");
+      }
+    }
   }
 
   function radarChart(data, card) {
@@ -1119,12 +1134,15 @@
       svg.append(svgEl("line", { class: "radar-spoke", x1: "0", y1: "0", x2: outer[0], y2: outer[1] }));
     });
     var scaler = svgEl("g", { class: "radar-scaler" });
-    scaler.append(svgEl("polygon", { class: "radar-fill", points: valuePoints(order), fill: "url(#" + gradId + ")" }));
+    scaler.append(
+      svgEl("polygon", { class: "radar-fill", points: valuePoints(order), fill: "url(#" + gradId + ")" }),
+      svgEl("polygon", { class: "radar-line", points: valuePoints(order), fill: "none" })
+    );
     svg.append(scaler);
     order.forEach(function (id, index) {
       var axis = axisById(id);
       var dotAt = polar(index, count, axis.value / 100);
-      var labelAt = polar(index, count, 1.72);
+      var labelAt = polar(index, count, 1.16);
       var group = svgEl("g", { class: "radar-axis", tabindex: "0", role: "button" });
       var fullName = axisLabel(axis, "radar");
       group.setAttribute("aria-label", axisLabel(axis, "full") + " " + formatScore(axis.value));
@@ -1139,13 +1157,14 @@
         y: labelAt[1],
         "text-anchor": anchorFor(labelAt[0]),
         "dominant-baseline": "middle",
-        "font-size": "15"
+        "font-size": "13"
       });
       label.textContent = fullName;
       group.append(label);
       bindAxis(group, card, id);
       svg.append(group);
     });
+    svg.append(svgEl("text", { class: "radar-float", "text-anchor": "middle", "font-size": "12" }));
     return svg;
   }
 
@@ -1181,7 +1200,7 @@
   }
 
   /* Polygon stays small in ems so the full words around it stay readable. */
-  var RADAR_R = 52;
+  var RADAR_R = 98;
 
   function polar(index, count, scale) {
     var angle = -Math.PI / 2 + index * (2 * Math.PI / count);
@@ -1209,7 +1228,7 @@
     var box;
     try { box = svg.getBBox(); } catch (error) { return; }
     if (!box || box.width < 40 || box.height < 40) return;
-    var pad = 10;
+    var pad = 22;
     svg.setAttribute("viewBox", [
       (box.x - pad).toFixed(1),
       (box.y - pad).toFixed(1),
@@ -1378,7 +1397,8 @@
     var height = document.documentElement.scrollHeight - window.innerHeight;
     document.documentElement.style.setProperty("--read", height > 0 ? Math.min(1, y / height).toFixed(4) : "0");
 
-    var jobs = document.querySelector(".timeline");
+    placeSegs();
+    var jobs = document.querySelector(".chronicle");
     if (!jobs) return;
     var line = window.innerHeight * 0.6;
     var rect = jobs.getBoundingClientRect();
@@ -1404,6 +1424,8 @@
     var target = event.target instanceof Element ? event.target : null;
     var x = event.clientX;
     var y = event.clientY;
+    document.documentElement.style.setProperty("--px", x + "px");
+    document.documentElement.style.setProperty("--py", y + "px");
 
     var spot = target && target.closest(".spot");
     if (spot) {
@@ -1412,7 +1434,7 @@
       spot.style.setProperty("--mouse-y", (y - box.top).toFixed(1) + "px");
     }
 
-    var tilt = finePointer && target ? target.closest(".project.flagship") : null;
+    var tilt = finePointer && target ? target.closest(".project.flagship, .portrait") : null;
     if (tiltNode && tiltNode !== tilt) tiltNode.style.transform = "";
     tiltNode = tilt;
     if (tilt) {
@@ -1422,6 +1444,8 @@
       var tiltY = clamp(dx * 4, -2, 2);
       var tiltX = clamp(-dy * 4, -2, 2);
       tilt.style.transform = "perspective(1200px) rotateX(" + tiltX.toFixed(2) + "deg) rotateY(" + tiltY.toFixed(2) + "deg)";
+      tilt.style.setProperty("--sheen-x", ((dx + 0.5) * 100).toFixed(1) + "%");
+      tilt.style.setProperty("--sheen-y", ((dy + 0.5) * 100).toFixed(1) + "%");
     }
 
     var magnet = finePointer && target ? target.closest(".magnet") : null;
@@ -1429,8 +1453,8 @@
     magnetNode = magnet;
     if (magnet) {
       var mb = magnet.getBoundingClientRect();
-      var mx = clamp((x - (mb.left + mb.width / 2)) * 0.2, -6, 6);
-      var my = clamp((y - (mb.top + mb.height / 2)) * 0.3, -4, 4);
+      var mx = clamp((x - (mb.left + mb.width / 2)) * 0.18, -5, 5);
+      var my = clamp((y - (mb.top + mb.height / 2)) * 0.18, -5, 5);
       magnet.style.transform = "translate(" + mx.toFixed(1) + "px," + my.toFixed(1) + "px)";
     }
   }

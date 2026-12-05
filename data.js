@@ -187,20 +187,20 @@ window.RESUME = {
       builder: ["digital", "method", "org", "comm", "international", "pastoral", "ped"]
     },
     axes: [
-      { id: "digital", ru: "Цифровая", en: "Digital", radar: { ru: "Цифровая", en: "Digital" }, value: 100, max: true, hint: { ru: "Собственные PWA, Skulpt, Firebase и инструменты на уроке.", en: "Own PWAs, Skulpt, Firebase and tools used in class." } },
-      { id: "international", ru: "Международная", en: "International", radar: { ru: "Международная", en: "International" }, value: 100, max: true, hint: { ru: "Практика за рубежом, AUCA Summer и двуязычные продукты.", en: "Classroom practice abroad, AUCA Summer and bilingual products." } },
-      { id: "method", ru: "Методическая", en: "Methodological", radar: { ru: "Методическая", en: "Method" }, value: 99.6, hint: { ru: "Авторские модули, миссии и порог оценки в курсе Python.", en: "Original modules, missions and a grade threshold in the Python course." } },
-      { id: "comm", ru: "Коммуникативная", en: "Communicative", radar: { ru: "Коммуникативная", en: "Communication" }, value: 99.2, hint: { ru: "Оценка, разбор по темам и отчёт читаются без ручного пересказа.", en: "The score, the topic breakdown and the report need no retyping." } },
-      { id: "org", ru: "Организационная", en: "Organizational", radar: { ru: "Организационная", en: "Organization" }, value: 99.2, hint: { ru: "10 параллельных классов, журнал, CSV и общешкольные события.", en: "10 parallel classes, a journal, CSV export and whole-school events." } },
-      { id: "pastoral", ru: "Воспитательная", en: "Pastoral Care & Mentoring", enBuilder: "Mentoring & Engagement", radar: { ru: "Воспитательная", en: "Mentoring", enBuilder: "Mentoring" }, value: 99.2, hint: { ru: "Наставничество, проектная работа и «День науки» для 164 учеников.", en: "Mentoring, project work and Science Day for 164 students.", enBuilder: "Mentoring, project work and events for 164 students and 80+ teachers." } },
-      { id: "ped", ru: "Педагогическая", en: "Pedagogical", radar: { ru: "Педагогическая", en: "Pedagogy" }, value: 82, hint: { ru: "Ежедневная информатика и предметная STEM-аттестация 87,5%.", en: "Daily computer science, plus a STEM subject attestation of 87.5%." } }
+      { id: "digital", ru: "Цифровая", en: "Digital", radar: { ru: "Цифровая", en: "Digital" }, value: 100, max: true, hint: { ru: "Разработка и внедрение собственных EdTech-инструментов (PWA, Skulpt, Firebase, Google Apps Script) и прикладных AI-практик в учебный процесс.", en: "I build and run my own classroom tools: PWAs, in-browser Python on Skulpt, Firebase, and Google Apps Script, plus applied AI work inside the lesson." } },
+      { id: "international", ru: "Международная", en: "International", radar: { ru: "Международная", en: "International" }, value: 100, max: true, hint: { ru: "Опыт преподавания в зарубежной школе, работа в мультикультурной среде и создание двуязычных веб-решений для иностранных студентов.", en: "I have taught in a school abroad, worked in a multicultural staff room, and built bilingual web tools for international students." } },
+      { id: "method", ru: "Методическая", en: "Methodological", radar: { ru: "Методическая", en: "Method" }, value: 99.6, hint: { ru: "Проектирование авторских практических программ, интерактивных симуляций и прозрачных систем оценивания.", en: "I design original practical programmes, interactive simulations, and assessment that shows the student where the mark came from." } },
+      { id: "comm", ru: "Коммуникативная", en: "Communicative", radar: { ru: "Коммуникативная", en: "Communication" }, value: 99.2, hint: { ru: "Выстраивание эффективной коммуникации с учениками, родителями и международным педагогическим коллективом.", en: "I keep a clear line with students, parents, and a teaching staff that works across languages." } },
+      { id: "org", ru: "Организационная", en: "Organizational", radar: { ru: "Организационная", en: "Organization" }, value: 99.2, hint: { ru: "Системное ведение 10 параллельных классов и соорганизация общешкольных мероприятий на 160+ участников.", en: "I run 10 parallel classes and co-organise whole-school events for more than 160 people." } },
+      { id: "pastoral", ru: "Воспитательная", en: "Pastoral Care & Mentoring", enBuilder: "Mentoring & Engagement", radar: { ru: "Воспитательная", en: "Mentoring", enBuilder: "Mentoring" }, value: 99.2, hint: { ru: "Наставничество, развитие проектной самостоятельности школьников и культуры ответственной работы с ИИ.", en: "I mentor students through their own projects and teach them to use AI with clear rules.", enBuilder: "I mentor students through their own projects and teach them to use AI with clear rules." } },
+      { id: "ped", ru: "Педагогическая", en: "Pedagogical", radar: { ru: "Педагогическая", en: "Pedagogy" }, value: 82, hint: { ru: "Практический опыт преподавания информатики и программирования в средней школе, онлайн-школе Skyeng и индивидуальном менторстве.", en: "I teach computer science and programming in a secondary school, at Skyeng, and one to one." } }
     ]
   },
   education: {
     ru: {
       eyebrow: "Школы · очно и онлайн",
-      title: "Учитель информатики • EdTech-интегратор • Преподаватель программирования и Digital Design",
-      summary: "Учитель информатики с практикой за рубежом и в Skyeng. Собираю инструменты урока сам: журнал в Firebase, Python в браузере, автооценивание и офлайн-уроки для 4K-доски.",
+      title: "Учитель информатики • EdTech-интегратор • Digital Design",
+      summary: "Преподаватель информатики с международным опытом работы и практикой в Skyeng. Проектирую практико-ориентированные учебные модули и разрабатываю собственные веб-инструменты для класса: тренажёры с Python в браузере, журналы в Firebase, системы автооценивания и автономные уроки для 4K-досок.",
       impact: [
         { value: "92.81", label: "Оценка «Эксперт» • Цифровая и Международная 100/100" },
         { value: "5+ лет", label: "Информатика и программирование, РФ/за рубежом и Skyeng" },
@@ -242,7 +242,6 @@ window.RESUME = {
               result: "«День науки» для 164 учеников 9–10 классов; события для 80+ педагогов."
             }
           ],
-          note: "Независимая предметная STEM-аттестация учителей информатики — 87,5% (ноябрь 2025)."
         },
         {
           role: "Преподаватель программирования",
@@ -363,10 +362,10 @@ window.RESUME = {
         { title: "IT-инфраструктура класса", items: ["Windows и Linux Mint", "Ventoy / WinPE", "Скрипты PowerShell", "Настройка ПК и принтеров"] }
       ],
       education: [
-        { title: "2025", detail: "Предметная STEM-аттестация по информатике — 87,5%." },
-        { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
-        { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
-        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." }
+        { title: "2025", program: "Teacher Competence Diagnostics — 92.81 / 100 (Эксперт)", detail: "Независимая оценка по семи компетенциям." },
+        { title: "2022", program: "Бакалавр, «Профессиональное обучение (по отраслям)» — дизайн интерьера", detail: "Казанский (Приволжский) федеральный университет (КФУ), Институт филологии и искусств, Казань." },
+        { title: "2025", program: "Профессиональная переподготовка: информатика, вычислительная техника и компьютерные технологии", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»)." },
+        { title: "2023", program: "Python-разработчик", detail: "Яндекс Практикум." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -376,8 +375,8 @@ window.RESUME = {
     },
     en: {
       eyebrow: "Schools · classroom and online",
-      title: "Computer Science & ICT Educator • EdTech Integrator • Coding & Digital Design Specialist",
-      summary: "Computer science teacher with classroom practice abroad and at Skyeng. I build the tools a class opens: a Firebase journal, in-browser Python, self-filing tests, and offline lessons for a 4K board.",
+      title: "Computer science teacher • EdTech integrator • Digital design",
+      summary: "I teach computer science, with classroom experience abroad and at Skyeng. I design practice-first modules and build the tools a class opens: in-browser Python, Firebase journals, assessments that file themselves, and self-contained lessons for a 4K board.",
       impact: [
         { value: "92.81", label: "Expert rating • Digital and International 100/100" },
         { value: "5+ years", label: "Computer science and programming, abroad and at Skyeng" },
@@ -419,7 +418,6 @@ window.RESUME = {
               result: "Science Day for 164 students in grades 9–10; sessions for 80+ teachers."
             }
           ],
-          note: "Independent STEM subject attestation for computer science teachers — 87.5% (November 2025)."
         },
         {
           role: "Programming teacher",
@@ -540,10 +538,10 @@ window.RESUME = {
         { title: "Classroom IT", items: ["Windows and Linux Mint", "Ventoy / WinPE", "PowerShell scripts", "PCs and printers"] }
       ],
       education: [
-        { title: "2025", detail: "STEM subject attestation in computer science — 87.5%." },
-        { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
-        { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
-        { title: "2023", detail: "Yandex Practicum. Python Developer program." }
+        { title: "2025", program: "Teacher Competence Diagnostics — 92.81 / 100 (Expert)", detail: "Independent assessment across seven competences." },
+        { title: "2022", program: "Bachelor's degree in Vocational Education (Interior Design)", detail: "Kazan Federal University (KFU), Institute of Philology and Intercultural Communication." },
+        { title: "2025", program: "Professional retraining in Computer Science and IT Education", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus)." },
+        { title: "2023", program: "Python Developer", detail: "Yandex Practicum." }
       ],
       languages: [
         { name: "Russian", level: "Native" },
@@ -556,7 +554,7 @@ window.RESUME = {
     ru: {
       eyebrow: "Удалённо · EdTech, AI, автоматизация",
       title: "EdTech Product Builder • AI-прототипировщик • Специалист по веб-автоматизации и LXD",
-      summary: "Собираю рабочие веб-продукты, тренажёры и автоматизации до адреса на GitHub Pages, Vercel, Firebase или Google Apps Script. Сценарий, интерфейс и деплой — один цикл.",
+      summary: "Проектирую и запускаю веб-продукты, интерактивные учебные тренажёры (LXD) и системы автоматизации под ключ — от идеи и UI/UX до продакшена на Vercel, GitHub Pages, Firebase и Google Apps Script.",
       impact: [
         { value: "100 / 100", label: "Цифровая компетенция • Статус «Эксперт» 92.81" },
         { value: "Idea → Live", label: "Быстрая сборка MVP, PWA и автоматизаций через AI" },
@@ -607,7 +605,6 @@ window.RESUME = {
               result: "Инструменты стоят в расписании. «День науки» — 164 ученика 9–10 классов; встречи для 80+ педагогов."
             }
           ],
-          note: "Предметная STEM-аттестация — 87,5% (ноябрь 2025)."
         },
         {
           role: "Онлайн-преподаватель программирования и ментор",
@@ -742,10 +739,10 @@ window.RESUME = {
         { title: "Системная автоматизация", items: ["PowerShell для развёртывания", "Windows", "Linux Mint", "Диагностика рабочих станций"] }
       ],
       education: [
-        { title: "2025", detail: "Предметная STEM-аттестация по информатике — 87,5%." },
-        { title: "2022", detail: "Казанский (Приволжский) федеральный университет (КФУ), Казань. Бакалавр, Институт филологии и искусств, «Профессиональное обучение (по отраслям)» — дизайн интерьера." },
-        { title: "2025", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»). Диплом о профессиональной переподготовке: «Профессиональное обучение: Информатика, вычислительная техника и компьютерные технологии»." },
-        { title: "2023", detail: "Яндекс Практикум. Курс «Python-разработчик»." }
+        { title: "2025", program: "Teacher Competence Diagnostics — 92.81 / 100 (Эксперт)", detail: "Независимая оценка по семи компетенциям." },
+        { title: "2022", program: "Бакалавр, «Профессиональное обучение (по отраслям)» — дизайн интерьера", detail: "Казанский (Приволжский) федеральный университет (КФУ), Институт филологии и искусств, Казань." },
+        { title: "2025", program: "Профессиональная переподготовка: информатика, вычислительная техника и компьютерные технологии", detail: "Московская академия профессиональных компетенций (МАПК / СДО «Педкампус»)." },
+        { title: "2023", program: "Python-разработчик", detail: "Яндекс Практикум." }
       ],
       languages: [
         { name: "Русский", level: "Родной" },
@@ -756,7 +753,7 @@ window.RESUME = {
     en: {
       eyebrow: "Remote · EdTech, AI, automation",
       title: "EdTech Product Builder • AI-Assisted Rapid Prototyper • Automation & LXD Specialist",
-      summary: "I ship working web products, trainers and automations to a URL on GitHub Pages, Vercel, Firebase or Google Apps Script. The scenario, the interface and the deploy are one cycle.",
+      summary: "I design and ship web products, interactive learning tools, and automations from the brief and the interface through to production on Vercel, GitHub Pages, Firebase, and Google Apps Script.",
       impact: [
         { value: "100 / 100", label: "Digital competence • Expert rating 92.81" },
         { value: "Idea → Live", label: "MVPs, PWAs and automations assembled with an AI workflow" },
@@ -807,7 +804,6 @@ window.RESUME = {
               result: "The tools sit in the timetable. Science Day reached 164 students in grades 9–10; sessions reached 80+ teachers."
             }
           ],
-          note: "STEM subject attestation — 87.5% (November 2025)."
         },
         {
           role: "Online programming teacher and mentor",
@@ -942,10 +938,10 @@ window.RESUME = {
         { title: "Systems automation", items: ["PowerShell for setup", "Windows", "Linux Mint", "Workstation diagnosis"] }
       ],
       education: [
-        { title: "2025", detail: "STEM subject attestation in computer science — 87.5%." },
-        { title: "2022", detail: "Kazan Federal University (KFU). Bachelor's degree in Vocational Education (Interior Design), Institute of Philology and Intercultural Communication." },
-        { title: "2025", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus). Professional retraining diploma in Computer Science and IT Education." },
-        { title: "2023", detail: "Yandex Practicum. Python Developer program." }
+        { title: "2025", program: "Teacher Competence Diagnostics — 92.81 / 100 (Expert)", detail: "Independent assessment across seven competences." },
+        { title: "2022", program: "Bachelor's degree in Vocational Education (Interior Design)", detail: "Kazan Federal University (KFU), Institute of Philology and Intercultural Communication." },
+        { title: "2025", program: "Professional retraining in Computer Science and IT Education", detail: "Moscow Academy of Professional Competencies (MAPK / Pedcampus)." },
+        { title: "2023", program: "Python Developer", detail: "Yandex Practicum." }
       ],
       languages: [
         { name: "Russian", level: "Native" },

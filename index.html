@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru" data-theme="light" data-track="education">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#FAFAFA">
+  <title>Emir_Useinov_CV_Education_RU</title>
+  <meta name="description" content="Эмир Усеинов — учитель информатики и EdTech-разработчик. Два профиля: школы и удалённые продукты.">
+  <meta name="author" content="Emir Useinov">
+  <meta name="robots" content="index, follow">
+  <link rel="canonical" href="https://r1m1r.github.io/My-Resume/">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="ru_RU">
+  <meta property="og:locale:alternate" content="en_US">
+  <meta property="og:site_name" content="Emir Useinov">
+  <meta property="og:title" content="Emir Useinov — CS educator and EdTech builder">
+  <meta property="og:description" content="Computer science teacher and EdTech builder. Two public profiles: schools, and remote product work.">
+  <meta property="og:url" content="https://r1m1r.github.io/My-Resume/">
+  <meta name="twitter:card" content="summary">
+  <meta name="twitter:title" content="Emir Useinov — CS educator and EdTech builder">
+  <meta name="twitter:description" content="Computer science teacher and EdTech builder. Two public profiles: schools, and remote product work.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23111827'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='Segoe UI,sans-serif' font-size='11' font-weight='700' fill='white'%3EEU%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;600&family=Plus+Jakarta+Sans:wght@500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  <script>
+    (function () {
+      var params = new URLSearchParams(location.search);
+      var tracks = ["education", "builder"];
+      var langs = ["ru", "en"];
+      function pick(allowed, fromUrl, fromStore, fallback) {
+        if (allowed.indexOf(fromUrl) !== -1) return fromUrl;
+        if (allowed.indexOf(fromStore) !== -1) return fromStore;
+        return fallback;
+      }
+      var track = pick(tracks, params.get("track"), localStorage.getItem("cv-track"), "education");
+      var lang = pick(langs, params.get("lang"), localStorage.getItem("cv-lang"), "ru");
+      var theme = localStorage.getItem("cv-theme") === "dark" ? "dark" : "light";
+      var titles = {
+        education: { ru: "Emir_Useinov_CV_Education_RU", en: "Emir_Useinov_CV_Education_EN" },
+        builder: { ru: "Emir_Useinov_CV_EdTech_Builder_RU", en: "Emir_Useinov_CV_EdTech_Builder_EN" }
+      };
+      document.documentElement.lang = lang;
+      document.documentElement.dataset.track = track;
+      document.documentElement.dataset.theme = theme;
+      document.title = titles[track][lang];
+    })();
+  </script>
+</head>
+<body>
+  <a class="skip" id="skip" href="#content">К содержанию</a>
+  <header class="topbar no-print" id="topbar"></header>
+  <main class="wrap" id="content" tabindex="-1"></main>
+  <noscript>
+    <p class="noscript">Эмир Усеинов. Резюме собирается скриптом из data.js — включите JavaScript.</p>
+  </noscript>
+  <script src="data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

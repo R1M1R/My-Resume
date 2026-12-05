@@ -485,9 +485,12 @@
     return row;
   }
 
-  function sectionHead(title, extra) {
+  function sectionHead(title, extra, lead) {
     var head = el("div", "section-head");
-    head.append(el("h2", null, null, title));
+    var titles = el("div", "section-titles");
+    titles.append(el("h2", null, null, title));
+    if (lead) titles.append(el("p", "section-lead", null, lead));
+    head.append(titles);
     if (extra) head.append(extra);
     return head;
   }
@@ -564,8 +567,9 @@
   };
 
   function matchesFilter(project) {
+    if (project.optional && state.filter !== "ai" && state.filter !== "all") return false;
     if (state.filter === "all") return true;
-    return project.tags.indexOf(state.filter) !== -1;
+    return (project.tags || []).indexOf(state.filter) !== -1;
   }
 
   function isFeatured(project) {
@@ -598,7 +602,7 @@
     var banner = el("p", "skill-banner no-print", { hidden: "" });
     banner.append(el("span", "skill-banner-text"), el("button", null, { type: "button", onclick: function () { setSkill(""); } }, ui.skillReset));
     section.append(
-      sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui)),
+      sectionHead(profile.projectsTitle || ui.projects, filterBar(profile, ui), profile.projectsLead),
       banner,
       featured,
       el("h3", "index-title", null, ui.indexTitle),
@@ -610,12 +614,12 @@
   function filterBar(profile, ui) {
     var used = {};
     profile.projects.forEach(function (project) {
-      project.tags.forEach(function (tag) { used[tag] = true; });
+      (project.tags || []).forEach(function (tag) { used[tag] = true; });
     });
     var bar = el("div", "filters no-print", { role: "group", "aria-label": ui.projects });
     bar.append(filterButton(ui.all, "all"));
-    Object.keys(ui.tags).forEach(function (tag) {
-      if (used[tag]) bar.append(filterButton(ui.tags[tag], tag));
+    ["erp", "lxd", "auto", "ai"].forEach(function (tag) {
+      if (used[tag] && ui.tags[tag]) bar.append(filterButton(ui.tags[tag], tag));
     });
     return bar;
   }
@@ -654,8 +658,8 @@
     var code = null;
     (project.links || []).forEach(function (link) { if (link.kind === "github") code = link; });
     var actions = el("span", "row-actions");
-    if (demo) actions.append(externalLink(demo.href, "Demo ↗"));
-    if (code) actions.append(externalLink(code.href, "GitHub"));
+    if (demo) actions.append(externalLink(demo.href, ui.liveDemo, "demo"));
+    if (code) actions.append(externalLink(code.href, "GitHub", "github"));
     actions.append(el("span", "row-case", null, ui.openCase));
     var printed = el("span", "print-links");
     (project.links || []).forEach(function (link) {
@@ -665,7 +669,7 @@
     row.append(
       el("span", "row-title", null, project.title),
       el("span", "row-line", null, copy.line),
-      el("span", "row-stack", null, project.stack.slice(0, 2).join(" · ")),
+      el("span", "row-stack", null, (project.stack || []).join(" · ")),
       actions,
       printed
     );
@@ -691,7 +695,8 @@
     meta.append(
       el("span", null, { "data-lang-slot": "1" }, project.language || ""),
       document.createTextNode(" · "),
-      el("span", null, { "data-year-slot": "1" }, project.year || "")
+      el("span", null, { "data-year-slot": "1" }, project.year || ""),
+      el("span", "repo-stars", { "data-star-slot": "1" })
     );
     top.append(meta, el("span", "metric-chip", null, copy.metric));
     if (hasDemo(project)) top.append(liveBadge(ui));
@@ -705,8 +710,8 @@
     var demos = (project.links || []).filter(function (link) { return link.kind === "demo"; });
     var code = null;
     (project.links || []).forEach(function (link) { if (link.kind === "github") code = link; });
-    if (demos[0]) links.append(externalLink(demos[0].href, ui.liveDemo));
-    if (code) links.append(externalLink(code.href, "GitHub"));
+    if (demos[0]) links.append(externalLink(demos[0].href, ui.liveDemo, "demo"));
+    if (code) links.append(externalLink(code.href, "GitHub", "github"));
     var printed = el("p", "print-links");
     (project.links || []).forEach(function (link) {
       var href = safeUrl(link.href);
@@ -730,15 +735,30 @@
     return card;
   }
 
-  function externalLink(href, label) {
+  function externalLink(href, label, kind) {
     var safe = safeUrl(href);
     if (!safe) return el("span");
-    return el("a", "text-link", { href: safe, target: "_blank", rel: "noopener noreferrer" }, label);
+    var anchor = el("a", "ghost-link", { href: safe, target: "_blank", rel: "noopener noreferrer" });
+    if (kind === "github") anchor.append(contactIcon("github"), document.createTextNode(label));
+    else anchor.append(document.createTextNode(label), el("span", "arrow", { "aria-hidden": "true" }, "↗"));
+    return anchor;
   }
+
+  var PREVIEWS = {
+    "duty-free-erp-system": ["assets/previews/duty-free.png", "duty-free-erp-system.vercel.app", "browser"],
+    "IKR9": ["assets/previews/ikr9.png", "r1m1r.github.io/IKR9", "browser"],
+    "7-kl-Model": ["assets/previews/digital-lab.png", "r1m1r.github.io/7-kl-Model", "browser"],
+    "Urok-script": ["assets/previews/python-lab.png", "r1m1r.github.io/Urok-script", "browser"]
+  };
 
   function projectMock(project) {
     var kind = mockKind(project.repo);
     var root = el("div", "mock mock-" + kind, { "aria-hidden": "true" });
+    var preview = PREVIEWS[project.repo];
+    if (preview) {
+      root.append(shotFrame(project, preview, kind));
+      return root;
+    }
     if (kind === "phone") {
       var device = el("div", "device");
       var mission = el("div", "mission");
@@ -802,6 +822,51 @@
       root.append(frame);
     }
     return root;
+  }
+
+  function shotFrame(project, preview, kind) {
+    var frame = el("div", "shot-frame shot-" + preview[2]);
+    var bar = el("div", "shot-bar");
+    if (preview[2] === "browser") {
+      bar.append(el("i"), el("i"), el("i"), el("span", "shot-url", null, preview[1]));
+    } else {
+      bar.append(el("span", "shot-url", null, preview[1]));
+    }
+    var img = document.createElement("img");
+    img.className = "shot";
+    img.alt = "";
+    img.src = preview[0];
+    img.addEventListener("error", function () {
+      var host = frame.parentNode;
+      frame.remove();
+      if (host) host.append(richFallback(kind));
+    });
+    frame.append(bar, img);
+    return frame;
+  }
+
+  function richFallback(kind) {
+    var win = el("div", "win rich");
+    var bar = el("div", "win-top");
+    bar.append(el("span"), el("span"), el("span"));
+    var body = el("div", "rich-body");
+    if (kind === "erp") {
+      bar.append(el("em", null, null, "Shift open"));
+      body.append(el("p", null, null, "PIN 0000 · 4 roles · RU/EN"));
+      var row = el("div", "rich-row");
+      row.append(el("b", null, null, "Stock"), el("b", "ok", null, "142"), el("b", null, null, "Shift"), el("b", "ok", null, "Open"));
+      body.append(row);
+    } else if (kind === "exam") {
+      bar.append(el("em", null, null, "Live"));
+      body.append(el("p", null, null, "Grade 7A · 20 items · tab lock"));
+      var row = el("div", "rich-row");
+      row.append(el("b", "ok", null, "Filed"), el("b", null, null, "Sheets"), el("b", "warn", null, "1 tab"));
+      body.append(row);
+    } else {
+      body.append(el("p", null, null, "Live demo"));
+    }
+    win.append(bar, body);
+    return win;
   }
 
   function codeLine(keyword, rest, stringValue) {
@@ -1087,17 +1152,15 @@
     var hint = card.querySelector(".diag-hint");
     var axis = id ? axisById(id) : null;
     if (hint && ui) hint.textContent = axis ? axisHint(axis) : ui.diagHint;
-    var floater = card.querySelector(".radar-float");
-    var dot = id ? card.querySelector('.radar-axis.is-on .radar-dot') : null;
-    if (floater) {
-      if (axis && dot) {
-        floater.setAttribute("x", dot.getAttribute("cx"));
-        floater.setAttribute("y", String(Number(dot.getAttribute("cy")) - 8));
-        floater.textContent = formatScore(axis.value);
-        floater.classList.add("is-on");
-      } else {
-        floater.classList.remove("is-on");
-      }
+    var hub = card.querySelector(".radar-hub");
+    var score = card.querySelector(".radar-score");
+    var caption = card.querySelector(".radar-caption");
+    if (hub && score && caption) {
+      if (axis) {
+        score.textContent = formatScore(axis.value);
+        caption.textContent = axisLabel(axis, "radar");
+        hub.classList.add("is-on");
+      } else hub.classList.remove("is-on");
     }
   }
 
@@ -1164,7 +1227,13 @@
       bindAxis(group, card, id);
       svg.append(group);
     });
-    svg.append(svgEl("text", { class: "radar-float", "text-anchor": "middle", "font-size": "12" }));
+    var hub = svgEl("g", { class: "radar-hub" });
+    hub.append(
+      svgEl("circle", { class: "radar-hub-plate", cx: "0", cy: "6", r: "34" }),
+      svgEl("text", { class: "radar-score", x: "0", y: "0", "text-anchor": "middle", "dominant-baseline": "central" }),
+      svgEl("text", { class: "radar-caption", x: "0", y: "20", "text-anchor": "middle" })
+    );
+    svg.append(hub);
     return svg;
   }
 
@@ -1272,14 +1341,16 @@
       if (!repo) return;
       var lang = node.querySelector("[data-lang-slot]");
       var year = node.querySelector("[data-year-slot]");
-      if (lang && repo.language) lang.textContent = repo.language;
+      if (lang && repo.language && !/^(HTML|CSS)$/i.test(repo.language)) lang.textContent = repo.language;
       if (year && repo.pushed_at) year.textContent = String(repo.pushed_at).slice(0, 4);
-      if (!node.querySelector(".text-link") && repo.homepage) {
+      var stars = node.querySelector("[data-star-slot]");
+      if (stars && repo.stars > 0) stars.textContent = " · ★ " + repo.stars;
+      if (!node.querySelector(".links a") && repo.homepage) {
         var href = safeUrl(repo.homepage);
         if (href) {
           var links = node.querySelector(".links");
           if (!links) return;
-          links.append(el("a", "text-link", { href: href, target: "_blank", rel: "noopener noreferrer" }, "Live demo"));
+          links.append(externalLink(href, "Live Demo", "demo"));
           links.append(el("span", "print-url", null, href.replace(/^https?:\/\//, "").replace(/\/$/, "")));
         }
       }
@@ -1306,6 +1377,7 @@
           return {
             name: repo.name,
             language: repo.language || "",
+            stars: repo.stargazers_count || 0,
             homepage: repo.homepage || "",
             pushed_at: repo.pushed_at || "",
             html_url: repo.html_url || ""
@@ -1600,6 +1672,13 @@
       head.append(meta, titleRow, close);
 
       var body = el("div", "drawer-body");
+      if (project.impact && project.impact.length) {
+        var impact = el("section", "case-impact");
+        var chips = el("ul", "impact-chips");
+        project.impact.forEach(function (chip) { chips.append(el("li", null, null, chip)); });
+        impact.append(el("h3", null, null, ui.impactTitle), chips);
+        body.append(impact);
+      }
       project.points.forEach(function (point, pointIndex) {
         var frame = el("section", "case-section is-context");
         frame.append(el("h3", null, null, ui.caseFrame));
@@ -1670,7 +1749,7 @@
       });
     });
     currentProjects.forEach(function (project, index) {
-      if (!project || (project.optional && state.filter !== "game")) return;
+      if (!project || (project.optional && state.filter !== "all" && state.filter !== "ai")) return;
       add(ui.projects, project.title, function () { openCase(index); }, ui.cmdCase, true);
     });
     return items;
